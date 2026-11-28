@@ -4200,6 +4200,81 @@ def test_dec_1_add_to_calendar_links_shipped_ics(docs):
         "the linked ICS must ship with the build")
 
 
+def _padding_box(value):
+    """Expand a CSS padding shorthand into (top, right, bottom, left)."""
+    parts = value.split()
+    if len(parts) == 1:
+        return tuple(parts * 4)
+    if len(parts) == 2:
+        return (parts[0], parts[1], parts[0], parts[1])
+    if len(parts) == 3:
+        return (parts[0], parts[1], parts[2], parts[1])
+    return tuple(parts[:4])
+
+
+def _ask_card_padding(css):
+    """The padding the Dec. 1 ask card resolves: `.callout` plus any
+    `.callout--ask` override, in (top, right, bottom, left) px ints."""
+    box = {}
+    base = re.search(r"\.callout\s*\{([^}]*)\}", css)
+    assert base, "the .callout base rule is missing from the stylesheet"
+    base_pad = re.search(r"padding:\s*([^;]+);", base.group(1))
+    assert base_pad, "the .callout base rule carries no padding"
+    top, right, bottom, left = _padding_box(base_pad.group(1).strip())
+    box.update(top=top, right=right, bottom=bottom, left=left)
+
+    ask = re.search(r"\.callout--ask\s*\{([^}]*)\}", css)
+    assert ask, "the .callout--ask card rule is missing from the stylesheet"
+    override = re.search(r"padding:\s*([^;]+);", ask.group(1))
+    if override:
+        top, right, bottom, left = _padding_box(override.group(1).strip())
+        box.update(top=top, right=right, bottom=bottom, left=left)
+    for side in ("top", "right", "bottom", "left"):
+        single = re.search(rf"padding-{side}:\s*([^;]+);", ask.group(1))
+        if single:
+            box[side] = single.group(1).strip()
+    assert all(v.endswith("px") for v in box.values()), (
+        f"the ask card's padding must resolve to px, got {box}")
+    return {side: int(v[:-2]) for side, v in box.items()}
+
+
+def test_dec_1_ask_card_padding_is_balanced(docs):
+    """Operator directive, 2026-11-28 (task L): the Dec. 1 ask card's inner
+    padding is balanced, so its top edge never reads as a blank band.
+
+    The card is the one the built page carries as
+    `<div class="callout callout--ask">`: the What/When/Where list and the
+    Get directions / Email the Council first pills. It inherits the base
+    `.callout` box (`.callout--ask` declares no padding of its own). The
+    operator's capture showed a large empty band above the first list line
+    and read it as top padding; the measured padding was already balanced at
+    the time (18px top against 20px sides), and the band was the card's own
+    h2 painting the base teal-900 ink on the teal-900 fill, a separate defect
+    fixed in PR #164.
+
+    This pin holds the geometry half of that report: the top may never exceed
+    the smaller side value, which is what a doubled top padding would do. The
+    stylesheet's :root layer carries colour tokens only, so there is no
+    spacing token to name here; the px values are the card's own.
+    """
+    landing = read(docs, "dec-1-workshop.html")
+    assert '<div class="callout callout--ask">' in landing, (
+        "the Dec. 1 landing page no longer carries the ask card")
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    box = _ask_card_padding(css)
+    assert box["right"] == box["left"], (
+        f"the ask card's side padding is uneven: {box}")
+    assert box["top"] <= min(box["left"], box["right"]), (
+        f"the ask card's top padding ({box['top']}px) is larger than its "
+        f"sides ({box['left']}px left, {box['right']}px right); the top band "
+        f"reads as blank space (operator directive 2026-11-28)")
+    # the built page ships the same resolved box, so the pin covers what serves
+    built = _ask_card_padding(read(docs, "styles.css"))
+    assert built == box, (
+        f"the built stylesheet's ask-card padding {built} diverges from the "
+        f"source {box}")
+
+
 def test_every_button_variant_keeps_a_visible_focus_ring_on_its_surface(docs):
     """Ledger row 95: the family keeps a visible ring wherever it renders.
 
