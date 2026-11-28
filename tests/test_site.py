@@ -4776,6 +4776,13 @@ def past_event_invitations(page, carried=()):
 # the rule applies to it again.
 CARRIED_INVITATIONS = {
     "toolkit.html": ("what residents can do: read the tank farms toolkit",),
+    # 2026-11-28 operator hero edit: the attend bullet puts the invite verb
+    # and the date in one sentence, which the rule flags by design (it fails
+    # toward catching too much). The workshop is ahead of the page, so the
+    # sentence is exempted by its opening; any rewrite stops the exemption
+    # and the rule applies again -- the same self-lapsing mechanism as the
+    # toolkit carry, so a stale Dec. 1 invitation cannot hide behind it.
+    "index.html": ("write to the city council today attend the next",),
 }
 
 
@@ -5263,11 +5270,20 @@ def test_homepage_and_tank_farms_lead_with_the_next_workshop(docs):
     # ask it names still ships in the campaign callout below, which is where
     # the bullet-level pin still reads it). The ruling is unchanged: a live
     # date, a real ask, no invitation to a past event.
+    # Superseded in shape 2026-11-28 (operator direct edit): the hero's ask is
+    # now a two-item bullet list (write, then attend) and the email-ask line
+    # is gone from the card entirely; the Act now button rides its own ask
+    # paragraph, pinned in the row-131 test below. The ruling's substance --
+    # a live date, a real ask -- is what these pins still guard.
     hero_lead = ("We know more than ever about how the tank farms are "
                  "affecting this community.")
-    hero_ask = "Email the Council and tell them now is the time to act!"
-    bullet_state = ("The Council plans its next workshop for Tuesday, Dec. 1 "
+    hero_ask = "Write to the city council today"
+    bullet_state = ("Attend the next city council workshop: Tuesday, Dec. 1 "
                     "at 6:30 p.m.")
+    # 2026-11-28: the operator hero edit owns the index phrasing; tank-farms
+    # keeps its own sentence, pinned separately.
+    tank_bullet_state = ("The Council plans its next workshop for Tuesday, "
+                         "Dec. 1 at 6:30 p.m.")
     past_state = ("The Council is weighing what to require at the tank farms")
     idx = read(docs, "index.html")
     tank = read(docs, "tank-farms.html")
@@ -5279,10 +5295,10 @@ def test_homepage_and_tank_farms_lead_with_the_next_workshop(docs):
     assert hero_ask in idx_text
     assert bullet_state in idx_text
     assert past_state in idx_text
-    # the filer's workshop sentence carries the facts without inviting a past
-    # event, and the two bold facility names survive in the readings paragraph
-    assert ("Write to the city council today and attend the next city council "
-            "workshop") in idx_text
+    # the 2026-11-28 bullet list carries the venue and the wear-green ask
+    # inside the attend bullet
+    assert ("in South Portland High School Lecture Hall, 637 Highland Ave. "
+            "Wear green!") in idx_text
     assert "Wear green!" in idx_text
     assert idx_text.count("South Portland Terminal") >= 1 and "Citgo on Mechanic Street" in idx_text
     assert "require better technology at the tank farms" in idx
@@ -5291,7 +5307,7 @@ def test_homepage_and_tank_farms_lead_with_the_next_workshop(docs):
     # three occurrences on the homepage (banner strip, hero, workshop bullet),
     # two on tank-farms (banner strip, workshop bullet).
     assert idx.count("637 Highland Ave") == 3
-    assert bullet_state in tank_text
+    assert tank_bullet_state in tank_text
     assert "require better technology at the tank farms" in tank
     assert "make public what special counsel advises" in tank
     assert tank.count("637 Highland Ave") == 2
@@ -5322,15 +5338,16 @@ def test_homepage_hero_card_row131_copy_button_and_mission(docs):
     """
     idx = read(docs, "index.html")
     hero = idx[idx.index('<section class="hero">'):idx.index('<section class="section section--intro')]
-    # paragraph one keeps the filer's text through "Wear green!" and stops there
-    assert "South Portland High School Lecture Hall, 637 Highland Ave. Wear green!</p>" in hero
-    assert "Wear green! Email the Council" not in hero, (
-        "the email ask must open its own paragraph, not ride the meta line")
-    # paragraph two is the kept email line with its exclamation point, and
-    # the Act now button rides inside it, inline (the operator's first-given
-    # shape; the callout's CTA row is the site's own grammar for it)
-    assert ('Email the Council and tell them now is the time to act! '
-            '<a class="btn btn--cta" href="act-now.html">Act now</a></p>') in hero
+    # 2026-11-28 operator direct edit (supersedes the row-131 shape above):
+    # paragraph one ends on "strongest action possible." and the ask is a
+    # two-item bullet list whose attend bullet ends on "Wear green!"; the
+    # email-ask line is gone from the card and the Act now button rides its
+    # own ask paragraph.
+    assert "strongest action possible.</p>" in hero
+    assert '<ul class="hero__list">' in hero
+    assert "637 Highland Ave. Wear green!</li>" in hero
+    assert "Email the Council and tell them now is the time to act!" not in hero, (
+        "the 2026-11-28 operator edit removed the email-ask line from the card")
     # the dropped sentence is gone from the card; the callout still carries
     # the substance it named
     assert "ask it to require better technology" not in hero, (
@@ -5351,6 +5368,10 @@ def test_homepage_hero_card_row131_copy_button_and_mission(docs):
         "the .hero__mission rule went with the line (row 149)")
     meta = re.search(r"\.hero__meta\s*\{([^}]*)\}", css)
     assert meta and "0.95rem" in meta.group(1)
+    # the 2026-11-28 ask list inherits the card's secondary look (same size
+    # and color family as hero__meta) so the card reads as one block
+    lst = re.search(r"\.hero__list\s*\{([^}]*)\}", css)
+    assert lst and "0.95rem" in lst.group(1) and "var(--cyan-soft)" in lst.group(1)
 
 
 def test_homepage_org_line_is_the_row149_board_header(docs):
@@ -5436,11 +5457,13 @@ def test_hero_card_cta_row157_spacing_and_size(docs):
     cta = re.search(r"(?m)^\.btn--cta\s*\{([^}]*)\}", css)
     assert cta and "background: var(--red-kite-dark)" in cta.group(1)
     assert cta and "color: #fff" in cta.group(1)
-    # placement held from row 131: the button rides inside the ask paragraph
+    # placement held from row 131; since the 2026-11-28 operator edit the
+    # button rides its own ask paragraph rather than the email line, and the
+    # scoped rule still applies to it
     idx = read(docs, "index.html")
     hero = idx[idx.index('<section class="hero">'):idx.index('<section class="section section--intro')]
-    assert ('Email the Council and tell them now is the time to act! '
-            '<a class="btn btn--cta" href="act-now.html">Act now</a></p>') in hero
+    assert ('<p class="hero__ask"><a class="btn btn--cta" href="act-now.html">'
+            'Act now</a></p>') in hero
 
 
 def test_about_workshop_is_past_tense(docs):
