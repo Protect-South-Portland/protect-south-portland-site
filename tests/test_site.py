@@ -4016,18 +4016,53 @@ def test_act_now_dec_1_venue_hotpatch(docs):
     assert "on or off the agenda" not in act
     # act-now's workshop paragraph links the landing page
     assert '<a href="dec-1-workshop.html">meeting details, directions and talking points</a>' in act
-    # the landing page: agenda portals, the rule-cited packet deadline,
-    # the map link to the street address, and the 🚨 now appearing twice on
-    # the built page: once in the banner strip and once in the operator's own
-    # heading edit (fork commit 5fc0397, "🚨 NEW Meeting Location")
-    for portal in ("https://go.boarddocs.com/me/sport/Board.nsf/Public",
-                   "https://www.southportland.gov/AgendaCenter",
-                   "https://www.southportland.gov/calendar.aspx?CID=22"):
-        assert portal in landing, portal
-    assert "agenda packets must be published by 4:30 p.m. on the Friday before the meeting week" in landing
+    # the landing page: the map link to the street address, and the 🚨 now
+    # appearing twice on the built page: once in the banner strip and once in
+    # the operator's own heading edit (fork commit 5fc0397, "🚨 NEW Meeting
+    # Location"); the agenda links are pinned by
+    # test_dec_1_agenda_is_posted below
     assert ('href="https://www.google.com/maps/search/?api=1&amp;query=637%20Highland%20Ave%2C%20'
             'South%20Portland%2C%20ME"') in landing
     assert landing.count("🚨") == 2
+
+
+def test_dec_1_agenda_is_posted(docs):
+    """Operator-directed leg, 2026-11-28: the city posted the Dec. 1 agenda
+    on its Diligent Community portal (document 54588, verified 200 from the
+    CLI on 2026-11-28; its item E is the tank-farm air-quality workshop,
+    'Discuss Options and Strategy for the Substantial Reduction of Emissions
+    and the Prevention of Potentially-Related Health Harm to Residents').
+    The page must link the posted agenda and the working portal, stop
+    promising a future share, and must not ship BoardDocs (403 from the CLI)
+    as a link.
+    """
+    landing = read(docs, "dec-1-workshop.html")
+    landing_text = reading_text(landing)
+    agenda = ("https://southportland-gov.community.diligentoneplatform.com/"
+              "document/54588/City%20Council%20Meeting%20-%20Dec%2001%202026")
+    portal = ("https://southportland-gov.community.diligentoneplatform.com/"
+              "Portal/MeetingInformation.aspx?Org=Cal&amp;Id=2627")
+    # the posted agenda is linked directly, plainly labelled
+    assert f'href="{agenda}"' in landing
+    assert "Read the Dec. 1 agenda" in landing_text
+    # the workshop item is named from the agenda itself
+    assert "item E" in landing_text
+    assert ("Discuss Options and Strategy for the Substantial Reduction of "
+            "Emissions") in landing_text
+    # the working Community portal is the packet path; BoardDocs is gone
+    assert f'href="{portal}"' in landing
+    assert "boarddocs.com" not in landing
+    # Agenda Center stays only as a secondary link with its limitation named
+    assert "southportland.gov/AgendaCenter" in landing
+    # the old promise of a future share is gone, and with it the packet
+    # deadline sentence that only mattered while the agenda was unposted
+    assert "share the agenda when it posts" not in landing_text
+    assert "published by 4:30 p.m. on the Friday before the meeting week" not in landing_text
+    # the calendar stays; the alert line survives only in its truthful form:
+    # writing to the address asks for alerts about future agendas
+    assert "calendar.aspx?CID=22" in landing
+    assert "Workshop alerts" in landing
+    assert "future workshop agendas" in landing_text
     # talking points derive only from approved site copy
     assert "strongest action possible" in landing
     assert "staff and special counsel will be delivering a report" in landing
