@@ -2,7 +2,7 @@
   "leg": "Cut-rider #12 orphan measurements (ledger row 151)",
   "recorded": "2026-11-25",
   "method": "headless Chromium over the freshly built docs/: for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "645f020b14eb70572a11fcf0859bd3941f2738dfb32052390d2749b2da1cc8a7",
+  "page_sha256": "ee562455fc37319a5240d2eada6c7b19b6b2c35ce66018baa5f7d83c1098b1ee",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
@@ -40,5 +40,5 @@
       }
     ]
   },
-  "note": "sha and counts refreshed on the row-153 head (the inline calendar-close script changed act-now.html bytes, not wrapping: counts 2/2/4 and 7/9/5 unchanged). Refreshed again 2026-11-27 for the row-159 venue hotpatch: the new venue string first measured with a 1-word 'Ave.' orphan at 412, fixed by keeping the street one unbreakable unit (637&nbsp;Highland&nbsp;Ave.) — fresh headless-Chromium measurement at both pinning widths, counts now 2/2/3 (412) and 7/9/8 (1440)"
+  "note": "sha and counts refreshed on the row-153 head (the inline calendar-close script changed act-now.html bytes, not wrapping: counts 2/2/4 and 7/9/5 unchanged). Refreshed again 2026-11-27 for the row-159 venue hotpatch: the new venue string first measured with a 1-word 'Ave.' orphan at 412, fixed by keeping the street one unbreakable unit (637&nbsp;Highland&nbsp;Ave.) — fresh headless-Chromium measurement at both pinning widths, counts now 2/2/3 (412) and 7/9/8 (1440). Refreshed again 2026-11-28 for the shared footer strip removal (operator ruling dl-20261128T155052-4ea8): the strip sat below the ask block, so wrapping was never in play — fresh headless-Chromium measurement at both pinning widths returned identical counts, 2/2/3 (412) and 7/9/8 (1440); only the sha moved."
 }

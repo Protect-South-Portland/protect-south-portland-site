@@ -2021,8 +2021,13 @@ def test_homepage_top_is_forward_looking(docs):
 # ---- dated footer strip, dead-link sweep                                      ----
 
 DATED_PHRASE = "Next: City Council workshop - Tuesday, Oct. 27, 6 p.m., South Portland High School."
-# Ruling A (2026-11-05): the fallback call to action that replaces it in the
-# shared footer strip on every page.
+# Ruling A (2026-11-05) put this sentence in the shared footer strip on every
+# page. Superseded 2026-11-28 (operator ruling, decision log
+# dl-20261128T155052-4ea8): the strip is removed sitewide — with the alert
+# banner at the top each page carried two competing call-to-action moments.
+# The sentence itself stays genuine page copy on act-now.html,
+# report-an-odor.html and tank-farms.html, so the removal pin below bans the
+# strip and the footer link shape, never the phrase alone.
 ACTION_PHRASE = "Report every odor."
 # Recorded correction (2026-11-25, ledger row 125), the operator's directive
 # verbatim: 'remove "sign the petition" language, petition was already
@@ -2087,32 +2092,36 @@ def test_act_now_in_header_nav(docs):
         assert m and 'href="act-now.html"' in m.group(0), name
 
 
-def test_action_strip_every_page(docs):
-    # Ruling A (2026-11-05): the dated workshop strip is retired. The footer
-    # strip now carries the fallback call to action, linked to the page that
-    # branches into the odor paths. Since the 2026-11-24 page-set revision that
-    # page is act-now.html. Recorded correction (2026-11-25, ledger row 125),
-    # the operator's directive verbatim: 'remove "sign the petition" language,
-    # petition was already delivered' — the petition sentence left the strip
-    # and the strip's target still branches into the odor path.
+def test_shared_footer_strip_removed_and_retired_phrases_stay_gone(docs):
+    # Ruling A (2026-11-05) retired the dated Oct. 27 strip and put a fallback
+    # call to action in the shared footer strip on every page. Superseded
+    # 2026-11-28 (operator ruling, decision log dl-20261128T155052-4ea8): the
+    # shared strip is gone sitewide — with the alert banner at the top each
+    # page carried two competing call-to-action moments. The sentence itself
+    # stays genuine page copy on act-now.html, report-an-odor.html and
+    # tank-farms.html, so the pins below ban the strip and the footer link
+    # shape, never the phrase. The other retirement pins stay: the Oct. 27
+    # dated strip (ruling A) and the delivered petition's sign language
+    # (row 125, recorded 2026-11-25).
     for name in html_files(docs):
         if name in REDIRECT_PAGES:
             continue
         page = read(docs, name)
         assert DATED_PHRASE not in page, f"{name}: the retired Oct. 27 strip is still present"
-        assert ACTION_PHRASE in page, name
         assert "Sign the petition" not in page, (
             f"{name}: the delivered petition's sign language is retired (row 125)")
         assert DATED_COMMENT not in page, f"{name}: internal DATED comment leaked into served HTML"
-        assert 'class="action-strip"' in page, name
-        assert re.search(
-            r'<a href="act-now\.html">Report every odor\.</a>',
-            page), name
-    # and the target really is the branch page: the way to report an odor
-    # lives there, and the petition form is offered nowhere
+        assert 'class="action-strip"' not in page, (
+            f"{name}: the shared footer strip was removed 2026-11-28 "
+            "(dl-20261128T155052-4ea8)")
+        assert not re.search(
+            r'<a href="act-now\.html">' + re.escape(ACTION_PHRASE) + r"</a>",
+            page), f"{name}: the footer strip's link is retired"
+    # the odor path is still real page copy where it belongs: act-now.html
+    # branches into it, and the delivered petition's form is offered nowhere
     act = read(docs, "act-now.html")
     assert PETITION_URL not in act, "the delivered petition's form is retired (row 125)"
-    assert 'href="report-an-odor.html"' in act, "the strip promises the odor path"
+    assert 'href="report-an-odor.html"' in act, "act-now must keep the odor path as page copy"
 
 
 def test_no_public_todo_strings(docs):
@@ -6537,8 +6546,6 @@ def test_visual_brand_experiment_tokens_replace_the_orange_family():
     alert = _css_block(css, ".alert-strip {")
     assert "var(--red-kite-dark)" in alert
     assert "var(--red-kite-darker)" in _css_block(css, ".alert-strip:hover {")
-    strip_link = _css_block(css, ".action-strip a {")
-    assert "var(--red-kite-dark)" in strip_link
     placeholder = _css_block(css, ".placeholder-block {")
     assert "var(--red-kite)" in placeholder
     assert "var(--red-kite-dark)" in _css_block(css, ".placeholder-block strong {")
@@ -6559,9 +6566,10 @@ def test_visual_brand_experiment_tokens_replace_the_orange_family():
 def test_visual_brand_experiment_contrast_recomputes_from_the_tokens():
     """Row 135: every changed pair is recomputed from the shipped tokens.
 
-    The floors: 4.5:1 for text (the CTA label, alert strip, action-strip
-    links, placeholder strong, the highlight roles), measured on the surface
-    each role actually renders on.
+    The floors: 4.5:1 for text (the CTA label, alert strip, placeholder
+    strong, the highlight roles), measured on the surface each role actually
+    renders on. The action-strip pairs that shared this table retired with the
+    strip itself (2026-11-28, dl-20261128T155052-4ea8).
     """
     css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
     v = _css_variables(css)
@@ -6571,8 +6579,6 @@ def test_visual_brand_experiment_contrast_recomputes_from_the_tokens():
         ("--highlight", "--mist", "links on the mist band"),
         ("--highlight", "--teal-100", "links on the callout tint"),
         ("--highlight", "--cyan-soft", "links on the callout fill"),
-        ("--red-kite-dark", "--cyan-soft", "action-strip links"),
-        ("--red-kite-darker", "--cyan-soft", "action-strip link hover"),
     )
     for fg_token, bg_token, role in pairs:
         ratio = _contrast_ratio(_css_color(v[fg_token], v),
