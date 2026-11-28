@@ -5649,9 +5649,11 @@ def test_button_rows_center_in_their_container(docs):
     assert ('<p class="cta-row"><a class="btn btn--cta" href="act-now.html">'
             "Act now</a>") in idx, (
         "the homepage callout's button row must use cta-row")
-    # the ghost lead-in is a text-and-button line: a plain paragraph, no class
-    assert "<p>Read the full campaign page:" in idx, (
-        "the campaign-page lead-in stays a left-aligned text line")
+    # 2026-11-28 operator aesthetic rejection: the lead-in + ghost line became
+    # a centered button-only cta-row like the other button rows
+    assert ('<p class="cta-row"><a class="btn btn--ghost" href="tank-farms.html">'
+            "Read the full campaign page</a></p>") in idx, (
+        "the campaign-page line is a centered button-only cta-row")
     bare = re.compile(r'<p(?:\s+(?!class="cta-row")[^>]*)?><a class="btn')
     for name in html_files(docs):
         # the hero's Act now paragraph rides its own pinned design (row 157)
@@ -6020,9 +6022,10 @@ def test_index_campaign_link_is_a_ghost_button_on_its_own_line(docs):
     """Operator CTA-lite ruling, 2026-11-28: the campaign-page invitation is
     not discourse-CTA-lite buried at the end of a dense paragraph.
 
-    The readings paragraph ends on its own period and the invitation moves to
-    the next line as a secondary button in the site's existing ghost grammar,
-    keeping every word including the "Read the full campaign page:" lead-in.
+    The readings paragraph ends on its own period and the invitation moved to
+    its own line. 2026-11-28 operator aesthetic rejection: the lead-in +
+    ghost line became a centered button-only .cta-row; the section h2 already
+    names the campaign, so the button alone carries the invitation.
     """
     page = read(docs, "index.html")
     start = page.index("Concerning readings were collected near all the tanks")
@@ -6030,13 +6033,15 @@ def test_index_campaign_link_is_a_ghost_button_on_its_own_line(docs):
     assert "Read the full campaign page" not in paragraph, (
         "the campaign-page invitation must not sit at the end of the readings "
         "paragraph (operator CTA-lite ruling, 2026-11-28)")
-    assert ('<a class="btn btn--ghost" href="tank-farms.html">'
-            "South Portland Tank Farms</a>") in page, (
-        "the invitation rides a ghost button (operator CTA-lite ruling, "
-        "2026-11-28)")
+    # 2026-11-28 operator aesthetic rejection: button-only centered row, no
+    # lead-in text beside the button
+    assert ('<p class="cta-row"><a class="btn btn--ghost" href="tank-farms.html">'
+            "Read the full campaign page</a></p>") in page, (
+        "the invitation is a centered ghost button-only row (operator "
+        "aesthetic ruling, 2026-11-28)")
     tail = page[page.index("</p>", start):page.index("</p>", start) + 300]
-    assert "Read the full campaign page:" in tail, (
-        "the lead-in text survives on the button's own line")
+    assert "Read the full campaign page:" not in tail, (
+        "the lead-in colon text is gone; the label lives in the button")
 
 
 def test_row86_brace_blocks_are_guidance_not_copy(docs):
