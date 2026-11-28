@@ -70,13 +70,14 @@ EXTERNAL_ALLOWLIST = (
     # Calendar dropdown links Google's standard no-auth template URL
     # (calendar.google.com/render?action=TEMPLATE) — a hand-built link to the
     # reader's own calendar, not an embedded widget or service script.
-    "calendar.google.com",
-    "docs.google.com",
-    "drive.google.com",
     # 2026-11-27 (Dec. 1 venue hotpatch): the workshop landing page links
     # Google's address-only Maps search for 637 Highland Ave — a hand-built
     # directions link, like the calendar template above; BoardDocs carries
-    # the city's own meeting packets.
+    # the city's own meeting packets. The bare google.com entry (suffix
+    # match: host == entry or host.endswith("." + entry)) subsumes the
+    # calendar/docs/drive.google.com entries this list used to carry one by
+    # one; the comments above name what each Google host is actually linked
+    # for.
     "google.com",
     "go.boarddocs.com",    "diligentoneplatform.com",
     "smellmycity.org",
@@ -3928,7 +3929,7 @@ def test_act_now_wear_green_ask_splits_before_the_meeting_sentence(docs):
     second line; suggest a paragraph break before the last sentence. The
     browser read found exactly one orphan in the featured-block asks after
     the #11 gutter: the Wear-green step's last line at 412px is the single
-    word "Road." The fix is the filer's own suggestion: the step splits
+    word "Ave." The fix is the filer's own suggestion: the step splits
     before its last sentence, "Wear green and come to the City Council
     meeting." keeping the lede weight and the meeting facts moving to a
     second paragraph of the same weight. Facts stay in the featured block -
@@ -3969,7 +3970,7 @@ def test_act_now_ask_paragraphs_pin_no_orphans(docs):
     count >= 2 - and that the built page's sha256 is still the one measured,
     so any future act-now.html change invalidates the pin until a fresh
     browser measurement is recorded (the pre-fix build fails this pin on the
-    sha256 and, once measured, on the Wear-green step's 1-word "Road." line
+    sha256 and, once measured, on the Wear-green step's 1-word "Ave." line
     at 412).
     """
     path = os.path.join(ROOT, "tests", "evidence",
@@ -5137,6 +5138,48 @@ def test_act_now_featured_panel_is_the_green_field(docs):
         "the base callout's 1.2em margin is the 'before' the gap is measured against")
     # the CTA's ring follows the family's dark-surface convention on the panel
     assert ".callout--ask .btn:focus-visible { outline-color: var(--cyan-soft); }" in css
+
+
+def test_ask_panel_headings_render_white_on_the_teal_field(docs):
+    """PR #161 round-1 review FAIL, dec-1-workshop.html (full-class reviewer,
+    2026-11-28): the page's ask card opens on an h2, and the generic
+    `h2 { color: var(--teal-900) }` base rule colored it the SAME
+    #1d3e40 the `.callout--ask` panel is filled with - a 1:1 pair, the
+    heading rendered invisible (pixel-verified: flat fill from the card top
+    to the first "What:" line at 412, an ~84px blank band at 1440), a WCAG
+    1.4.3 failure. The fix follows the site's one dark-band heading
+    precedent, `.section--teal h2, .section--teal h3 { color: #fff; }`:
+    a `.callout--ask h2, .callout--ask h3` rule that declares white ink and
+    carries the margin-top the card's first heading needs, so the page
+    drops its inline style. act-now.html's ask panel holds no heading
+    today, but the rule protects it if one is ever added. The pin refuses
+    any future edit that drops the white declaration, and recomputes the
+    pair from the shipped token so the figure cannot drift."""
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    v = _css_variables(css)
+    block = _css_block(css, ".callout--ask h2, .callout--ask h3 {")
+    decls = _css_declarations(block[block.index("{") + 1:])
+    assert decls.get("color", "").strip() == "#fff", (
+        ".callout--ask h2/h3 must declare color: #fff; the base h2 rule "
+        "paints var(--teal-900) ink, the same #1d3e40 the panel is filled "
+        "with, so the heading renders invisible on the card")
+    assert decls.get("margin-top", "").strip() == "0", (
+        "the panel's first heading rides the rule's margin-top: 0, as the "
+        "page's inline style did before the fix")
+    ratio = _contrast_ratio((255, 255, 255), _css_color(v["--teal-900"], v))
+    assert ratio >= 4.5, (
+        f"white on the ask panel measures {ratio:.2f}:1; the panel title is "
+        "body-size text, so AA wants 4.5:1")
+    # the heading is structural: the card opens on it, and the margin comes
+    # from the rule, not from an inline style on the page
+    page = read(docs, "dec-1-workshop.html")
+    card_at = page.index('<div class="callout callout--ask">')
+    heading_at = page.index("<h2", card_at)
+    assert page[card_at:heading_at].count("\n") <= 1, (
+        "the ask card must open on its h2 title")
+    assert 'style="margin-top' not in page[heading_at:page.index("</h2>", heading_at)], (
+        "the heading's top margin belongs to the .callout--ask h2 rule now; "
+        "the page carries no inline style")
 
 
 def test_act_now_primary_cta_holds_two_equal_steps(docs):
