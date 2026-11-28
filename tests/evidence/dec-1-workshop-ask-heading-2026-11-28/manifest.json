@@ -1,0 +1,46 @@
+{
+  "leg": "PR #161 round-1 review FAIL fix: dec-1-workshop.html ask-card heading rendered invisible (white-on-white defect class: teal-900 ink on the teal-900 card fill, 1:1, WCAG 1.4.3)",
+  "date": "2026-11-28",
+  "branch": "fix/dec1-ask-card-heading (cut fresh from origin/main 8cd639f, the operator's heading-edit merge; the round-1 reviewer diffed both heads and confirmed this card h2 stands unchanged on merged main)",
+  "defect": "site/pages/dec-1-workshop.html carried an h2 inside the dark .callout--ask card. styles.css colors every h2 var(--teal-900) = #1d3e40 and .callout--ask fills the card the SAME #1d3e40, with no .callout--ask h2 rule, so the card title 'Tuesday, Dec. 1 - City Council workshop on the tank farms' rendered at 1:1 contrast (pixel-verified flat by the round-1 reviewer from card top to the first 'What:' line at 412, ~84px blank band at 1440)",
+  "fix": "one CSS rule following the site's one dark-band heading precedent (.section--teal h2, .section--teal h3 { color: #fff; }): .callout--ask h2, .callout--ask h3 { color: #fff; margin-top: 0; } - the rule also carries the top margin, so the page's inline style=\"margin-top:0\" on the h2 is removed. act-now.html's ask panel holds no heading today; the rule protects it if one is ever added. White on --teal-900 recomputes to 11.49:1, well over the 4.5:1 AA text floor",
+  "pin": "test_ask_panel_headings_render_white_on_the_teal_field (tests/test_site.py): refuses any future edit that drops the white declaration or the margin, recomputes the pair from the shipped token, and pins the card opening on its h2 with no inline style. Written first and confirmed FAILING on the pre-fix tree (ValueError: rule absent), PASSING after",
+  "computed_style_probe": {
+    "412": {"heading_text": "Tuesday, Dec. 1 - City Council workshop on the tank farms", "computed_color": "rgb(255, 255, 255)", "card_bg": "rgb(29, 62, 64)", "computed_margin_top": "0px", "inline_style": null, "font_size": "25.2px"},
+    "1440": {"heading_text": "Tuesday, Dec. 1 - City Council workshop on the tank farms", "computed_color": "rgb(255, 255, 255)", "card_bg": "rgb(29, 62, 64)", "computed_margin_top": "0px", "inline_style": null, "font_size": "34.2px"}
+  },
+  "spacing_fix": {
+    "decision": "dl-20261128T154217-1bad (operator screenshot via the lane): the card's two CTA pills rendered touching (zero gap) and flush against the card's bottom edge; the only separator was the single text space between two inline anchors with every margin stripped",
+    "fix": "mirrors the .signup .btn convention (the row owns the button's spacing): .callout--ask p:last-child { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 6px; } and .callout--ask .btn { margin: 0; } (supersedes the old margin-bottom: 0 rule). The inline space stays in the markup, harmless under flex gap; no nbsp added",
+    "bottom_offset_choice": "margin-bottom: 6px - the smallest offset that visibly separates the pills from the card's padding edge at both pinning widths (measured 25px total pills-to-card-bottom at 412 and 1440: the card's 18px padding-bottom + 6px offset + 1px border) without reading as a stray band",
+    "measured_after": {
+      "412": {"row_display": "flex", "row_gap": "12px", "pills_wrap_vertically": true, "vertical_gap_between_stacked_pills_px": 12, "pills_bottom_to_card_bottom_px": 25},
+      "1440": {"row_display": "flex", "row_gap": "12px", "inter_pill_gap_px": 12, "pills_bottom_to_card_bottom_px": 25}
+    },
+    "act_now_spotcheck": "the .callout--ask .btn margin zero moves act-now.html's panel buttons too (top margin 0.4rem dropped); suite stayed green (325 passed) and a 412 spot capture of the act-now panel read clean: buttons still centered under their asks, the meeting sentence still wraps with a 3-word last line (no orphan regression)",
+    "scope_note": "the post-publish design-director review of all pages is a separate queued lane item, explicitly not this leg"
+  },
+  "pixel_verification": "full-page captures at both pinning widths, read and verified by this leg: the card title renders in white ink above the What/When/Where/Wear lines at 412 and 1440; the round-1 reviewer's blank band is gone. The operator's 'NEW Meeting Location' section h2 (line 27, merged 8cd639f) renders unchanged in teal on white below the card, and is a different element from the card h2 this leg fixes",
+  "captures": [
+    "dec-1-workshop-412.png (sha256 cc9ab6185c5586c6d72aeafc79f3846caaca4c9e0a45da880fd28e422482bf9d, full page at 412, post both fixes)",
+    "dec-1-workshop-1440.png (sha256 195cd03744b9fd27b2bf6a85658b5fd781b1e452c0f5ee44a1bb73880e29e3b5, full page at 1440, post both fixes)",
+    "card-top-412.png (sha256 132af5d4a408d78312fbabe9ab87740fb3bfdae5134a0660652f291110cda3fb, top 1500px crop read for the contrast verification)",
+    "card-top-1440.png (sha256 cbf77b97963ec5c6173de39ee8f3ed11c027b9ce400b215e347ada6ee210d059, top 1500px crop read for the contrast verification)",
+    "ask-card-412.png (sha256 a552378103d9b0952b47483aea14a5c08297b5aa7da6531d73cd6af2f76779c7, card crop read for the spacing verification: stacked pills, real gap, bottom breathing room)",
+    "ask-card-1440.png (sha256 74e339174b83189ee55b6b47f85b2d42deb4d9230d50dc460ed3cbd872a9e0d4, card crop read for the spacing verification: side-by-side pills, 12px gap, bottom breathing room)",
+    "act-now-spotcheck-412.png (sha256 5446e3f1a948c11f5321ed5485dccd01e5988880442fe6059194dc18937d9758, full page) and act-now-spotcheck-412-card.png (sha256 a5381fe60d602780cfd097404a3a0938e97888c753bc03f8a0ae41bd3f04f31b, card crop)"
+  ],
+  "measured_bytes": {
+    "docs/dec-1-workshop.html sha256": "3f0237a61153c97e5d31b4e501bb1e28338f5f736b66b335d483d991ffa6708b",
+    "site/styles.css sha256": "04b0e917010750571453dadb3326cad234c9562de23457d6436c3ec13d6c40fd"
+  },
+  "checks": {"suite": "325 passed, 1 skipped (baseline 324 + this leg's pin), re-run green after the advisory docstring/allowlist edits", "scanner": "0 findings on docs/ (tools/psp_public.scan_tree)"},
+  "advisory_foldins": [
+    "row-151 orphan test docstrings corrected: the pre-fix 1-word orphan line was 'Ave.' not 'Road.' (the recorded JSON was already correct; both docstrings are now stale-free)",
+    "EXTERNAL_ALLOWLIST: the bare google.com entry subsumes the three specific google host entries (calendar/docs/drive) under the suffix match; the subdomain entries are removed and the comments name what each Google host is linked for"
+  ],
+  "advisory_left": [
+    "the single old-venue sentence in the 'meeting moved' paragraph stays: the round-1 reviewer JUDGED IT ACCEPTABLE (superseded change history on a venue-change notice)",
+    "the 412 h1 orphan ('venue' alone on its last line) is advisory, not a defect; left untouched"
+  ]
+}
