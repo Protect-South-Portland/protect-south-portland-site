@@ -4041,7 +4041,7 @@ def test_dec_1_agenda_is_posted(docs):
     agenda = ("https://southportland-gov.community.diligentoneplatform.com/"
               "document/54588/City%20Council%20Meeting%20-%20Dec%2001%202026")
     portal = ("https://southportland-gov.community.diligentoneplatform.com/"
-              "Portal/MeetingInformation.aspx?Org=Cal&amp;Id=2627")
+              "Portal/MeetingInformation.aspx?Id=2627")
     # the posted agenda is linked directly, plainly labelled
     assert f'href="{agenda}"' in landing
     assert "Read the Dec. 1 agenda" in landing_text
@@ -4049,8 +4049,12 @@ def test_dec_1_agenda_is_posted(docs):
     assert "item E" in landing_text
     assert ("Discuss Options and Strategy for the Substantial Reduction of "
             "Emissions") in landing_text
-    # the working Community portal is the packet path; BoardDocs is gone
+    # the working Community portal is the packet path; BoardDocs is gone.
+    # The body-level list URL is the portal's own canonical nav link for the
+    # City Council Meeting body (verified from the portal root's markup);
+    # the Org=Cal query form must not ship
     assert f'href="{portal}"' in landing
+    assert "MeetingInformation.aspx?Org=Cal" not in landing
     assert "boarddocs.com" not in landing
     # Agenda Center stays only as a secondary link with its limitation named
     assert "southportland.gov/AgendaCenter" in landing
