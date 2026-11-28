@@ -5635,10 +5635,11 @@ def test_button_rows_center_in_their_container(docs):
     City Council emails pair sat left-aligned in a bare, classless paragraph.
     One reusable .cta-row class carries the centering in styles.css, and
     every button-only paragraph wears it. Text-and-button lines (the task-B
-    ghost lead-in) keep plain paragraphs. Two exemptions: dec-1-workshop.html
-    is operator-held by the lane's DO NOT guard, and the hero's Act now
-    paragraph rides its own pinned design inside the dark card; any new
-    button-only row elsewhere must wear the class or this fails.
+    ghost lead-in) keep plain paragraphs. Two exemptions: the hero's Act now
+    paragraph rides its own pinned design inside the dark card, and the
+    row-131 family keeps its shape; any new button-only row elsewhere must
+    wear the class or this fails. (dec-1-workshop.html was released for the
+    conversion by operator addendum, 2026-11-28.)
     """
     css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
     rule = re.search(r"\.cta-row\s*\{([^}]*)\}", css)
@@ -5653,11 +5654,9 @@ def test_button_rows_center_in_their_container(docs):
         "the campaign-page lead-in stays a left-aligned text line")
     bare = re.compile(r'<p(?:\s+(?!class="cta-row")[^>]*)?><a class="btn')
     for name in html_files(docs):
-        page = read(docs, name)
-        if name == "dec-1-workshop.html":
-            continue  # operator-held by the lane's DO NOT guard
         # the hero's Act now paragraph rides its own pinned design (row 157)
-        page = page.replace('<p class="hero__ask"><a class="btn', "")
+        page = read(docs, name).replace(
+            '<p class="hero__ask"><a class="btn', "")
         m = bare.search(page)
         assert not m, (
             f"{name}: a button-only paragraph does not wear cta-row: "
