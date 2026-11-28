@@ -5903,6 +5903,29 @@ def test_index_benzene_paragraph_keeps_two_bold_runs(docs):
         f"bold belongs on the facility names only, found {runs}")
 
 
+def test_index_campaign_link_is_a_ghost_button_on_its_own_line(docs):
+    """Operator CTA-lite ruling, 2026-11-28: the campaign-page invitation is
+    not discourse-CTA-lite buried at the end of a dense paragraph.
+
+    The readings paragraph ends on its own period and the invitation moves to
+    the next line as a secondary button in the site's existing ghost grammar,
+    keeping every word including the "Read the full campaign page:" lead-in.
+    """
+    page = read(docs, "index.html")
+    start = page.index("Concerning readings were collected near all the tanks")
+    paragraph = page[start:page.index("</p>", start)]
+    assert "Read the full campaign page" not in paragraph, (
+        "the campaign-page invitation must not sit at the end of the readings "
+        "paragraph (operator CTA-lite ruling, 2026-11-28)")
+    assert ('<a class="btn btn--ghost" href="tank-farms.html">'
+            "South Portland Tank Farms</a>") in page, (
+        "the invitation rides a ghost button (operator CTA-lite ruling, "
+        "2026-11-28)")
+    tail = page[page.index("</p>", start):page.index("</p>", start) + 300]
+    assert "Read the full campaign page:" in tail, (
+        "the lead-in text survives on the button's own line")
+
+
 def test_row86_brace_blocks_are_guidance_not_copy(docs):
     """Ledger row 86, operator ruling 2026-11-24, verbatim: "You should read
     content inside {{}} as stage instructions/agent guidance from [the copy
