@@ -89,15 +89,13 @@ NAV_BODY = """
 </header>
 """
 
-# Ruling A (2026-11-05): the dated Oct. 27 workshop strip is retired. The
-# shared footer now carries the ruling's fallback call to action, linked to the
-# action page that branches into both odor paths and the petition. Since the
-# 2026-11-24 page-set revision that page is act-now.html: it carries the
-# petition and offers the Report an odor child page.
+# Ruling A (2026-11-05) put a fallback call-to-action strip above the shared
+# footer. Superseded 2026-11-28 (operator ruling, decision log
+# dl-20261128T155052-4ea8): the strip is removed sitewide — with the alert
+# banner at the top each page carried two competing call-to-action moments.
+# The "Report every odor." sentence stays page copy on act-now.html,
+# report-an-odor.html and tank-farms.html; it no longer ships from here.
 FOOTER_BODY = """
-<div class="action-strip" role="note">
-  <p><a href="act-now.html">Report every odor.</a></p>
-</div>
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
