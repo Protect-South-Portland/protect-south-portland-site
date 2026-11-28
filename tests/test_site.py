@@ -4120,7 +4120,44 @@ def test_dec_1_agenda_is_posted(docs):
     assert "staff and special counsel will be delivering a report" in landing
     assert "Clear Skies Ordinance" in landing
     # no fabricated agenda items and no invented entrance guidance
-    assert "Agenda:" not in landing and "entrance" not in landing.lower()
+    # 2026-11-28 (operator map directive): real entrance guidance now ships,
+    # backed by the operator's own annotated satellite map, so the old
+    # "no invented entrance guidance" guard becomes: the guidance that ships
+    # is the operator's map figure, not invented prose
+    assert "Agenda:" not in landing
+    assert "cafeteria-side entrance" in landing_text
+    assert "assets/photos/lecture-hall-map.png" in landing
+
+
+def test_dec_1_ships_annotated_lecture_hall_map(docs):
+    """Operator directive, 2026-11-28: the Dec. 1 landing page ships the
+    annotated lecture-hall map inside the NEW Meeting Location section, with
+    the entrance-to-hall guidance in the alt text and the credit line in the
+    caption. The image ships verbatim as a regular blob (never LFS: Pages
+    serves these bytes directly), and its width is capped so the 845px image
+    never upscales past its real size.
+    """
+    landing = read(docs, "dec-1-workshop.html")
+    section = landing[landing.index("🚨 NEW Meeting Location"):landing.index("The agenda</h2>")]
+    assert 'src="assets/photos/lecture-hall-map.png"' in section, (
+        "the annotated map must ship inside the NEW Meeting Location section")
+    assert ("enter at the cafeteria-side entrance (1), then follow the "
+            "arrows a short walk to the Lecture Hall (2)") in section, (
+        "the alt text must carry the entrance-to-hall guidance")
+    assert "Base imagery: Google Maps, annotated." in section, (
+        "the caption must keep the imagery credit")
+    assert 'class="figure figure--map"' in section, (
+        "the figure must be capped with the scoped width rule")
+    # the image ships verbatim as a real PNG, never an LFS pointer
+    img = os.path.join(ROOT, "site", "assets", "photos", "lecture-hall-map.png")
+    assert os.path.exists(img), "the map file is missing from site assets"
+    with open(img, "rb") as f:
+        assert f.read(4) == b"\x89PNG", (
+            "the map must ship as a real PNG, not a pointer")
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    map_rule = re.search(r"\.figure--map\s*\{([^}]*)\}", css)
+    assert map_rule and "max-width" in map_rule.group(1), (
+        "the map figure must be capped so the 845px image never upscales")
 
 
 def test_every_button_variant_keeps_a_visible_focus_ring_on_its_surface(docs):
