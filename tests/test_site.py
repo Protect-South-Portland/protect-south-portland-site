@@ -4180,6 +4180,26 @@ def test_dec_1_ships_annotated_lecture_hall_map(docs):
         "the map figure must be capped so the 845px image never upscales")
 
 
+def test_dec_1_add_to_calendar_links_shipped_ics(docs):
+    """Operator directive, 2026-11-28: the Dec. 1 landing page carries its own
+    Add to Calendar button under the move-explanation paragraph, linking the
+    ICS the site already serves (the same file the act-now dropdown links;
+    no new calendar asset is generated).
+    """
+    landing = read(docs, "dec-1-workshop.html")
+    section = landing[landing.index("🚨 NEW Meeting Location"):landing.index("The agenda</h2>")]
+    assert ('<a class="btn btn--cta" '
+            'href="assets/calendar/city-council-workshop-2026-12-01.ics" '
+            'download="city-council-workshop-2026-12-01.ics">'
+            "Add to Calendar</a>") in section, (
+        "the venue section must carry an Add to Calendar button linking the "
+        "shipped ICS (operator directive, 2026-11-28)")
+    assert os.path.exists(os.path.join(
+        ROOT, "docs", "assets", "calendar",
+        "city-council-workshop-2026-12-01.ics")), (
+        "the linked ICS must ship with the build")
+
+
 def test_every_button_variant_keeps_a_visible_focus_ring_on_its_surface(docs):
     """Ledger row 95: the family keeps a visible ring wherever it renders.
 
