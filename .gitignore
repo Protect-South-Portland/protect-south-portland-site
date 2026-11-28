@@ -13,3 +13,6 @@ tests/evidence/uat-snapshots/
 # Pages claim its hostname the moment it serves main. The cutover PR
 # commits the CNAME deliberately with www.protectsouthportland.org.
 docs/CNAME
+
+# Agent worktrees live here, never in the checkout.
+/.worktrees/

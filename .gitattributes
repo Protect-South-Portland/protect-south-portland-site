@@ -1,0 +1,13 @@
+# Git LFS: forward-only adoption (operator ruling dl-20261128T185910-8a69,
+# 2026-11-28). Patterns cover future binary evidence captures only. Nothing
+# retroactive: files already committed as regular blobs stay that way, and
+# nothing under docs/ may ever match, because GitHub Pages cannot serve LFS
+# pointers and the staging serve copies the committed docs/ tree verbatim.
+tests/evidence/**/*.png filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.webp filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.gif filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.mov filter=lfs diff=lfs merge=lfs -text
+tests/evidence/**/*.pdf filter=lfs diff=lfs merge=lfs -text
