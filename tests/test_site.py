@@ -5773,8 +5773,22 @@ def test_button_rows_center_in_their_container(docs):
     """
     css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
     rule = re.search(r"\.cta-row\s*\{([^}]*)\}", css)
-    assert rule and "text-align: center" in rule.group(1), (
-        ".cta-row must carry the centering rule near the .btn family")
+    assert rule, ".cta-row must be declared near the .btn family"
+    body = rule.group(1)
+    # 2026-11-28 operator spacing ruling: the row owns spacing — flex + 12px
+    # gap, matching the ask-card convention; the &nbsp; separators are gone
+    assert "display: flex" in body and "justify-content: center" in body, (
+        ".cta-row must center its buttons with flex + justify-content")
+    gap = re.search(r"gap:\s*([0-9.]+)px", body)
+    assert gap and float(gap.group(1)) >= 12, (
+        ".cta-row must own real inter-button spacing: gap >= 12px")
+    # no .cta-row row ships a literal &nbsp; separator anywhere
+    for name in html_files(docs):
+        page = read(docs, name)
+        for row in re.findall(r'<p class="cta-row">(.*?)</p>', page, re.S):
+            assert "&nbsp;" not in row, (
+                f"{name}: a cta-row still carries a literal &nbsp; separator; "
+                "the gap owns the spacing (operator ruling, 2026-11-28)")
     idx = read(docs, "index.html")
     assert ('<p class="cta-row"><a class="btn btn--cta" href="act-now.html">'
             "Act now</a>") in idx, (
