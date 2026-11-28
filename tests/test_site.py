@@ -2580,11 +2580,19 @@ def test_strip_back_to_doc_pages(docs):
                     "Rulemaking", "LD 71", "Media coverage"):
         assert heading in tank, f"campaign page missing {heading}"
     # the archive-note ruling survives the fold: one standing note above the
-    # record, no inline corrections, superseded figure verbatim and unique
-    assert "An archive, not a snapshot." in tank
-    assert "Some figures in it are now out of date." in tank
-    assert tank.count("An archive, not a snapshot.") == 1
-    assert tank.index("An archive, not a snapshot.") < \
+    # record, no inline corrections, superseded figure verbatim and unique.
+    # 2026-11-28 (operator brand-voice ruling): the "An archive, not a
+    # snapshot" aphorism and "word for word" go; the note keeps its
+    # load-bearing honesty disclosure (one emissions figure corrected since,
+    # added at a9a8fdf because the archive carried one corrected figure)
+    assert "The record below is what the campaign published at the time" in tank
+    assert "with one emissions figure corrected since." in tank, (
+        "the archive note must keep the corrected-figure disclosure")
+    assert "Some figures are now out of date." in tank
+    assert "An archive, not a snapshot." not in tank
+    assert "word for word" not in tank
+    assert tank.count("The record below is what the campaign published at the time") == 1
+    assert tank.index("The record below is what the campaign published at the time") < \
         tank.index("How we got here: EPA and Global Partners in court")
     assert "600 tons" in tank
     built = []
@@ -2630,7 +2638,7 @@ def test_strip_back_to_doc_pages(docs):
     # archive-note ruling), so the ban is on NEW agent copy, not the record.
     # The strongest honest form: the cap figure appears nowhere except
     # inside the archived record section, exactly once.
-    tank_body = tank[tank.index("An archive, not a snapshot."):]
+    tank_body = tank[tank.index("The record below is what the campaign published at the time"):]
     assert tank_body.count("104 tons") == 1, (
         "the cap figure must appear only in the archived record")
     for name in html_files(docs):
