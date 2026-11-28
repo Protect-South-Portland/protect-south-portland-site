@@ -4017,8 +4017,9 @@ def test_act_now_dec_1_venue_hotpatch(docs):
     # act-now's workshop paragraph links the landing page
     assert '<a href="dec-1-workshop.html">meeting details, directions and talking points</a>' in act
     # the landing page: agenda portals, the rule-cited packet deadline,
-    # the map link to the street address, and the 🚨 riding the banner strip
-    # alone (count 1 on the built page; the page's own copy uses no emoji)
+    # the map link to the street address, and the 🚨 now appearing twice on
+    # the built page: once in the banner strip and once in the operator's own
+    # heading edit (fork commit 5fc0397, "🚨 NEW Meeting Location")
     for portal in ("https://go.boarddocs.com/me/sport/Board.nsf/Public",
                    "https://www.southportland.gov/AgendaCenter",
                    "https://www.southportland.gov/calendar.aspx?CID=22"):
@@ -4026,7 +4027,7 @@ def test_act_now_dec_1_venue_hotpatch(docs):
     assert "agenda packets must be published by 4:30 p.m. on the Friday before the meeting week" in landing
     assert ('href="https://www.google.com/maps/search/?api=1&amp;query=637%20Highland%20Ave%2C%20'
             'South%20Portland%2C%20ME"') in landing
-    assert landing.count("🚨") == 1
+    assert landing.count("🚨") == 2
     # talking points derive only from approved site copy
     assert "strongest action possible" in landing
     assert "staff and special counsel will be delivering a report" in landing
