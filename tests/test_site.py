@@ -5550,6 +5550,44 @@ def test_buttons_keep_breathing_room(docs):
         ".btn needs at least 8px of vertical padding")
 
 
+def test_button_rows_center_in_their_container(docs):
+    """Design-system rule (operator ruling 2026-11-28): a container whose
+    content is only buttons centers them; text-and-button lines stay
+    left-aligned.
+
+    The finding came from the homepage campaign callout, where the Act now +
+    City Council emails pair sat left-aligned in a bare, classless paragraph.
+    One reusable .cta-row class carries the centering in styles.css, and
+    every button-only paragraph wears it. Text-and-button lines (the task-B
+    ghost lead-in) keep plain paragraphs. Two exemptions: dec-1-workshop.html
+    is operator-held by the lane's DO NOT guard, and the hero's Act now
+    paragraph rides its own pinned design inside the dark card; any new
+    button-only row elsewhere must wear the class or this fails.
+    """
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    rule = re.search(r"\.cta-row\s*\{([^}]*)\}", css)
+    assert rule and "text-align: center" in rule.group(1), (
+        ".cta-row must carry the centering rule near the .btn family")
+    idx = read(docs, "index.html")
+    assert ('<p class="cta-row"><a class="btn btn--cta" href="act-now.html">'
+            "Act now</a>") in idx, (
+        "the homepage callout's button row must use cta-row")
+    # the ghost lead-in is a text-and-button line: a plain paragraph, no class
+    assert "<p>Read the full campaign page:" in idx, (
+        "the campaign-page lead-in stays a left-aligned text line")
+    bare = re.compile(r'<p(?:\s+(?!class="cta-row")[^>]*)?><a class="btn')
+    for name in html_files(docs):
+        page = read(docs, name)
+        if name == "dec-1-workshop.html":
+            continue  # operator-held by the lane's DO NOT guard
+        # the hero's Act now paragraph rides its own pinned design (row 157)
+        page = page.replace('<p class="hero__ask"><a class="btn', "")
+        m = bare.search(page)
+        assert not m, (
+            f"{name}: a button-only paragraph does not wear cta-row: "
+            f"{m.group(0) if m else ''}")
+
+
 # ---- callout layout guard ------------------------------------------------
 
 _VOID_TAGS = frozenset({
