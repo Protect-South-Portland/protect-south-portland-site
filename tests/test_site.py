@@ -678,6 +678,17 @@ def test_staging_bar_copy_time_hash_and_feedback(docs):
     assert "feedback.rel = 'noopener noreferrer'" in js
     assert ("aria-label', 'Feedback — file a comment on the staging preview'"
             in js), "the accessible name"
+    # 2026-11-28 (operator directive): the Feedback href seeds the GitHub
+    # new-issue title with the same build sha the bar displays — built from
+    # the shared buildSha slice, URL-encoded. The feedback repo's issue form
+    # (website-feedback.yml) has no build-info field, so the title carries it.
+    assert "feedback.href = FEEDBACK_URL + '&title=' +" in js, (
+        "the seeded title must extend the base FEEDBACK_URL (with its "
+        "template param kept)")
+    assert "encodeURIComponent('[' + buildSha + '] Feedback on Staging Site')" in js, (
+        "the title must be URL-encoded around the build sha")
+    assert js.count("buildSha") >= 2, (
+        "one source of truth: the display and the link share the buildSha")
 
 
 def test_staging_bar_is_sticky_and_seats_the_stack():
