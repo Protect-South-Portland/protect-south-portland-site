@@ -2,7 +2,7 @@
   "leg": "Cut-rider #12 orphan measurements (ledger row 151)",
   "recorded": "2026-11-28",
   "method": "headless Chromium over the freshly built docs/: for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "baeffc636b70c974ba7e5ac8b88d988cfdd4711933027d122c7cc8de581e1849",
+  "page_sha256": "020654d4c1e02b5bca56862f910cc707ed348624c61535f4e50391d97d0eebd4",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [

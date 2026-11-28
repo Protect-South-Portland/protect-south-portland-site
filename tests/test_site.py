@@ -5085,6 +5085,18 @@ def test_act_now_each_ask_centers_its_own_control(docs):
     # each column carries exactly one control, centered beneath its paragraph
     assert first.count('class="btn btn--cta"') == 1
     assert '<details class="cal-add">' in second
+    # 2026-11-28 (operator directive): the meeting column's control line
+    # carries the calendar dropdown AND a "More details" secondary button to
+    # the Dec 1 landing page, side by side in the same centered line —
+    # btn--light, the panel's own secondary treatment (ghost's teal ink would
+    # be unreadable on the dark panel)
+    assert ('<a class="btn btn--light" href="dec-1-workshop.html">'
+            "More details</a>") in second, (
+        "the meeting column must carry a More details button to "
+        "dec-1-workshop.html (operator directive, 2026-11-28)")
+    # side by side, not stacked: the dropdown renders inline in the action line
+    assert re.search(r"\.cal-add \{[^}]*display: inline-block", css, re.S), (
+        "the calendar dropdown must render inline so the pair shares one line")
     assert steps.count('class="ask-step__action"') == 2
     # the action line follows its column's ask paragraph in document flow
     assert first.index("<strong>Email the Council</strong>") < first.index('class="ask-step__action"')
@@ -5230,15 +5242,18 @@ def test_act_now_cta_tiles_lead_the_grid(docs):
     # the grid-hole closure: the first card spans the full row (row 129)
     css = read(docs, "styles.css")
     assert ".card-grid--act .card:first-child { grid-column: 1 / -1; }" in css
-    # the tile actions are the cards' own card__more grammar, not buttons.
+    # tile actions are the cards' own card__more grammar, not buttons.
     # Recorded correction (2026-11-25, ledger row 129), the operator's
     # directive: the page gains an Add to Calendar dropdown, and its trigger
     # renders the previously unrendered `.btn--light` family member on the
     # panel. The pin's intent is unchanged and still asserted below: the four
-    # cards' actions stay card__more links; the only btn--light on the page is
-    # the calendar summary, never a card action.
-    assert act.count("btn--light") == 1
+    # cards' actions stay card__more links; btn--light renders only on panel
+    # controls, never a card action. 2026-11-28 (operator directive): the
+    # meeting column gains the More details button beside the calendar
+    # dropdown, so the page carries exactly two: the summary and that button.
+    assert act.count("btn--light") == 2
     assert '<summary class="btn btn--light">Add to Calendar</summary>' in act
+    assert '<a class="btn btn--light" href="dec-1-workshop.html">More details</a>' in act
     assert '<a class="card__more" href="share-your-story.html">SHARE YOUR STORY →</a>' in body
     assert "WORKSHOP DETAILS" not in body
     # the glow is the only difference, and it is built from palette tokens
