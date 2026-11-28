@@ -4019,6 +4019,18 @@ def test_act_now_calendar_closes_on_outside_click_and_escape(docs):
     assert ">Google Calendar</a>" in act
     assert ">Apple / download .ics</a>" in act
     assert "Copy this link into your calendar app." in act
+    # feedback #13 (2026-11-28): the popup gains a visible [X] close control
+    # in its top corner, with the same close grammar as the alert strip
+    # (bordered &times;, aria-label, keyboard-focusable) and wired to the
+    # same close-and-refocus handler as Escape
+    assert '<button class="cal-add__close" type="button" aria-label="Close calendar">' in act, (
+        "the calendar popup must carry a [X] close control with an aria-label "
+        "(feedback #13)")
+    assert "cal-add__close" in script, (
+        "the close button must be wired in the same enhancement block")
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    assert re.search(r"\.cal-add__close\s*\{[^}]*position:\s*absolute", css), (
+        "the close button must sit in the popup's corner via scoped CSS")
 
 
 def test_act_now_dec_1_venue_hotpatch(docs):
