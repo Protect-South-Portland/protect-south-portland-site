@@ -1,0 +1,108 @@
+{
+  "leg": "PR #164 review verdict fix: act-now.html's ask action row wrapped the calendar pill and the More details pill into a 0px contact",
+  "date": "2026-11-28",
+  "branch": "fix/dec1-ask-card-heading (PR #164 tip a986c76, plus this spacing-repair commit)",
+  "defect": "0f4b6c2 put the Add to Calendar summary and the More details pill in one .ask-step__action line on act-now.html. a986c76's .callout--ask .btn { margin: 0 } removed the vertical margin that on main (0f4b6c2, old margin rule) held 7.2px between the tips of the two wrapped pills. Measured at 412 on the a986c76 build, the two white .btn--light capsules touched edge to edge: the wrapped vertical gap was 0.00px (below 1599.02 == above 1599.02), the dl-20261128T154217-1bad defect class, two touching white capsules reading as one blob",
+  "fix": "the row owns its spacing, following 506f355's .cta-row precedent and the dec-1 ask card's own p:last-child row: .ask-step__action { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }. Scoped to .ask-step__action, which only act-now.html carries, so the dec-1 card's p:last-child row does not move. The literal &nbsp; separator between the two controls is removed from site/pages/act-now.html: under flex gap it would render as a stray anonymous flex item and put ~27.5px between the pills on one line instead of the site's 12px convention (the same separator removal 506f355 made on the .cta-row pages)",
+  "pin": "test_act_now_action_row_keeps_its_gap_when_the_pills_wrap (tests/test_site.py): asserts the rule, asserts the fix stays scoped (the dec-1 card's row keeps flex + 12px), and asserts this recorded measurement against the built page's sha256. Written first and confirmed FAILING on the a986c76 tree before the CSS rule existed",
+  "method": "bb browser-automation headless Chrome over a local python http.server on the built docs/, one viewport per width (412, 1440); getBoundingClientRect of .cal-add, the More details anchor and .ask-step__action inside the second ask step; the before numbers come from a second server rooted at a copy of the same build with docs/act-now.html and docs/styles.css restored from a986c76 (the pre-fix bytes)",
+  "page_sha256": "b39e173416c16298f6a9e9428213fcf12b892384aad37395d9d0a0f5360373fb",
+  "widths": {
+    "412": {
+      "lines_before": 2,
+      "row_display_before": "block",
+      "gap_axis": "vertical",
+      "gap_px_before": 0,
+      "row_height_px_before": 108.41,
+      "lines_after": 2,
+      "row_display_after": "flex",
+      "row_gap_after": "12px",
+      "gap_px_after": 12,
+      "row_height_px_after": 120.41,
+      "calendar_pill_after": {
+        "top": 1544.81,
+        "bottom": 1599.02,
+        "left": 97.69,
+        "right": 314.3
+      },
+      "more_pill_after": {
+        "top": 1611.02,
+        "bottom": 1665.22,
+        "left": 117.45,
+        "right": 294.55
+      },
+      "row_center_px": 206.0,
+      "calendar_pill_center_px": 205.99
+    },
+    "1440": {
+      "lines_before": 1,
+      "row_display_before": "block",
+      "gap_axis": "horizontal",
+      "gap_px_before": 10.44,
+      "row_height_px_before": 68.2,
+      "lines_after": 1,
+      "row_display_after": "flex",
+      "row_gap_after": "12px",
+      "gap_px_after": 12,
+      "row_height_px_after": 68.2,
+      "calendar_pill_after": {
+        "top": 968.86,
+        "bottom": 1023.06,
+        "left": 781.64,
+        "right": 998.25
+      },
+      "more_pill_after": {
+        "top": 968.86,
+        "bottom": 1023.06,
+        "left": 1010.25,
+        "right": 1187.34
+      },
+      "row_center_px": 984.5,
+      "pair_center_px": 984.49
+    }
+  },
+  "email_row_unchanged": {
+    "412": {
+      "row_display_before": "block",
+      "row_display_after": "flex",
+      "pill_before": [
+        92.31,
+        319.67
+      ],
+      "pill_after": [
+        92.31,
+        319.67
+      ],
+      "center_delta_px": -0.01,
+      "row_height_px": 54.2
+    },
+    "1440": {
+      "row_display_before": "block",
+      "row_display_after": "flex",
+      "pill_before": [
+        341.81,
+        569.17
+      ],
+      "pill_after": [
+        341.81,
+        569.17
+      ],
+      "center_delta_px": -0.01,
+      "row_height_px": 68.2
+    }
+  },
+  "delta_verdict": {
+    "dec1_ask_card": "re-checked on this build, unchanged from the PR #164 recording: .callout--ask p:last-child still reads display:flex, flex-wrap:wrap, gap:12px; at 412 the two pills wrap with a 12px vertical gap and sit 25px above the card's bottom edge; at 1440 they share one line with a 12px gap and the same 25px bottom offset; the card h2 still computes rgb(255,255,255) on the rgb(29,62,64) fill",
+    "conclusion": "the transferred verdict's dec-1 findings were re-checked and are unchanged"
+  },
+  "captures": [
+    "before-412.jpg (sha256 9672c6d9d2caf46147c0e0c1a18c72cd3791b2909b812529663325861a937ace; viewport capture at 412 of the pre-fix build: the two white pills touch edge to edge)",
+    "after-412.jpg (sha256 9685615ad63f424d7e626f01f6f93f013ab68d4f7e090c6ba7718191b22f441e; viewport capture at 412 after the fix: two lines, 12px between the pills)",
+    "after-1440.jpg (sha256 eb9663f99baa5faf38483d74faf8b060d12849e28cd09b07ad49f97b53be0a14; viewport capture at 1440 after the fix: one line, 12px between the pills, both on the shared axis)"
+  ],
+  "measured_bytes": {
+    "docs/act-now.html sha256": "b39e173416c16298f6a9e9428213fcf12b892384aad37395d9d0a0f5360373fb",
+    "site/styles.css sha256": "cb830e2f2bdc5a55655e8e64866a1b1dd40b17cb4426a46e79ad44663e8df566",
+    "site/pages/act-now.html sha256": "6dfbc1a88998b017c2480c55e30877239e2eabe1a296d5632a339eee77eefc40"
+  }
+}
