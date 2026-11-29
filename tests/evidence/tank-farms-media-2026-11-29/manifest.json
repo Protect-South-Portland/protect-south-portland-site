@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-29",
+  "leg": "issue #9 follow-up media-coverage additions to tank-farms.html (ledger row 160)",
+  "source": "staging-website-feedback issue #9, filer Alex Gulachenski (alexgulachenski-arch); every citation field fetched from the resolved page's own markup (og:title, JSON-LD, byline nodes), none from the filer's wording",
+  "entries_shipped": [
+    {
+      "title": "There's Something in the Air in South Portland, Maine",
+      "url": "https://insideclimatenews.org/news/11032026/south-portland-maine-petroleum-storage-tanks-emissions/",
+      "author_date": "Ryan Krugman and Sabrina Shankman, Inside Climate News and Boston Globe, Mar. 11, 2026",
+      "page_date": "March 11, 2026 (filer said 'March 2026')",
+      "fetched_status": 200
+    },
+    {
+      "title": "Is there something wrong with the air in South Portland, Maine?",
+      "url": "https://www.bostonglobe.com/2021/06/16/magazine/is-there-something-wrong-with-air-south-portland-maine/",
+      "author_date": "Kathryn Miles, Boston Globe Magazine, June 16, 2021",
+      "page_date": "June 16, 2021 (JSON-LD datePublished)",
+      "title_note": "the filer's title read 'wrong in the air'; the page's headline reads 'wrong with the air' and the page's wording ships",
+      "fetched_status": 200
+    },
+    {
+      "title": "Bill inspired by South Portland fuel tank emissions earns committee's endorsement",
+      "url": "https://www.pressherald.com/2021/05/24/bill-inspired-by-south-portland-fuel-tank-emissions-earns-committee-endorsement/",
+      "author_date": "Kevin Miller, May 24, 2021",
+      "page_date": "May 24, 2021",
+      "fetched_status": 200
+    }
+  ],
+  "reverified_already_on_main": [
+    "https://www.pressherald.com/2026/11/14/south-portland-tank-farms-require-strongest-possible-action-opinion/ (200, Nov 14, 2026, Chelsea Byun and Lucy Perkins)",
+    "https://www.pressherald.com/2026/11/10/south-portlands-tank-farm-has-been-linked-to-chronic-health-risks-now-what/ (200, page date Nov 10, 2026; the shipped 'Nov 2026' is the filer's wording, kept per row 149)",
+    "https://www.pressherald.com/2026/10/08/exposure-to-south-portland-tank-emissions-increases-cancer-chronic-illness-risks-report-says/ (200, published 2026-10-08, modified 2026-10-12; the shipped 'Oct 12, 2026' is the filer's wording, kept per row 149)"
+  ],
+  "url_verification": "all six issue-#9 links fetched 2026-11-29 with a browser UA following redirects: HTTP 200 each at its own URL, no redirect drift; the ICN URL 403s plain curl and was verified through the reader fetch with full content",
+  "format": "the section's existing entry format kept exactly (<a href>title</a> &mdash; author, date); placed by date so the list reads newest first; 24 items before, 27 after",
+  "captures": [
+    {
+      "file": "before-tank-farms-412.png",
+      "leg": "before",
+      "page": "tank-farms.html#media-coverage-section",
+      "bytes": 329806,
+      "sha256": "a7a9ed83cd67dd2191c49fe1a4841c420978f54a9b040698c418f859edd5d128"
+    },
+    {
+      "file": "before-tank-farms-1100.png",
+      "leg": "before",
+      "page": "tank-farms.html#media-coverage-section",
+      "bytes": 286664,
+      "sha256": "ecfec9b189f5722d5cb2d03fea32783c20e5bfce89d790d1415297d0958080f8"
+    },
+    {
+      "file": "after-tank-farms-412.png",
+      "leg": "after",
+      "page": "tank-farms.html#media-coverage-section",
+      "bytes": 374831,
+      "sha256": "40e731ba0eedab5b9e3308ee2508e239b979a05eed2cbb0d9bd42b80f624b17b"
+    },
+    {
+      "file": "after-tank-farms-1100.png",
+      "leg": "after",
+      "page": "tank-farms.html#media-coverage-section",
+      "bytes": 346990,
+      "sha256": "12763bd986bd363ff2a26bfd645d62aa7ed7a3578fb00981242d6d2e3ca9004b"
+    }
+  ],
+  "capture_method": "bb browser-automation headless Chrome, section clip of the 'Media coverage' h2 + its list, viewports 412 and 1100, local serve of the worktree's own docs/ build; every capture read before this manifest was written",
+  "checks": "suite 336 passed + 1 skipped (main baseline + the two new pins); release_check freshness and scan clean"
+}
