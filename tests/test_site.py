@@ -5198,6 +5198,70 @@ def test_act_now_calendar_dropdown_is_native_details(docs):
     assert "6:30 p.m." in act
 
 
+def test_act_now_action_row_keeps_its_gap_when_the_pills_wrap(docs):
+    """PR #164 review verdict (transferred 2026-11-28): the More details
+    markup 0f4b6c2 landed the calendar summary and the More details pill in
+    one .ask-step__action line. Both are .btn pills, and a986c76's
+    `.callout--ask .btn { margin: 0 }` removed the vertical separation the
+    wrapped pair carried on main (the review verdict measured 7.2px there,
+    on a main build with the old margin rule). Measured at 412 on the tip
+    build by this leg, the two white capsules touched edge to edge at 0px
+    and read as one blob: the dl-20261128T154217-1bad defect class again.
+
+    The fix follows the site's own row-owns-spacing precedent (506f355's
+    .cta-row, and the dec-1 ask card's p:last-child row in a986c76): the
+    action line is a wrapping flex row with a 12px gap, the pills keep their
+    zero margins, and each control centers on both axes. Scoped to
+    .ask-step__action so the dec-1 card's pinned row does not move.
+
+    The pin holds twice: the rule itself, and the RECORDED BROWSER
+    MEASUREMENT in tests/evidence/act-now-action-row-wrap-gap-2026-11-28/
+    measure.json - the wrapped pair's gap at 412 (0px before, 12px after on
+    the vertical axis), the one-line pair at 1440, and the sha256 of the
+    built page measured, so a future act-now.html edit invalidates the
+    recording until it is re-measured.
+    """
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    row = ".ask-step__action { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }"
+    assert row in css, (
+        "the action row must own its spacing as a wrapping flex row with a "
+        "12px gap; with .callout--ask .btn { margin: 0 } the wrapped pills "
+        "have no separator at all")
+    assert css.count(".ask-step__action { display: flex") == 1, (
+        "exactly one rule may put the action row into a flex line")
+    # the pills stay margined at zero: the row's gap is the only separator
+    assert ".callout--ask .btn { margin: 0; }" in css
+    # the dec-1 ask card's own row is pinned elsewhere and must not move:
+    # this leg scopes its fix to .ask-step__action
+    dec1_block = _css_block(css, ".callout--ask p:last-child")
+    dec1 = _css_declarations(dec1_block[dec1_block.index("{") + 1:])
+    assert dec1.get("display") == "flex" and dec1.get("flex-wrap") == "wrap", (
+        "the dec-1 card's CTA paragraph keeps its own wrapping flex row")
+    assert dec1.get("gap") == "12px", (
+        "the dec-1 card's CTA row keeps its 12px gap")
+    # the recorded measurement: wrap is layout-dependent, so the honest pin
+    # is the browser probe's own numbers against the built page's hash
+    path = os.path.join(ROOT, "tests", "evidence",
+                        "act-now-action-row-wrap-gap-2026-11-28", "measure.json")
+    measured = json.load(open(path, encoding="utf-8"))
+    assert measured["page_sha256"] == _act_now_page_sha256(docs), (
+        "measure.json measured a different act-now.html build; re-measure at "
+        "412 and 1440 and update the recording")
+    phone = measured["widths"]["412"]
+    assert phone["gap_px_before"] == 0, (
+        "the pre-fix recording must show the wrapped pair touching at 0px")
+    assert phone["lines_after"] == 2, (
+        "the recording must show the pair still wrapping at 412")
+    assert phone["gap_px_after"] >= 12, (
+        f"412: the wrapped pair measures {phone['gap_px_after']}px; two white "
+        "capsules that close the gap read as one blob")
+    wide = measured["widths"]["1440"]
+    assert wide["lines_after"] == 1, (
+        "the recording must show the pair on one line at 1440")
+    assert wide["gap_px_after"] >= 12, (
+        f"1440: the pair measures {wide['gap_px_after']}px apart on one line")
+
+
 def test_act_now_google_calendar_url_carries_the_right_utc_dates(docs):
     """Operator directive, 2026-11-25 (ledger row 129): the Google Calendar
     entry uses the standard no-auth template URL for the fixed event —

@@ -2,13 +2,13 @@
   "leg": "Cut-rider #12 orphan measurements (ledger row 151)",
   "recorded": "2026-11-28",
   "method": "headless Chromium over the freshly built docs/: for every .callout--ask .ask-step .lede paragraph, per-word Range rects grouped by line-top; last-line word count recorded at the two pinning widths",
-  "page_sha256": "020654d4c1e02b5bca56862f910cc707ed348624c61535f4e50391d97d0eebd4",
+  "page_sha256": "b39e173416c16298f6a9e9428213fcf12b892384aad37395d9d0a0f5360373fb",
   "pin_contract": "the sha256 must equal the built act-now.html's hash at test time, so any copy change invalidates the pin until a fresh measurement is recorded; every last_line_word_count must be >= 2",
   "widths": {
     "412": [
       {
         "last_line_word_count": 2,
-        "last_line": "city\u2019s authority.",
+        "last_line": "city’s authority.",
         "opening": "Email the Council and ask"
       },
       {
@@ -25,7 +25,7 @@
     "1440": [
       {
         "last_line_word_count": 7,
-        "last_line": "special counsel advises about the city\u2019s authority.",
+        "last_line": "special counsel advises about the city’s authority.",
         "opening": "Email the Council and ask"
       },
       {
@@ -39,5 +39,6 @@
         "opening": "The meeting is Tuesday, D"
       }
     ]
-  }
+  },
+  "remeasured_after": "2026-11-28 action-row spacing repair (PR #164): site/pages/act-now.html dropped the literal &nbsp; between the calendar dropdown and the More details pill, so the built page's sha256 moved; per this recording's pin_contract the browser measurement was re-run at both widths and every count is identical (412: 2/2/3, 1440: 7/9/8). Only page_sha256 changed."
 }
