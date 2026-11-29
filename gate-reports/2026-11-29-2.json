@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-29-2",
+  "review_model": "cove/vision:heavy",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "880274d2b19b9c239c79cdcb292db758f54f47d6052b4c7e16a90390aacbb2c4"
+    },
+    "about.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "5d5bb86d356d2348ebda54d949fc08fbd506ea127bdcc58d4b1887b09a83ccde"
+    },
+    "act-now.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "6579a16d2c4d1c2214920d67de52ae5ee4c724f6727669a626d4928fe2308330"
+    },
+    "clear-skies.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "138f4d9c78e09b1acb97c7c9eb95b90fd17677ff8f4eb78ae456ec1c6f8251cd"
+    },
+    "coastal-flooding.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "230df60e7229620e2e344090a0f43a0b22116c9c23092ddad97f17abcda8dc44"
+    },
+    "contact.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "968b3c0c1a418bff5b10a08915e1d1e820135a190cf3db6735ee81df3bdd7c94"
+    },
+    "dec-1-workshop.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "d4a02d8c8e514192159110e2bc38837ca01c4a337523feac4d55e5b2507f93ed"
+    },
+    "donate.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "b15fb839fe91f8a4c092d0befc4264c3d204fbf24defa501a5668a2ffb9cc427"
+    },
+    "fertilizer-ban.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c0fa69d1146b7531b7761311c75119fe751cba2aed1c374ccc66eceb362287e"
+    },
+    "index.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c178811c6d4cdb3144cf76c04efc01fbff9b98e7438b6a58379e264b7427bb6"
+    },
+    "library.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "newsletter.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c733f3dd9c1863517b1ff94be1d0a43d5c67c822fece158252de9eccf93b7490"
+    },
+    "our-campaigns.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "16dcc1e4221ef5701fd890e6b59d0f21ebf6dc44355e33aca7aabe0842990c00"
+    },
+    "past-work.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "ca78b74e4b8b606123896286e895ae0cdc00a1b85e251e12d7ffc9491c4f746e"
+    },
+    "pesticides.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "48e2a040095c48c3e0e70fa780c2a14ff9565aca5650b8e0878a65f448e1d1b9"
+    },
+    "press.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "report-an-odor.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "2d2666051cfcf92b8a56d57ba7a15dfb543e3e5eba558f9fcd270ef59bd8b9f5"
+    },
+    "share-your-story.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7fa111e3eabb21635672b650ec4fe1a5d38aeb6dfaa8b3dfc8ef1165cc5d4be3"
+    },
+    "tank-farms-history.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "tank-farms.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "a54946088c76291a06a9eb26a43a2965d28d7de9b5fd4366da4f85f95dd18c22"
+    },
+    "toolkit.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c55ba8c56330d7017ac43178a266ef1635903653019b5266dd1ab1ba0cee13ce"
+    },
+    "yard-south-proposal.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7af378d467271c42e991a20cee621ed11aa6393e0b61eeb5fb451e67eeb62843"
+    }
+  },
+  "scope_note": "PR #168 gate re-issue, reviewer thread thr_en48kixmsy-1. Full-class render re-review of tank-farms.html (round 2) at widths 412/768/1024/1100/1440 from a local rebuild of branch bb/fb-9-media-followup-2026-11-29 head 4110357ef0973dc2f831fe11c61f7b721f40d9fd (rebuilt docs/ byte-identical to the committed build): the three new media citations render in the section's entry format, placed by date, columns balance with no orphaned lines, tools/visual_check.sh geometric audit clean 50 width/page checks 700-1440. Widths 412/1100 corroborated by tests/evidence/tank-farms-media-2026-11-29/ after-captures. The other 21 entries (18 suite pages + 3 redirect stubs) carried unchanged from gate-reports/2026-11-29-1.json; their bytes are unchanged in this PR."
+}
