@@ -53,7 +53,7 @@ import publish
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_BASE_URL = "https://staging.protectsouthportland.org"
-DEFAULT_REPO = "cristoslc/protect-south-portland-site"
+DEFAULT_REPO = "Protect-South-Portland/protect-south-portland-site"
 
 LABELS = (
     ("staging-audit", "1d76db", "Automated staging audit digest (one per run)"),

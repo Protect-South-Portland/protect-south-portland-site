@@ -26,7 +26,7 @@ jobs:
         # newest report must match the tree the PR carries. The fork skips
         # this step: fork main is the work surface and may sit past the
         # report until the next release branch is cut.
-        if: github.repository == 'cristoslc/protect-south-portland-site'
+        if: github.repository == 'Protect-South-Portland/protect-south-portland-site'
         run: |
           report=$(ls gate-reports/*.json 2>/dev/null | sort | tail -1)
           if [ -n "$report" ]; then
