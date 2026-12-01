@@ -71,7 +71,7 @@ from staging_audit import (AuditInfraError, Finding, close_clean_digests,
 SITE_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 DEFAULT_BASE_URL = "https://staging.protectsouthportland.org/"
-DEFAULT_REPO = "cristoslc/protect-south-portland-site"
+DEFAULT_REPO = "Protect-South-Portland/protect-south-portland-site"
 
 SWEEP_LABELS = (
     ("payload-sweep", "0e8a16",

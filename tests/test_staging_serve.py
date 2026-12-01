@@ -398,7 +398,7 @@ def test_a_push_sweeps_untracked_bytecode_from_the_checkout(tmp_path):
 # The serve remote is now resolved explicitly and judged by host: a GitHub
 # push URL must name the fork exactly, otherwise the serve refuses loud.
 
-UPSTREAM_URL = "https://github.com/cristoslc/protect-south-portland-site.git"
+UPSTREAM_URL = "https://github.com/Protect-South-Portland/protect-south-portland-site.git"
 
 
 def _point_origin_at_upstream(repo):
@@ -471,9 +471,9 @@ def test_serve_remote_judges_urls_by_host():
     assert judge("/tmp/psp-serve-origin.git")
     assert judge("../origin.git")
     # any other GitHub repo, upstream included, is refused
-    assert not judge("https://github.com/cristoslc/"
+    assert not judge("https://github.com/Protect-South-Portland/"
                      "protect-south-portland-site.git")
-    assert not judge("git@github.com:cristoslc/"
+    assert not judge("git@github.com:Protect-South-Portland/"
                      "protect-south-portland-site.git")
 
 

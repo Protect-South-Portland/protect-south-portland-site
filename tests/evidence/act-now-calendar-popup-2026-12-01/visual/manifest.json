@@ -1,0 +1,92 @@
+{
+  "url": "http://127.0.0.1:8934/act-now.html",
+  "page": "docs/act-now.html",
+  "captures": [
+    {
+      "file": "act-now-412-closed.png",
+      "viewport": 412,
+      "state": "popup closed",
+      "clip": {
+        "x": 0,
+        "y": 195,
+        "width": 412,
+        "height": 1497.21875
+      },
+      "horizontal_overflow_px": 0
+    },
+    {
+      "file": "act-now-412-open-popup.png",
+      "viewport": 412,
+      "state": "popup open",
+      "clip": {
+        "x": 0,
+        "y": 195,
+        "width": 412,
+        "height": 1755.28125
+      },
+      "menu_bottom_beyond_callout_px": 242.06,
+      "horizontal_overflow_px": 0
+    },
+    {
+      "file": "act-now-768-closed.png",
+      "viewport": 768,
+      "state": "popup closed",
+      "clip": {
+        "x": 0,
+        "y": 140.34375,
+        "width": 768,
+        "height": 1106.484375
+      },
+      "horizontal_overflow_px": 0
+    },
+    {
+      "file": "act-now-1024-closed.png",
+      "viewport": 1024,
+      "state": "popup closed",
+      "clip": {
+        "x": 0,
+        "y": 140.34375,
+        "width": 1024,
+        "height": 997.71875
+      },
+      "horizontal_overflow_px": 0
+    },
+    {
+      "file": "act-now-1100-closed.png",
+      "viewport": 1100,
+      "state": "popup closed",
+      "clip": {
+        "x": 0,
+        "y": 140.34375,
+        "width": 1100,
+        "height": 936.0
+      },
+      "horizontal_overflow_px": 0
+    },
+    {
+      "file": "act-now-1440-closed.png",
+      "viewport": 1440,
+      "state": "popup closed",
+      "clip": {
+        "x": 0,
+        "y": 114.0625,
+        "width": 1440,
+        "height": 936.0
+      },
+      "horizontal_overflow_px": 0
+    },
+    {
+      "file": "act-now-1440-open-popup.png",
+      "viewport": 1440,
+      "state": "popup open",
+      "clip": {
+        "x": 0,
+        "y": 114.0625,
+        "width": 1440,
+        "height": 1260.265625
+      },
+      "menu_bottom_beyond_callout_px": 308.27,
+      "horizontal_overflow_px": 0
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "url": "http://127.0.0.1:8931/act-now.html",
+  "page": "docs/act-now.html",
+  "assertions": {
+    "opens_on_button_click": true,
+    "aria_state_expanded_when_open": true,
+    "closes_on_outside_click": true,
+    "aria_state_collapsed_when_closed": true,
+    "menu_hidden_when_closed": true,
+    "button_still_toggles_open": true,
+    "button_still_toggles_closed": true,
+    "closes_on_escape": true,
+    "escape_returns_focus_to_summary": true,
+    "closes_on_close_button": true,
+    "inside_click_keeps_popup_open": true,
+    "ics_link_downloads": true,
+    "gcal_link_opens_new_tab": true,
+    "gcal_link_opens_a_tab": true,
+    "gcal_link_not_swallowed_by_close_handler": true,
+    "opens_at_412": true,
+    "closes_on_outside_click_at_412": true,
+    "all_pass": true
+  },
+  "ax_state_open": {
+    "role": "DisclosureTriangle",
+    "name": "ADD TO CALENDAR",
+    "expanded": true
+  },
+  "attributes_open": {
+    "role": "DisclosureTriangle",
+    "aria-expanded-attribute": null,
+    "aria-controls-attribute": null
+  },
+  "ax_state_closed": {
+    "role": "DisclosureTriangle",
+    "name": "ADD TO CALENDAR",
+    "expanded": false
+  },
+  "download_filename": "city-council-workshop-2026-12-01.ics",
+  "gcal_href_prefix": "https://calendar.google.com/render",
+  "gcal_popup_url": "https://accounts.google.com/v3/signin/identifier",
+  "captures": [
+    "open-1440.png",
+    "closed-1440.png",
+    "escape-1440.png",
+    "close-button-1440.png",
+    "open-412.png",
+    "closed-412.png"
+  ]
+}
