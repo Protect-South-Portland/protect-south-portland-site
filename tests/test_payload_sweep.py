@@ -329,3 +329,15 @@ def test_workflow_sweeps_on_a_weekday_morning_and_files_issues():
     # the workflow names the psp_staging passphrase secret (as the audit's
     # workflow has since row 46)
     assert "PSP_STAGING_PASSPHRASE: ${{ secrets.PSP_STAGING_PASSPHRASE }}" in text
+
+
+def test_workflow_schedules_only_where_the_digest_repo_is_the_runner_repo():
+    # The digest is filed on the site repo; a staging-fork token cannot create
+    # issues there, which is why the fork's scheduled copy failed every weekday
+    # with "Resource not accessible by integration". The job guard keeps the
+    # schedule on the site repo and leaves workflow_dispatch available on the
+    # fork.
+    text = open(os.path.join(ROOT, ".github", "workflows",
+                             "payload-sweep.yml"), encoding="utf-8").read()
+    assert ("if: github.event_name != 'schedule' || github.repository == "
+            "'Protect-South-Portland/protect-south-portland-site'") in text

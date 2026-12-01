@@ -13,6 +13,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   audit:
+    # Same reason as the payload sweep: the digest lands on the site repo, and
+    # a staging-fork token cannot create issues there. Schedule on the site
+    # repo only; the fork keeps workflow_dispatch.
+    if: github.event_name != 'schedule' || github.repository == 'Protect-South-Portland/protect-south-portland-site'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
