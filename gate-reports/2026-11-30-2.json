@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-30-2",
+  "review_model": "cove/vision:heavy",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "880274d2b19b9c239c79cdcb292db758f54f47d6052b4c7e16a90390aacbb2c4"
+    },
+    "about.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "5d5bb86d356d2348ebda54d949fc08fbd506ea127bdcc58d4b1887b09a83ccde"
+    },
+    "act-now.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de"
+    },
+    "clear-skies.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "138f4d9c78e09b1acb97c7c9eb95b90fd17677ff8f4eb78ae456ec1c6f8251cd"
+    },
+    "coastal-flooding.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "230df60e7229620e2e344090a0f43a0b22116c9c23092ddad97f17abcda8dc44"
+    },
+    "contact.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "968b3c0c1a418bff5b10a08915e1d1e820135a190cf3db6735ee81df3bdd7c94"
+    },
+    "dec-1-workshop.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0e04e91fd7b8c6812b4fe27846d2707b69db94611b43c77a5c3ea6c228af30ba"
+    },
+    "donate.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "b15fb839fe91f8a4c092d0befc4264c3d204fbf24defa501a5668a2ffb9cc427"
+    },
+    "fertilizer-ban.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c0fa69d1146b7531b7761311c75119fe751cba2aed1c374ccc66eceb362287e"
+    },
+    "index.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c178811c6d4cdb3144cf76c04efc01fbff9b98e7438b6a58379e264b7427bb6"
+    },
+    "library.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "newsletter.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c733f3dd9c1863517b1ff94be1d0a43d5c67c822fece158252de9eccf93b7490"
+    },
+    "our-campaigns.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "16dcc1e4221ef5701fd890e6b59d0f21ebf6dc44355e33aca7aabe0842990c00"
+    },
+    "past-work.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "ca78b74e4b8b606123896286e895ae0cdc00a1b85e251e12d7ffc9491c4f746e"
+    },
+    "pesticides.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "48e2a040095c48c3e0e70fa780c2a14ff9565aca5650b8e0878a65f448e1d1b9"
+    },
+    "press.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "report-an-odor.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "2d2666051cfcf92b8a56d57ba7a15dfb543e3e5eba558f9fcd270ef59bd8b9f5"
+    },
+    "share-your-story.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7fa111e3eabb21635672b650ec4fe1a5d38aeb6dfaa8b3dfc8ef1165cc5d4be3"
+    },
+    "tank-farms-history.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "tank-farms.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "a54946088c76291a06a9eb26a43a2965d28d7de9b5fd4366da4f85f95dd18c22"
+    },
+    "toolkit.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c55ba8c56330d7017ac43178a266ef1635903653019b5266dd1ab1ba0cee13ce"
+    },
+    "yard-south-proposal.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7af378d467271c42e991a20cee621ed11aa6393e0b61eeb5fb451e67eeb62843"
+    }
+  },
+  "scope_note": "Scope: the staging-intake combination of three review legs onto fork main for operator review; reviewed at the combined tree 50e2599b3446fcf3fb57912af031f64888f3ae09 (fork main f593f36 + merge of bb/fb-9-media-followup-2026-11-29 @ 87a183c from gate 2026-11-29-2, merge of bb/act-now-fb-16-12-11-2026-11-29 @ 210cc68 from gate 2026-11-29-3, merge of bb/osm-directions-2026-11-30-thr_p8fsvdjgjv @ 2a2ddc2 from gate 2026-11-30-1). The three changed pages were verified byte-identical to the pages their source gates stamped (sha256 match for tank-farms.html vs 2026-11-29-2, act-now.html vs 2026-11-29-3, dec-1-workshop.html vs 2026-11-30-1), so their verdicts carry over re-stamped at this tree's page shas; the other 19 pages are unchanged from gate 2026-11-30-1's carry of 2026-11-29-1 and keep those verdicts. No new content was authored in this combination; docs/ rebuilt from the combined site/pages and verified fresh and scan-clean."
+}
