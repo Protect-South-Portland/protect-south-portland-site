@@ -3907,12 +3907,25 @@ def test_act_now_ask_columns_gain_a_wider_gutter():
     is this one): the in-tree citations read 143 per the collision ruling,
     the .cal-add margin rule reviewed as a no-op is gone, and no stylesheet
     citation reads the retired 142 number.
+
+    2026-11-29 update (#11 refiled, 2026-11-26): 40px still read crowded at
+    desktop widths. Candidate gutters 40/48/56/64/72 were measured in headless
+    Chromium at 412/768/1024/1100/1243/1440 (tests/evidence/
+    act-now-feedback-2026-11-29/probe_gutter.py); 72px orphaned the first ask
+    paragraph's last line at 1100, 1243 and 1440, so the rule ships 64px, the
+    widest candidate that keeps every pin width at two or more words. The 1024
+    single-word last line reproduces at the shipped 40px too (pre-existing).
+    The alignment judgment was re-run with both variants rendered (this leg's
+    evidence); the ask paragraphs stay LEFT-aligned and the controls stay
+    centered, per the row-150 judgment and the row-129/141 control rulings.
     """
     css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
-    # the gutter: doubled above 720px, unchanged below
+    # the gutter: row 150 doubled it to 40px; staging feedback #11 was refiled
+    # 2026-11-26 because 40px still read crowded at desktop widths, and the
+    # 2026-11-29 leg widened it to 64px above 720px only
     wide = re.search(
-        r"@media \(min-width: 720px\) \{\s*\.ask-steps \{ grid-template-columns: 1fr 1fr; gap: 40px; \}", css)
-    assert wide, "the min-width ask-steps rule must carry gap: 40px"
+        r"@media \(min-width: 720px\) \{\s*\.ask-steps \{ grid-template-columns: 1fr 1fr; gap: 64px; \}", css)
+    assert wide, "the min-width ask-steps rule must carry gap: 64px"
     assert re.search(r"\.ask-steps \{\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 18px;\n\}", css), (
         "the base (mobile stacked) gap stays 18px")
     # carried finding (2): citations read the ruled number

@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-29-3",
+  "review_model": "cove/vision:heavy",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "880274d2b19b9c239c79cdcb292db758f54f47d6052b4c7e16a90390aacbb2c4"
+    },
+    "about.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "5d5bb86d356d2348ebda54d949fc08fbd506ea127bdcc58d4b1887b09a83ccde"
+    },
+    "act-now.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de"
+    },
+    "clear-skies.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "138f4d9c78e09b1acb97c7c9eb95b90fd17677ff8f4eb78ae456ec1c6f8251cd"
+    },
+    "coastal-flooding.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "230df60e7229620e2e344090a0f43a0b22116c9c23092ddad97f17abcda8dc44"
+    },
+    "contact.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "968b3c0c1a418bff5b10a08915e1d1e820135a190cf3db6735ee81df3bdd7c94"
+    },
+    "dec-1-workshop.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "d4a02d8c8e514192159110e2bc38837ca01c4a337523feac4d55e5b2507f93ed"
+    },
+    "donate.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "b15fb839fe91f8a4c092d0befc4264c3d204fbf24defa501a5668a2ffb9cc427"
+    },
+    "fertilizer-ban.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c0fa69d1146b7531b7761311c75119fe751cba2aed1c374ccc66eceb362287e"
+    },
+    "index.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c178811c6d4cdb3144cf76c04efc01fbff9b98e7438b6a58379e264b7427bb6"
+    },
+    "newsletter.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c733f3dd9c1863517b1ff94be1d0a43d5c67c822fece158252de9eccf93b7490"
+    },
+    "our-campaigns.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "16dcc1e4221ef5701fd890e6b59d0f21ebf6dc44355e33aca7aabe0842990c00"
+    },
+    "past-work.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "ca78b74e4b8b606123896286e895ae0cdc00a1b85e251e12d7ffc9491c4f746e"
+    },
+    "pesticides.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "48e2a040095c48c3e0e70fa780c2a14ff9565aca5650b8e0878a65f448e1d1b9"
+    },
+    "report-an-odor.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "2d2666051cfcf92b8a56d57ba7a15dfb543e3e5eba558f9fcd270ef59bd8b9f5"
+    },
+    "share-your-story.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7fa111e3eabb21635672b650ec4fe1a5d38aeb6dfaa8b3dfc8ef1165cc5d4be3"
+    },
+    "tank-farms.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "2ba2b25d269e80e09d81f7aebc4fea2561c396456d06ce44153a2e5a1ad215df"
+    },
+    "toolkit.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c55ba8c56330d7017ac43178a266ef1635903653019b5266dd1ab1ba0cee13ce"
+    },
+    "yard-south-proposal.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7af378d467271c42e991a20cee621ed11aa6393e0b61eeb5fb451e67eeb62843"
+    }
+  },
+  "scope_note": "act-now feedback leg (#16 email example wording, #12 Tell-your-story paragraph split, #11 ask-steps gutter 40px to 64px, and the operator's 2026-11-29 wrapped-pill centering report). Reviewer: this thread reading its own captures directly, cove/vision:heavy, no flash in the verdict path. The review saw commit de0e6f3, whose docs/ tree is the fresh build of that commit (tools/build.py; release_check --freshness confirms committed docs equal a fresh build). act-now.html alone changed, so only its verdict is fresh: rounds 3, the prior 2 from gate 2026-11-29-1 (PR #164 defect round plus the definitive sweep) and this leg's full re-review. The other 18 source pages are carried forward unchanged from gate 2026-11-29-1; their bytes did not move, and this report stamps their hashes from the same build. The three generated redirect stubs (library, press, tank-farms-history) carry through gate_report's own handling. Visual review of act-now.html at 412/768/1024/1100/1243/1440 from the local rebuild: tests/evidence/act-now-feedback-2026-11-29/after-act-now-<width>.png (full page) and after-asksteps-<width>.png (the changed block), plus after-storycard and after-example crops for the two copy edits at 412 and 1440. Verdicts: at 412 the ask columns stack at the 18px gap and the pills hold their 12px wrap gap; at 768/1024/1100/1243/1440 the two columns read as separate blocks at 64px, and the controls centered and aligned. One known pre-existing condition recorded rather than passed by omission: at 1024 the first ask paragraph's last line is the single word authority. This reproduces on the shipped 40px build (before-asksteps-1024.png) and at every candidate gutter measured, so it is not this leg's creating; the site's no-orphan pin covers 412 and 1440 only, and 64px keeps both clean. Note on provenance: the prior child's unbacked claim that the gutter was verified at 412/768/1100/1243/1440 is replaced by this leg's real captures, and its 72px value was rejected by measurement, not accepted on its comment."
+}
