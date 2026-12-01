@@ -1,0 +1,30 @@
+{
+  "leg": "Board issue #13: the act-now Add to calendar popup closes on an outside click (re-verification and gate pass on fork main)",
+  "date": "2026-12-01",
+  "issue": "https://github.com/Protect-South-Portland/staging-website-feedback/issues/13",
+  "head_reviewed": "8bbd9228509baad33118d56b983d89ef94722ac5",
+  "verdict": "the requested behavior is already present on fork main and passes every proof below; this leg changed no page bytes",
+  "pattern_today": "Native <details class=\"cal-add\"> / <summary> disclosure (row 129), with one inline dependency-free script in the page body: a document-level click listener closes the element when the click lands outside the details subtree, a document-level keydown closes it on Escape and returns focus to the summary, and the popup's [X] button runs the same close-and-refocus handler. No framework, no script src, no second disclosure pattern.",
+  "aria_state": "The summary is a native disclosure: Chromium's accessibility tree exposes role DisclosureTriangle with expanded true/false as the element opens and closes (ax_state_open / ax_state_closed in behavior-proof.json). No manual aria-expanded or aria-controls attribute is written, because the platform state would then be duplicated and could drift.",
+  "history": "The outside-click and Escape behavior landed on fork main in 28ef6ca (2026-11-25); the corner [X] control landed in 4100447 (2026-11-28). Both were already covered by tests/test_site.py::test_act_now_calendar_closes_on_outside_click_and_escape.",
+  "captures": [
+    {"file": "open-1440.png", "viewport": 1440, "state": "popup open after a button click, before any outside click"},
+    {"file": "closed-1440.png", "viewport": 1440, "state": "immediately after a click on the h1, outside the popup"},
+    {"file": "escape-1440.png", "viewport": 1440, "state": "after Escape; popup closed and the summary re-focused"},
+    {"file": "close-button-1440.png", "viewport": 1440, "state": "after the [X] control; popup closed"},
+    {"file": "open-412.png", "viewport": 412, "state": "popup open after a button click"},
+    {"file": "closed-412.png", "viewport": 412, "state": "after a click outside the popup"}
+  ],
+  "visual_review": {
+    "files": "visual/act-now-<width>-closed.png for 412, 768, 1024, 1100, 1440 plus visual/act-now-{412,1440}-open-popup.png",
+    "manifest": "visual/manifest.json carries each capture's clip box and measured horizontal overflow",
+    "finding": "no visual defect in the reviewed set; horizontal overflow 0px at every width, popup closed and open; the page's copy, entry order and popup styling are untouched by this leg"
+  },
+  "scripts": [
+    {"file": "harness.py", "role": "headless Chromium behavior proofs over the built docs/ tree; writes behavior-proof.json and the six behavior captures"},
+    {"file": "capture_visual.py", "role": "five-width section crops over the built docs/ tree; writes visual/ and its manifest"}
+  ],
+  "behavior_proof": "behavior-proof.json",
+  "suite": "336 passed, 1 skipped (python -m pytest tests/ -q at head 8bbd922 + this leg's evidence and gate report)",
+  "not_shipped": "harness scripts live beside the evidence under tests/evidence, never in a production path"
+}
