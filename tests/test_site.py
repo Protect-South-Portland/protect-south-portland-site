@@ -70,15 +70,21 @@ EXTERNAL_ALLOWLIST = (
     # Calendar dropdown links Google's standard no-auth template URL
     # (calendar.google.com/render?action=TEMPLATE) — a hand-built link to the
     # reader's own calendar, not an embedded widget or service script.
-    # 2026-11-27 (Dec. 1 venue hotpatch): the workshop landing page links
-    # Google's address-only Maps search for 637 Highland Ave — a hand-built
-    # directions link, like the calendar template above; BoardDocs carries
-    # the city's own meeting packets. The bare google.com entry (suffix
-    # match: host == entry or host.endswith("." + entry)) subsumes the
-    # calendar/docs/drive.google.com entries this list used to carry one by
-    # one; the comments above name what each Google host is actually linked
-    # for.
+    # 2026-11-30 (privacy correction, operator report): the workshop page's
+    # two Google Maps directions links for 637 Highland Ave moved to
+    # OpenStreetMap's directions panel targeting the verified point
+    # (43.6220144, -70.2683686), so the Maps-search rationale below is
+    # retired; google.com stays allowlisted for the calendar template above
+    # and the toolkit document and Yard South drive records. The bare
+    # google.com entry (suffix match: host == entry or
+    # host.endswith("." + entry)) subsumes the calendar/docs/drive.google.com
+    # entries this list used to carry one by one; the comments above and in
+    # the toolkit leg name what each Google host is actually linked for.
     "google.com",
+    # 2026-11-30 (operator report): openstreetmap.org hosts the workshop
+    # page's directions links to the verified 637 Highland Ave point; the
+    # reader's origin stays with the reader instead of a Google geocode.
+    "openstreetmap.org",
     "go.boarddocs.com",    "diligentoneplatform.com",
     "smellmycity.org",
     "southportland2040.com",
@@ -4126,8 +4132,13 @@ def test_act_now_dec_1_venue_hotpatch(docs):
     # the operator's own heading edit (fork commit 5fc0397, "🚨 NEW Meeting
     # Location"); the agenda links are pinned by
     # test_dec_1_agenda_is_posted below
-    assert ('href="https://www.google.com/maps/search/?api=1&amp;query=637%20Highland%20Ave%2C%20'
-            'South%20Portland%2C%20ME"') in landing
+    # both directions links open OpenStreetMap's directions panel with the
+    # destination point pre-set (operator report Nov. 30, 2026: the verified
+    # pin for 637 Highland Ave sits at 43.6220144, -70.2683686); the Google
+    # Maps address-search links that could drop the pin off the school
+    # campus no longer ship
+    assert landing.count('href="https://www.openstreetmap.org/directions?to=43.6220144%2C-70.2683686"') == 2
+    assert "https://www.google.com/maps/search" not in landing
     assert landing.count("🚨") == 2
 
 
