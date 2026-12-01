@@ -70,15 +70,21 @@ EXTERNAL_ALLOWLIST = (
     # Calendar dropdown links Google's standard no-auth template URL
     # (calendar.google.com/render?action=TEMPLATE) — a hand-built link to the
     # reader's own calendar, not an embedded widget or service script.
-    # 2026-11-27 (Dec. 1 venue hotpatch): the workshop landing page links
-    # Google's address-only Maps search for 637 Highland Ave — a hand-built
-    # directions link, like the calendar template above; BoardDocs carries
-    # the city's own meeting packets. The bare google.com entry (suffix
-    # match: host == entry or host.endswith("." + entry)) subsumes the
-    # calendar/docs/drive.google.com entries this list used to carry one by
-    # one; the comments above name what each Google host is actually linked
-    # for.
+    # 2026-11-30 (privacy correction, operator report): the workshop page's
+    # two Google Maps directions links for 637 Highland Ave moved to
+    # OpenStreetMap's directions panel targeting the verified point
+    # (43.6220144, -70.2683686), so the Maps-search rationale below is
+    # retired; google.com stays allowlisted for the calendar template above
+    # and the toolkit document and Yard South drive records. The bare
+    # google.com entry (suffix match: host == entry or
+    # host.endswith("." + entry)) subsumes the calendar/docs/drive.google.com
+    # entries this list used to carry one by one; the comments above and in
+    # the toolkit leg name what each Google host is actually linked for.
     "google.com",
+    # 2026-11-30 (operator report): openstreetmap.org hosts the workshop
+    # page's directions links to the verified 637 Highland Ave point; the
+    # reader's origin stays with the reader instead of a Google geocode.
+    "openstreetmap.org",
     "go.boarddocs.com",    "diligentoneplatform.com",
     "smellmycity.org",
     "southportland2040.com",
@@ -3907,12 +3913,25 @@ def test_act_now_ask_columns_gain_a_wider_gutter():
     is this one): the in-tree citations read 143 per the collision ruling,
     the .cal-add margin rule reviewed as a no-op is gone, and no stylesheet
     citation reads the retired 142 number.
+
+    2026-11-29 update (#11 refiled, 2026-11-26): 40px still read crowded at
+    desktop widths. Candidate gutters 40/48/56/64/72 were measured in headless
+    Chromium at 412/768/1024/1100/1243/1440 (tests/evidence/
+    act-now-feedback-2026-11-29/probe_gutter.py); 72px orphaned the first ask
+    paragraph's last line at 1100, 1243 and 1440, so the rule ships 64px, the
+    widest candidate that keeps every pin width at two or more words. The 1024
+    single-word last line reproduces at the shipped 40px too (pre-existing).
+    The alignment judgment was re-run with both variants rendered (this leg's
+    evidence); the ask paragraphs stay LEFT-aligned and the controls stay
+    centered, per the row-150 judgment and the row-129/141 control rulings.
     """
     css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
-    # the gutter: doubled above 720px, unchanged below
+    # the gutter: row 150 doubled it to 40px; staging feedback #11 was refiled
+    # 2026-11-26 because 40px still read crowded at desktop widths, and the
+    # 2026-11-29 leg widened it to 64px above 720px only
     wide = re.search(
-        r"@media \(min-width: 720px\) \{\s*\.ask-steps \{ grid-template-columns: 1fr 1fr; gap: 40px; \}", css)
-    assert wide, "the min-width ask-steps rule must carry gap: 40px"
+        r"@media \(min-width: 720px\) \{\s*\.ask-steps \{ grid-template-columns: 1fr 1fr; gap: 64px; \}", css)
+    assert wide, "the min-width ask-steps rule must carry gap: 64px"
     assert re.search(r"\.ask-steps \{\n  display: grid;\n  grid-template-columns: 1fr;\n  gap: 18px;\n\}", css), (
         "the base (mobile stacked) gap stays 18px")
     # carried finding (2): citations read the ruled number
@@ -4113,8 +4132,13 @@ def test_act_now_dec_1_venue_hotpatch(docs):
     # the operator's own heading edit (fork commit 5fc0397, "🚨 NEW Meeting
     # Location"); the agenda links are pinned by
     # test_dec_1_agenda_is_posted below
-    assert ('href="https://www.google.com/maps/search/?api=1&amp;query=637%20Highland%20Ave%2C%20'
-            'South%20Portland%2C%20ME"') in landing
+    # both directions links open OpenStreetMap's directions panel with the
+    # destination point pre-set (operator report Nov. 30, 2026: the verified
+    # pin for 637 Highland Ave sits at 43.6220144, -70.2683686); the Google
+    # Maps address-search links that could drop the pin off the school
+    # campus no longer ship
+    assert landing.count('href="https://www.openstreetmap.org/directions?to=43.6220144%2C-70.2683686"') == 2
+    assert "https://www.google.com/maps/search" not in landing
     assert landing.count("🚨") == 2
 
 
@@ -7195,6 +7219,59 @@ def test_tank_farms_media_coverage_carries_issue_9_verbatim(docs):
         "the 2026 additions sit above the pre-existing entries")
 
 
+def test_tank_farms_media_coverage_issue_9_followup_entries(docs):
+    """staging-website-feedback issue #9 follow-up (ledger row 160): the
+    three citations row 149 left ship verbatim from the resolved pages'
+    own markup, in the section's entry format, placed by date so the list
+    keeps reading newest first. Every field was fetched 2026-11-29 from
+    the page itself (og:title, JSON-LD, byline nodes), never from the
+    filer's wording.
+
+    Two filer-wording differences the pages override, recorded here:
+    the ICN page dates the piece March 11, 2026 (the filer said
+    "March 2026") and bylines it Ryan Krugman, Inside Climate News, and
+    Sabrina Shankman, Boston Globe; the Boston Globe headline reads
+    "Is there something wrong with the air in South Portland, Maine?"
+    (the filer wrote "wrong in the air").
+    """
+    page = read(docs, "tank-farms.html")
+    section = page[page.index("<h2>Media coverage</h2>"):
+                   page.index("</ul>", page.index("<h2>Media coverage</h2>"))]
+    expected = [
+        ('https://insideclimatenews.org/news/11032026/south-portland-maine-'
+         'petroleum-storage-tanks-emissions/',
+         "There&rsquo;s Something in the Air in South Portland, Maine",
+         "Ryan Krugman and Sabrina Shankman, Inside Climate News and "
+         "Boston Globe, Mar. 11, 2026"),
+        ('https://www.bostonglobe.com/2021/06/16/magazine/is-there-something-'
+         'wrong-with-air-south-portland-maine/',
+         "Is there something wrong with the air in South Portland, Maine?",
+         "Kathryn Miles, Boston Globe Magazine, June 16, 2021"),
+        ('https://www.pressherald.com/2021/05/24/bill-inspired-by-south-'
+         'portland-fuel-tank-emissions-earns-committee-endorsement/',
+         "Bill inspired by South Portland fuel tank emissions earns "
+         "committee&rsquo;s endorsement",
+         "Kevin Miller, May 24, 2021"),
+    ]
+    for href, title, credit in expected:
+        entry = (f'<li><a href="{href}">{title}</a> &mdash; {credit}</li>')
+        assert entry in section, (
+            f"issue #9's follow-up entry must ship verbatim in the "
+            f"section's format: {entry}")
+    # newest first holds across the seam: the March 2026 ICN piece sits
+    # below the Oct. 8, 2026 Press Herald piece and above the 2021 pair;
+    # the Boston Globe piece (June 16, 2021) sits above Kevin Miller's
+    # (May 24, 2021), which sits above the list's former 2020 head.
+    assert section.index("2026/10/08/") < section.index("11032026/"), (
+        "the Mar. 11, 2026 ICN piece sits below the newest 2026 entries")
+    assert section.index("11032026/") < section.index("2021/06/16/"), (
+        "the 2021 additions sit below the 2026 additions")
+    assert section.index("2021/06/16/") < section.index("2021/05/24/"), (
+        "the June 16, 2021 Globe piece leads the May 24, 2021 piece")
+    assert section.index("2021/05/24/") < section.index("2020/07/04/"), (
+        "the 2021 additions sit above the pre-existing entries")
+
+
 def test_tank_farms_media_coverage_issue_9_urls_resolve(docs):
     """Ledger row 149's rule: every URL the section ships must resolve. The
     statuses recorded 2026-11-25 are 200 for all three (paywalled pages may
@@ -7207,6 +7284,9 @@ def test_tank_farms_media_coverage_issue_9_urls_resolve(docs):
         "https://www.pressherald.com/2026/11/14/south-portland-tank-farms-require-strongest-possible-action-opinion/": 200,
         "https://www.pressherald.com/2026/11/10/south-portlands-tank-farm-has-been-linked-to-chronic-health-risks-now-what/": 200,
         "https://www.pressherald.com/2026/10/08/exposure-to-south-portland-tank-emissions-increases-cancer-chronic-illness-risks-report-says/": 200,
+        "https://insideclimatenews.org/news/11032026/south-portland-maine-petroleum-storage-tanks-emissions/": 200,
+        "https://www.pressherald.com/2021/05/24/bill-inspired-by-south-portland-fuel-tank-emissions-earns-committee-endorsement/": 200,
+        "https://www.bostonglobe.com/2021/06/16/magazine/is-there-something-wrong-with-air-south-portland-maine/": 200,
     }
     page = read(docs, "tank-farms.html")
     for href, status in recorded.items():

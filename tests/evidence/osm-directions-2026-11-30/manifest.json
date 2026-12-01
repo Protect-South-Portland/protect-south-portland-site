@@ -1,0 +1,19 @@
+{
+  "leg": "Operator report Nov. 30, 2026: the workshop page's directions links carried an unverified address-search pin, and Google is not the provider the operator wants for a map ask; replace both links with OpenStreetMap directions targeting the operator-verified point (43.6220144, -70.2683686).",
+  "captures": [
+    {
+      "file": "osm-directions-to-field-resolved.jpg",
+      "what": "https://www.openstreetmap.org/directions?to=43.6220144%2C-70.2683686 in headless Chromium: the To field resolves to 637, Highland Avenue, Stanwood Park, South Portland, ME with no origin entered, which is the shipped URL's behavior since the reader's start point stays with the reader."
+    },
+    {
+      "file": "osm-point-on-school-campus.jpg",
+      "what": "https://www.openstreetmap.org/#map=17/43.6220144/-70.2683686: the view center lands inside the South Portland High School campus (637 parcel, school buildings, Nelson Road stadium), confirming the coordinates are the school."
+    },
+    {
+      "file": "osm-walking-route-ends-at-school-pin.jpg",
+      "what": "A walking route from a nearby origin to the shipped destination point renders and terminates at the red end marker on the school campus with 637 Highland Avenue in the To field; evidence the links work end to end for a reader who enters an origin."
+    }
+  ],
+  "capturer": "bb browser-automation headless Chromium on host_yat733yf8z, 2026-11-30; images are bounded session tmp JPEGs",
+  "operator_source": "https://maps.app.goo.gl/CLpxDwLb3YEmJnuB7 (resolves to Google place 637 Highland Ave, 43.6220144, -70.2683686)"
+}
