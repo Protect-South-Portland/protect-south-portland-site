@@ -7195,6 +7195,59 @@ def test_tank_farms_media_coverage_carries_issue_9_verbatim(docs):
         "the 2026 additions sit above the pre-existing entries")
 
 
+def test_tank_farms_media_coverage_issue_9_followup_entries(docs):
+    """staging-website-feedback issue #9 follow-up (ledger row 160): the
+    three citations row 149 left ship verbatim from the resolved pages'
+    own markup, in the section's entry format, placed by date so the list
+    keeps reading newest first. Every field was fetched 2026-11-29 from
+    the page itself (og:title, JSON-LD, byline nodes), never from the
+    filer's wording.
+
+    Two filer-wording differences the pages override, recorded here:
+    the ICN page dates the piece March 11, 2026 (the filer said
+    "March 2026") and bylines it Ryan Krugman, Inside Climate News, and
+    Sabrina Shankman, Boston Globe; the Boston Globe headline reads
+    "Is there something wrong with the air in South Portland, Maine?"
+    (the filer wrote "wrong in the air").
+    """
+    page = read(docs, "tank-farms.html")
+    section = page[page.index("<h2>Media coverage</h2>"):
+                   page.index("</ul>", page.index("<h2>Media coverage</h2>"))]
+    expected = [
+        ('https://insideclimatenews.org/news/11032026/south-portland-maine-'
+         'petroleum-storage-tanks-emissions/',
+         "There&rsquo;s Something in the Air in South Portland, Maine",
+         "Ryan Krugman and Sabrina Shankman, Inside Climate News and "
+         "Boston Globe, Mar. 11, 2026"),
+        ('https://www.bostonglobe.com/2021/06/16/magazine/is-there-something-'
+         'wrong-with-air-south-portland-maine/',
+         "Is there something wrong with the air in South Portland, Maine?",
+         "Kathryn Miles, Boston Globe Magazine, June 16, 2021"),
+        ('https://www.pressherald.com/2021/05/24/bill-inspired-by-south-'
+         'portland-fuel-tank-emissions-earns-committee-endorsement/',
+         "Bill inspired by South Portland fuel tank emissions earns "
+         "committee&rsquo;s endorsement",
+         "Kevin Miller, May 24, 2021"),
+    ]
+    for href, title, credit in expected:
+        entry = (f'<li><a href="{href}">{title}</a> &mdash; {credit}</li>')
+        assert entry in section, (
+            f"issue #9's follow-up entry must ship verbatim in the "
+            f"section's format: {entry}")
+    # newest first holds across the seam: the March 2026 ICN piece sits
+    # below the Oct. 8, 2026 Press Herald piece and above the 2021 pair;
+    # the Boston Globe piece (June 16, 2021) sits above Kevin Miller's
+    # (May 24, 2021), which sits above the list's former 2020 head.
+    assert section.index("2026/10/08/") < section.index("11032026/"), (
+        "the Mar. 11, 2026 ICN piece sits below the newest 2026 entries")
+    assert section.index("11032026/") < section.index("2021/06/16/"), (
+        "the 2021 additions sit below the 2026 additions")
+    assert section.index("2021/06/16/") < section.index("2021/05/24/"), (
+        "the June 16, 2021 Globe piece leads the May 24, 2021 piece")
+    assert section.index("2021/05/24/") < section.index("2020/07/04/"), (
+        "the 2021 additions sit above the pre-existing entries")
+
+
 def test_tank_farms_media_coverage_issue_9_urls_resolve(docs):
     """Ledger row 149's rule: every URL the section ships must resolve. The
     statuses recorded 2026-11-25 are 200 for all three (paywalled pages may
@@ -7207,6 +7260,9 @@ def test_tank_farms_media_coverage_issue_9_urls_resolve(docs):
         "https://www.pressherald.com/2026/11/14/south-portland-tank-farms-require-strongest-possible-action-opinion/": 200,
         "https://www.pressherald.com/2026/11/10/south-portlands-tank-farm-has-been-linked-to-chronic-health-risks-now-what/": 200,
         "https://www.pressherald.com/2026/10/08/exposure-to-south-portland-tank-emissions-increases-cancer-chronic-illness-risks-report-says/": 200,
+        "https://insideclimatenews.org/news/11032026/south-portland-maine-petroleum-storage-tanks-emissions/": 200,
+        "https://www.pressherald.com/2021/05/24/bill-inspired-by-south-portland-fuel-tank-emissions-earns-committee-endorsement/": 200,
+        "https://www.bostonglobe.com/2021/06/16/magazine/is-there-something-wrong-with-air-south-portland-maine/": 200,
     }
     page = read(docs, "tank-farms.html")
     for href, status in recorded.items():
