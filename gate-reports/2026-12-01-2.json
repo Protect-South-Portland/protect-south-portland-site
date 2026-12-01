@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-01-2",
+  "review_model": "cove/vision:heavy",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "880274d2b19b9c239c79cdcb292db758f54f47d6052b4c7e16a90390aacbb2c4"
+    },
+    "about.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "5d5bb86d356d2348ebda54d949fc08fbd506ea127bdcc58d4b1887b09a83ccde"
+    },
+    "act-now.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de"
+    },
+    "clear-skies.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "138f4d9c78e09b1acb97c7c9eb95b90fd17677ff8f4eb78ae456ec1c6f8251cd"
+    },
+    "coastal-flooding.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "230df60e7229620e2e344090a0f43a0b22116c9c23092ddad97f17abcda8dc44"
+    },
+    "contact.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "968b3c0c1a418bff5b10a08915e1d1e820135a190cf3db6735ee81df3bdd7c94"
+    },
+    "dec-1-workshop.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0e04e91fd7b8c6812b4fe27846d2707b69db94611b43c77a5c3ea6c228af30ba"
+    },
+    "donate.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "b15fb839fe91f8a4c092d0befc4264c3d204fbf24defa501a5668a2ffb9cc427"
+    },
+    "fertilizer-ban.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c0fa69d1146b7531b7761311c75119fe751cba2aed1c374ccc66eceb362287e"
+    },
+    "index.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "0c178811c6d4cdb3144cf76c04efc01fbff9b98e7438b6a58379e264b7427bb6"
+    },
+    "library.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "newsletter.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c733f3dd9c1863517b1ff94be1d0a43d5c67c822fece158252de9eccf93b7490"
+    },
+    "our-campaigns.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "16dcc1e4221ef5701fd890e6b59d0f21ebf6dc44355e33aca7aabe0842990c00"
+    },
+    "past-work.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "ca78b74e4b8b606123896286e895ae0cdc00a1b85e251e12d7ffc9491c4f746e"
+    },
+    "pesticides.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "48e2a040095c48c3e0e70fa780c2a14ff9565aca5650b8e0878a65f448e1d1b9"
+    },
+    "press.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "report-an-odor.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "2d2666051cfcf92b8a56d57ba7a15dfb543e3e5eba558f9fcd270ef59bd8b9f5"
+    },
+    "share-your-story.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "10c901a2e198f989d1cf57cfbac799bab3e502880eb52d66810d0aa45c3b82e6"
+    },
+    "tank-farms-history.html": {
+      "rounds": 1,
+      "outcome": "pass"
+    },
+    "tank-farms.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "a54946088c76291a06a9eb26a43a2965d28d7de9b5fd4366da4f85f95dd18c22"
+    },
+    "toolkit.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "c55ba8c56330d7017ac43178a266ef1635903653019b5266dd1ab1ba0cee13ce"
+    },
+    "yard-south-proposal.html": {
+      "rounds": 1,
+      "outcome": "pass",
+      "sha256": "7af378d467271c42e991a20cee621ed11aa6393e0b61eeb5fb451e67eeb62843"
+    }
+  },
+  "scope_note": "This report replaces the reviewer attribution in gate-reports/2026-12-01-1.json for act-now.html and supersedes that report by sort order; 2026-12-01-1 stays in the tree untouched as evidence. The round-1 report stamped review_model cove/vision:standard, a flash-class model, and AGENTS.md's Public website release gate item 2 disqualifies flash variants from issuing a verdict: the page bytes it reviewed were fine, the attribution was not. Re-review ran on fork main da6acac (docs/act-now.html sha256 b2de67a359a5c00563d95624af02ae17437529110f694859caf2a2d94fa143de, the same built-bytes sha 2026-12-01-1 stamped), using cove/vision:heavy through the documented dispatch path, llm -m cove/vision:heavy -a <crop>; no flash marker is in the verdict path. The crops in tests/evidence/act-now-calendar-popup-2026-12-01/visual/ were re-generated from the committed docs tree by re-running that directory's capture_visual.py, and the regenerated PNGs and manifest are byte-identical to the committed ones (git status clean after the run), so the reviewed images are the committed build's rendering. Per-width verdicts, popup closed: 412 PASS (closed state renders with no calendar menu, no layout break, no horizontal overflow); 768 PASS (same, ask columns aligned, all three controls unclipped); 1024 PASS (same, two-column ask balanced, no overlap); 1100 PASS (same, red pill label snug but not clipped, no overflow); 1440 PASS (same, all copy and controls inside the gutters). Popup-open control states: 412 PASS and 1440 PASS (menu items legible, the X close control visible, the panel and its code block fully drawn and unclipped). Orphans: the reviewer noted the 412 H1's last line 'pollutants' and the lede's last word 'below.', and the 1024 ask paragraph's last line 'authority.'; all three reproduce on the byte-identical pre-leg build (2026-11-29-3 already recorded the 1024 condition), so none is new to this leg, and the site's no-orphan pin for the featured-block ask paragraphs still passes at 412 and 1440 (2/2/3 and 7/9/8). The other 18 content-addressed pages are carried from 2026-12-01-1 with every sha256 re-checked programmatically against docs/ at da6acac (all match); the three redirect stubs (library, press, tank-farms-history) carry through without a hash as the gate expects. No page bytes changed in this leg; this report is the only new file."
+}
