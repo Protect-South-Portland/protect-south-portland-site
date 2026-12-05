@@ -1020,7 +1020,11 @@ blockquote {
   border-radius: 13px 13px 0 0;
 }
 
-.card--photo .card__body { padding: 16px 20px 12px; }
+/* 2026-12-05 release gate: the body is a flex column so the paragraph's
+   flex:1 below actually pushes the action link to the card bottom. The body
+   rule used to leave the paragraph as a plain block inside a non-flex box,
+   so with uneven copy lengths the action links sat at different heights. */
+.card--photo .card__body { padding: 16px 20px 12px; display: flex; flex-direction: column; flex: 1; }
 
 .card--photo h3 { margin: 0 0 8px; }
 

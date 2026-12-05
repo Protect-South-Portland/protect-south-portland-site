@@ -7124,3 +7124,23 @@ def test_short_pages_pin_the_footer_to_the_viewport_bottom(docs):
     main = re.search(r"(?m)^main \{([^}]*)\}", css)
     assert main and "flex: 1 0 auto;" in main.group(1), (
         "main must grow into the leftover viewport height")
+
+
+def test_photo_cards_bottom_align_their_action_link(docs):
+    """Release gate 2026-12-05, round 2: the campaign photo cards carry
+    `.card--photo p { flex: 1 }` to push the action link to the card bottom,
+    but the paragraph sits inside `.card__body`, which was not a flex
+    container, so the rule never applied. With the longer tank-farms copy on
+    our-campaigns, the right card's LEARN MORE link floated mid-card above a
+    blank band while the left card's link sat low. The body is a flex column
+    now and the paragraph's flex:1 reaches it.
+    """
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    body = re.search(r"\.card--photo \.card__body \{([^}]*)\}", css)
+    assert body, "the photo-card body rule is missing"
+    assert "display: flex;" in body.group(1), (
+        "the photo-card body must be a flex container so the paragraph's "
+        "flex:1 can push the action link to the bottom")
+    assert "flex-direction: column;" in body.group(1)
+    assert "flex: 1;" in body.group(1), (
+        "the body must grow to fill the card, or shorter cards never stretch")
