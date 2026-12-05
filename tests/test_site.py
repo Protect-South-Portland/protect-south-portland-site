@@ -2084,11 +2084,20 @@ def test_homepage_who_we_are_block(docs):
     # 2026-12-05 (post-Dec 1 cleanup, fb #26): the operator's brief promotes
     # Report an odor into the homepage action row next to Act Now. The
     # one-button idiom is superseded by the two-control action row: the
-    # primary Act now fill and the secondary odor ghost.
+    # primary Act now fill and a secondary control.
+    # Release gate 2026-12-05, round 1: the secondary control first shipped as
+    # `.btn--ghost`, whose teal-900 ink and border vanished on the hero card's
+    # dark translucent fill (the full-class capture review flagged the label as
+    # near-invisible at 412, 768 and 1440). The card is a dark surface, so the
+    # secondary control takes the family's dark-surface treatment,
+    # `.btn--light` (white fill, teal-900 ink, the same pair the ask panel
+    # renders), and this pin holds it there.
     idx_top = idx[idx.index('<section class="hero">'):idx.index('<span class="kicker">Current campaign</span>')]
     assert idx_top.count('class="btn') == 2, "the hero action row carries Act now and Report an odor"
     assert 'class="btn btn--cta" href="act-now.html">Act now</a>' in idx_top
-    assert 'class="btn btn--ghost" href="report-an-odor.html">Report an odor</a>' in idx_top
+    assert 'class="btn btn--light" href="report-an-odor.html">Report an odor</a>' in idx_top
+    assert 'class="btn btn--ghost" href="report-an-odor.html"' not in idx_top, (
+        "the hero card is dark; a ghost control's teal ink disappears on it")
     assert "intro-cta" not in idx_top
     assert "meaningful actions.</p>" in idx and "Our Story</a> <a" not in idx, "strip ends at its own period"
     row_pos = idx.index('<ul class="link-row">')
@@ -5218,13 +5227,16 @@ def test_ask_panel_headings_render_white_on_the_teal_field(docs):
     # the Dec. 1 record page no longer carries the card; act-now does
     assert '<div class="callout callout--ask">' not in read(docs, "dec-1-workshop.html")
     assert '<div class="callout callout--ask">' in read(docs, "act-now.html")
-def test_act_now_primary_cta_holds_two_equal_steps(docs):
+def test_act_now_panel_holds_three_steps(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#26).
 
     Row 109 held two ask steps: email and show up. After Dec. 1 the block
     holds three, all in the same lede type: email the Council, come to Council
-    meetings (no date announced), and report an odor. The grid still lays out
-    two columns above 720px and one below, so the third step wraps beneath.
+    meetings (no date announced), and report an odor. The grid lays out two
+    columns above 720px and one below. Release gate 2026-12-05, round 1: plain
+    auto-placement left the third step alone in the left column with the right
+    column empty below the show-up step (flagged at 768, 1100 and 1440), so
+    the email step spans both rows and the two short steps stack beside it.
     """
     act = read(docs, "act-now.html")
     css = read(docs, "styles.css")
@@ -5238,6 +5250,9 @@ def test_act_now_primary_cta_holds_two_equal_steps(docs):
     assert "Highland" not in steps
     assert re.search(r"\.ask-steps \{[^}]*grid-template-columns: 1fr", css, re.S)
     assert re.search(r"@media \(min-width: 720px\) \{\s*\.ask-steps \{ grid-template-columns: 1fr 1fr; \}", css, re.S)
+    assert ".ask-steps .ask-step:first-child { grid-row: 1 / 3; }" in css, (
+        "the email step must span both rows so the third step does not leave "
+        "an empty column in the panel")
 def test_act_now_each_ask_centers_its_own_control(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#26).
 
@@ -5369,14 +5384,25 @@ def test_act_now_cta_tiles_lead_the_grid(docs):
 
     # recorded corrections: the petition card left (row 125) and its
     # replacement removed with the operator's redundancy ruling (row 129) -
-    # the green box carries the ask once, and the grid carries three cards
+    # the green box carries the ask once.
+    # 2026-12-05: the videos leg adds the fourth card, Watch the meetings.
+    # Release gate 2026-12-05, round 1: the old first-child full-row span was
+    # written for three cards; with four it left the last card alone beside a
+    # half-row hole at every width above 720 (flagged by the full-class review
+    # at 1024 and 1440). The grid now pairs all four cards 2x2 and the span
+    # rule is gone; the glow still marks the story card.
     assert "Dec. 1: the council weighs what to require" not in body
     assert "WORKSHOP DETAILS" not in body
     assert body.count('class="card card--glow"') == 1
-    assert body.index("Tell your story</h2>") < body.index("Report an odor</h2>") < body.index("Donate</h2>")
-    # the grid-hole closure: the first card spans the full row (row 129)
+    assert (body.count('<div class="card"') +
+            body.count('<div class="card card--glow"')) == 4, (
+        "the act grid carries four cards: story, report, donate, watch")
+    assert body.index("Tell your story</h2>") < body.index("Report an odor</h2>") < body.index("Donate</h2>") < body.index("Watch the meetings</h2>")
+    # the grid-hole closure for four cards: a plain 2x2, no span rule
     css = read(docs, "styles.css")
-    assert ".card-grid--act .card:first-child { grid-column: 1 / -1; }" in css
+    assert ".card-grid--act .card:first-child { grid-column: 1 / -1; }" not in css, (
+        "the three-card span rule leaves a half-row hole under four cards")
+    assert "@media (min-width: 720px) {\n  .card-grid--act { grid-template-columns: 1fr 1fr; }" in css
     # tile actions are the cards' own card__more grammar, not buttons.
     # Recorded correction (2026-11-25, ledger row 129), the operator's
     # directive: the page gains an Add to Calendar dropdown, and its trigger
@@ -7077,3 +7103,24 @@ def test_tank_farms_media_coverage_issue_9_urls_resolve(docs):
         assert f'href="{href}"' in page, (
             f"{href} must stay in the section this leg added it to")
         assert status == 200, f"{href} was recorded at HTTP {status}, not 200"
+
+
+def test_short_pages_pin_the_footer_to_the_viewport_bottom(docs):
+    """Release gate 2026-12-05, round 1: the 404 page is shorter than a
+    desktop viewport, and the full-page captures at 1024, 1100 and 1440 showed
+    a white band under the dark footer because the shell ended above the
+    viewport bottom. The site shell is a flex column now: body fills the
+    viewport, main grows, and the footer sits on the bottom edge. Pages taller
+    than the viewport are unchanged because main never shrinks.
+    """
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    body = re.search(r"(?m)^body \{([^}]*)\}", css)
+    assert body, "the body rule is missing"
+    assert "min-height: 100vh;" in body.group(1), (
+        "the body must fill the viewport so a short page has no band under "
+        "the footer")
+    assert "display: flex;" in body.group(1) and "flex-direction: column;" in body.group(1), (
+        "the shell is a flex column so the footer can take the remaining space")
+    main = re.search(r"(?m)^main \{([^}]*)\}", css)
+    assert main and "flex: 1 0 auto;" in main.group(1), (
+        "main must grow into the leftover viewport height")
