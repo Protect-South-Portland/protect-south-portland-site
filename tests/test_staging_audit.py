@@ -498,3 +498,13 @@ def test_parse_lighthouse_counts_only_weighted_failing_audits():
 def test_parse_lighthouse_malformed_report_is_infrastructure():
     with pytest.raises(sa.AuditInfraError):
         sa.parse_lighthouse({"audits": {}})
+
+def test_audit_workflow_schedules_only_where_the_digest_repo_is_the_runner_repo():
+    # The digest is filed on the site repo, and a token minted for the staging
+    # fork cannot create issues there ("Resource not accessible by
+    # integration"). The job guard keeps the schedule on the site repo and
+    # leaves workflow_dispatch available on the fork.
+    text = open(os.path.join(ROOT, ".github", "workflows",
+                             "staging-audit.yml"), encoding="utf-8").read()
+    assert ("if: github.event_name != 'schedule' || github.repository == "
+            "'Protect-South-Portland/protect-south-portland-site'") in text
