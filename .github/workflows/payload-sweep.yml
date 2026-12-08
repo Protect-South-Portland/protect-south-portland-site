@@ -17,6 +17,11 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sweep:
+    # The digest is filed on the site repo, and a token minted for the staging
+    # fork cannot create issues there ("Resource not accessible by
+    # integration"), so the schedule runs only where the target repo is the
+    # runner's own repo. The fork still takes workflow_dispatch runs.
+    if: github.event_name != 'schedule' || github.repository == 'Protect-South-Portland/protect-south-portland-site'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

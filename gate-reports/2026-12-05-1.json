@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-05-1",
+  "review_model": "cove/vision:heavy",
+  "review_class": "full",
+  "pages": {
+    "404.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "3788bbb1c8cf0f4631b727dd8234d001db3eafabcb1f56682c458ac769aed312"
+    },
+    "about.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "c82a0c3b2735a60a480a94521d7afb17a44e91eab2f9bbbcb31bda54aab8f284"
+    },
+    "act-now.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "00041d873ce636fc408c0816d8a2d5ad597dce5749cbe6ef700a1786a639afaf"
+    },
+    "clear-skies.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "27fd5825547585736a4e4d73002c306ad330f931c76189f2c0dc6ddae201e877"
+    },
+    "coastal-flooding.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "86d7712d5ba4812dbffcc046a7b3b40937c61dfb7f96ec05f5061b1d30643c93"
+    },
+    "contact.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "de5e84a99aab73a8bebe96e3b6d32b0f61247aa89d7e4beb792e942f616df0e0"
+    },
+    "dec-1-workshop.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "23fc871c7d034293b9ae2e5c0b0bb99afb243e582d8115e6dbe387206aa67da3"
+    },
+    "donate.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "62ad98fafe2f3683c2a6c93872b7f2b6391f936034874f60a28db4ee2f1be0ce"
+    },
+    "fertilizer-ban.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "55ccc97c97bc164dfdbc17c21e87207e32b23583fd43930edfef5afbf0321fb4"
+    },
+    "index.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "85976e62285e84e21a77de318922ab04d93cfd9a7c3eed288f68b8d92bc7cdb8"
+    },
+    "newsletter.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "0b6e4e8e7f4d001e31ccd59dff910a5435ef3aa4eecc11595bf9e53d8a810dac"
+    },
+    "our-campaigns.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "0a1e31b8200a2bcbbeea86a1a82d82e54a9bbc41d18fe34acfa7696c7ab406d9"
+    },
+    "past-work.html": {
+      "rounds": 3,
+      "outcome": "pass",
+      "sha256": "cdb8535370be7e3fb4bf89ef21374c0ff1e5a85fb052332a1040d04081476a27"
+    },
+    "pesticides.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "f61f858d981b72ff9c28915efca533bc3b7e010fc52aa6d3b53f5443725bd9d6"
+    },
+    "report-an-odor.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "8e709c6c95f2fbd10127206de9505e49d6517a6a2dae2c3f000f5e05521175eb"
+    },
+    "share-your-story.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "30a6e1c73e1051c4a660f7a5464898c160a20a25d176d276d59ebf3af5431495"
+    },
+    "tank-farms.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "21d4490262d2dc5ab11bc6413e567836405a72ad7f2a523cf123cb84d313e0a4"
+    },
+    "toolkit.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "0ef69f50047e25114fded2eaa00c870fecfc20e13b9ed27ce12719ca97922be2"
+    },
+    "videos.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "cc017fb74a93fc5c55f4a81c00ad8faf892e96eb9a2719a9c3d9fe447a4f6523"
+    },
+    "yard-south-proposal.html": {
+      "rounds": 2,
+      "outcome": "pass",
+      "sha256": "f5d4652a4a71d688d0324509326adcf7512c28958b99fcaa8c379ad09f37ea7c"
+    }
+  },
+  "scope_note": "Post-Dec. 1 production release gate, thread thr_ikthcubcmw-1. Full-class render review of every suite page at widths 412/768/1024/1100/1440 against the release branch tree at commit 7c361ac (fork main 875a24f plus gate-fix commits 2ff326e and 7c361ac), built into docs/ and served locally. Three legs landed today: the videos page (708d182), timed alert banners (d170760), and the post-Dec. 1 cleanup (875a24f). Round 1 found four defects: the homepage hero's Report an odor ghost control was near-invisible on the dark card; the Act now four-card grid left a half-row hole above 720px; the ask panel's third step left an empty dark column; the 404 page left a white band under the footer at desktop widths. Round 2, the repaired full sweep, found the campaign cards' action links at different heights because the paragraph's flex:1 never reached the non-flex card body. All five are fixed in this tree. A round-3 pass re-reviewed our-campaigns and past-work after the card fix; both pass. Every verdict is content-addressed to the built page in this commit. Accepted findings, with reasons, are recorded in tests/evidence/uat-snapshots/2026-12-05/gate-dispositions.md: the tank-farms map's own legend clips inside the 460px mobile iframe (map subtree from the private checkout, unchanged by this release); the Vimeo embed cannot be verified in the headless browser because Vimeo serves a Cloudflare challenge (iframe geometry and share link verified). Two capture defects were repaired between rounds and count as neither site defects nor review rounds: lazy images captured unloaded, then the sticky masthead captured mid-scroll under smooth scrolling. The six generated redirect stubs are not pages under site/pages and were not review targets. Evidence of record: tests/evidence/uat-snapshots/2026-12-05/sweep3/ (100 captures, 20 pages x 5 widths, and 140 raw reviewer outputs), with round 1, round 3 and the dispositions kept beside it. Reviewer: this thread's dispatch through the llm CLI on cove/vision:heavy, no flash in the verdict path."
+}
