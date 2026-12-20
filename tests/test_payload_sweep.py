@@ -53,7 +53,8 @@ def test_sweep_pages_covers_the_real_built_pages():
     # Pinned by name so adding or removing a page is a deliberate test edit,
     # never a silent change to what the schedule reads (row 111's rule).
     assert ps.sweep_pages() == [
-        "404.html", "about.html", "act-now.html", "clear-skies.html",
+        "404.html", "about.html", "act-now.html", "calendar.html",
+        "clear-skies.html",
         "coastal-flooding.html", "contact.html", "dec-1-workshop.html",
         "donate.html", "fertilizer-ban.html", "for-officials.html",
         "for-residents.html",
