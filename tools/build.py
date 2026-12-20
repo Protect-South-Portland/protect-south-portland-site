@@ -15,6 +15,7 @@ build; publishing is the mirror pipeline (tools/publish.py, see AGENTS.md
 import argparse
 import datetime
 import html
+import json
 import os
 import re
 import shutil
@@ -321,6 +322,549 @@ def render_alert(entry):
     )
 
 
+# ---------- event calendar (site/data/events.json) -------------------------
+#
+# One data file drives three surfaces: the Next up widget on act-now.html, the
+# compact next-up line on the homepage's action callout, and the full calendar
+# page. build.py validates the file loudly, filters past events by the build
+# date, renders the upcoming events into the marker on each page, and writes
+# per-event .ics files plus one combined feed under assets/calendar/.
+#
+# The levels live in the data so the campaign's encouragement ladder is edited
+# in one place. Every event names one level and every rendered event prints the
+# level's plain label, never its key. The wear-green reminder rides the event's
+# own boolean; the build requires the strongest in-person level to carry it so
+# an in-person event cannot ship without the reminder.
+
+EVENTS_FILE = os.path.join(SITE, "data", "events.json")
+EVENT_WIDGET_RE = re.compile(
+    r'<div\s+data-events-widget="(?P<kind>[^"]+)">\s*</div>')
+EASTERN_OFFSETS = (datetime.timedelta(hours=-5), datetime.timedelta(hours=-4))
+WEAR_GREEN_REMINDER = "Wear green when you come."
+EMPTY_EVENTS_SENTENCE = (
+    "No next tank farms workshop has been announced. When one is set, we "
+    "will post the date here. Wear green when you come.")
+MONTHS = ("Jan.", "Feb.", "March", "April", "May", "June", "July",
+          "Aug.", "Sept.", "Oct.", "Nov.", "Dec.")
+CALENDAR_PUBLIC_BASE = "https://www.protectsouthportland.org"
+
+
+def _event_error(message):
+    return ValueError(f"{os.path.relpath(EVENTS_FILE, ROOT)}: {message}")
+
+
+def _parse_eastern(value, field, event_id):
+    if not isinstance(value, str) or not value.strip():
+        raise _event_error(f"{event_id}: {field} must be an ISO 8601 timestamp")
+    try:
+        parsed = datetime.datetime.fromisoformat(value)
+    except ValueError as exc:
+        raise _event_error(
+            f"{event_id}: {field} is not ISO 8601: {value!r}") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() not in EASTERN_OFFSETS:
+        raise _event_error(
+            f"{event_id}: {field} needs the Eastern offset (-05:00 or -04:00), "
+            f"got {value!r}")
+    return parsed
+
+
+def load_events(path=None):
+    """Read and validate the event data. Returns (levels, events)."""
+    source = path or EVENTS_FILE
+    label = os.path.relpath(source, ROOT) if source.startswith(ROOT) else source
+    try:
+        raw = json.load(open(source, encoding="utf-8"))
+    except OSError as exc:
+        raise ValueError(f"{label}: cannot read event data: {exc}") from exc
+    except json.JSONDecodeError as exc:
+        raise ValueError(
+            f"{label}: invalid JSON at line {exc.lineno}: {exc.msg}") from exc
+    if not isinstance(raw, dict):
+        raise ValueError(f"{label}: top level must be an object")
+    levels = raw.get("levels")
+    events = raw.get("events")
+    if not isinstance(levels, dict) or not levels:
+        raise ValueError(f"{label}: levels must be a non-empty object")
+    if not isinstance(events, list):
+        raise ValueError(f"{label}: events must be a list")
+    clean_levels = {}
+    for key, level in levels.items():
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9_-]*", key):
+            raise ValueError(f"{label}: bad level key {key!r}")
+        if not isinstance(level, dict):
+            raise ValueError(f"{label}: level {key!r} must be an object")
+        entry = {}
+        for field in ("label", "action"):
+            value = level.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(
+                    f"{label}: level {key!r} needs a non-empty {field}")
+            entry[field] = value.strip()
+        rank = level.get("rank")
+        if not isinstance(rank, int) or isinstance(rank, bool):
+            raise ValueError(f"{label}: level {key!r} needs an integer rank")
+        entry["rank"] = rank
+        clean_levels[key] = entry
+    seen = set()
+    clean_events = []
+    for index, event in enumerate(events, 1):
+        if not isinstance(event, dict):
+            raise ValueError(f"{label}: event {index} must be an object")
+        event_id = event.get("id")
+        if not isinstance(event_id, str) or not re.fullmatch(
+                r"[a-z0-9][a-z0-9-]*", event_id):
+            raise ValueError(
+                f"{label}: event {index} needs a lowercase id safe for a filename")
+        if event_id in seen:
+            raise _event_error(f"duplicate event id {event_id!r}")
+        seen.add(event_id)
+        start = _parse_eastern(event.get("start"), "start", event_id)
+        end = _parse_eastern(event.get("end"), "end", event_id)
+        if end < start:
+            raise _event_error(f"{event_id}: end is before start")
+        clean = {
+            "id": event_id,
+            "start": event["start"],
+            "start_dt": start,
+            "end": event["end"],
+            "end_dt": end,
+        }
+        for field in ("title", "kind", "where", "description"):
+            value = event.get(field)
+            if not isinstance(value, str) or not value.strip():
+                raise _event_error(f"{event_id}: missing {field}")
+            if "\n" in value:
+                raise _event_error(f"{event_id}: {field} must be one line")
+            clean[field] = value.strip()
+        level = event.get("encouragement")
+        if level not in clean_levels:
+            raise _event_error(
+                f"{event_id}: encouragement {level!r} is not one of the levels")
+        clean["encouragement"] = level
+        wear_green = event.get("wear_green")
+        if not isinstance(wear_green, bool):
+            raise _event_error(f"{event_id}: wear_green must be true or false")
+        clean["wear_green"] = wear_green
+        details = event.get("details")
+        if details is not None:
+            if not isinstance(details, dict):
+                raise _event_error(f"{event_id}: details must be an object")
+            detail_label = details.get("label")
+            detail_url = details.get("url")
+            if not isinstance(detail_label, str) or not detail_label.strip():
+                raise _event_error(f"{event_id}: details needs a label")
+            if not isinstance(detail_url, str) or not detail_url.startswith(
+                    ("https://", "http://")):
+                raise _event_error(f"{event_id}: details needs an http(s) url")
+            clean["details"] = {
+                "label": detail_label.strip(),
+                "url": detail_url.strip(),
+            }
+        clean_events.append(clean)
+    clean_events.sort(key=lambda item: (item["start_dt"], item["id"]))
+    return clean_levels, clean_events
+
+
+def upcoming_events(events, today):
+    """Events whose end date has not passed by the build day."""
+    return [event for event in events
+            if event["end_dt"].date() >= today]
+
+
+def _format_event_time(value):
+    hour = value.hour % 12 or 12
+    minute = f":{value.minute:02d}" if value.minute else ""
+    meridiem = "a.m." if value.hour < 12 else "p.m."
+    return f"{hour}{minute} {meridiem}"
+
+
+def _format_event_day(value):
+    return (f"{value.strftime('%A')}, {MONTHS[value.month - 1]} "
+            f"{value.day}, {value.year}")
+
+
+def _format_event_when(event):
+    start, end = event["start_dt"], event["end_dt"]
+    if start.date() == end.date():
+        if start == end:
+            return f"{_format_event_day(start)}, {_format_event_time(start)}"
+        return (f"{_format_event_day(start)}, {_format_event_time(start)} to "
+                f"{_format_event_time(end)}")
+    return (f"{_format_event_day(start)}, {_format_event_time(start)} to "
+            f"{_format_event_day(end)}, {_format_event_time(end)}")
+
+
+def _invite_details(event, level):
+    lines = [event["description"], level["action"]]
+    if event["wear_green"]:
+        lines.append(WEAR_GREEN_REMINDER)
+    if event.get("details"):
+        lines.append(f"{event['details']['label']}: {event['details']['url']}")
+    return "\n".join(lines)
+
+
+def google_calendar_url(event, level):
+    start = event["start_dt"].astimezone(datetime.timezone.utc)
+    end = event["end_dt"].astimezone(datetime.timezone.utc)
+    params = {
+        "action": "TEMPLATE",
+        "text": event["title"],
+        "dates": f"{start.strftime('%Y%m%dT%H%M%SZ')}/"
+                 f"{end.strftime('%Y%m%dT%H%M%SZ')}",
+        "location": event["where"],
+        "details": _invite_details(event, level),
+    }
+    return "https://calendar.google.com/render?" + urllib.parse.urlencode(
+        params, quote_via=urllib.parse.quote)
+
+
+def _ics_escape(value):
+    return (value.replace("\\", "\\\\").replace(";", "\\;")
+            .replace(",", "\\,").replace("\n", "\\n"))
+
+
+def _ics_fold(line):
+    """Fold a content line at 75 octets per RFC 5545."""
+    raw = line.encode("utf-8")
+    if len(raw) <= 75:
+        return line
+    pieces = []
+    current = ""
+    limit = 75
+    for char in line:
+        if len((current + char).encode("utf-8")) > limit:
+            pieces.append(current)
+            current = " " + char
+            limit = 75
+        else:
+            current += char
+    if current:
+        pieces.append(current)
+    return "\r\n".join(pieces)
+
+
+ICS_TIMEZONE = (
+    "BEGIN:VTIMEZONE",
+    "TZID:America/New_York",
+    "BEGIN:STANDARD",
+    "DTSTART:19701101T020000",
+    "RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU",
+    "TZOFFSETFROM:-0400",
+    "TZOFFSETTO:-0500",
+    "TZNAME:EST",
+    "END:STANDARD",
+    "BEGIN:DAYLIGHT",
+    "DTSTART:19700308T020000",
+    "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU",
+    "TZOFFSETFROM:-0500",
+    "TZOFFSETTO:-0400",
+    "TZNAME:EDT",
+    "END:DAYLIGHT",
+    "END:VTIMEZONE",
+)
+
+
+def _ics_vevent(event, level):
+    start, end = event["start_dt"], event["end_dt"]
+    stamp = start.astimezone(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = [
+        "BEGIN:VEVENT",
+        f"UID:{event['id']}@protectsouthportland.org",
+        f"DTSTAMP:{stamp}",
+        "DTSTART;TZID=America/New_York:" + start.strftime("%Y%m%dT%H%M%S"),
+    ]
+    if end > start:
+        lines.append("DTEND;TZID=America/New_York:" +
+                     end.strftime("%Y%m%dT%H%M%S"))
+    else:
+        lines.append("DURATION:PT0S")
+    lines.extend([
+        "SUMMARY:" + _ics_escape(event["title"]),
+        "LOCATION:" + _ics_escape(event["where"]),
+        "DESCRIPTION:" + _ics_escape(_invite_details(event, level)),
+    ])
+    if event.get("details"):
+        lines.append("URL:" + event["details"]["url"])
+    lines.append("END:VEVENT")
+    return lines
+
+
+def render_event_ics(event, level):
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Protect South Portland//Event Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        *ICS_TIMEZONE,
+        *_ics_vevent(event, level),
+        "END:VCALENDAR",
+    ]
+    return "".join(_ics_fold(line) + "\r\n" for line in lines)
+
+
+def render_events_feed(events, levels):
+    lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Protect South Portland//Event Calendar//EN",
+        "CALSCALE:GREGORIAN",
+        "METHOD:PUBLISH",
+        "X-WR-CALNAME:Protect South Portland events",
+        *ICS_TIMEZONE,
+    ]
+    for event in events:
+        lines.extend(_ics_vevent(event, levels[event["encouragement"]]))
+    lines.append("END:VCALENDAR")
+    return "".join(_ics_fold(line) + "\r\n" for line in lines)
+
+
+def write_event_assets(out_dir, events, levels):
+    papers_dir = os.path.join(out_dir, "assets", "calendar")
+    events_dir = os.path.join(papers_dir, "events")
+    if os.path.isdir(events_dir):
+        shutil.rmtree(events_dir)
+    os.makedirs(events_dir, exist_ok=True)
+    for event in events:
+        path = os.path.join(events_dir, event["id"] + ".ics")
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write(render_event_ics(event, levels[event["encouragement"]]))
+    with open(os.path.join(papers_dir, "psp-events.ics"), "w",
+              encoding="utf-8", newline="") as fh:
+        fh.write(render_events_feed(events, levels))
+
+
+def _esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def _event_attrs(event):
+    return (f'data-event data-event-id="{_esc(event["id"])}" '
+            f'data-event-start="{_esc(event["start"])}" '
+            f'data-event-end="{_esc(event["end"])}"')
+
+
+def _event_level_html(level):
+    return (f'<span class="event-level__label">{_esc(level["label"])}</span> '
+            f'<span class="event-action">{_esc(level["action"])}</span>')
+
+
+def _event_wear_html(event):
+    if not event["wear_green"]:
+        return ""
+    return f'\n      <p class="event-wear">{_esc(WEAR_GREEN_REMINDER)}</p>'
+
+
+def _event_details_html(event):
+    details = event.get("details")
+    if not details:
+        return ""
+    return (f'\n      <p class="event-details"><a href="{_esc(details["url"])}" '
+            f'target="_blank" rel="noopener">{_esc(details["label"])}</a></p>')
+
+
+def render_cal_add(event, level):
+    gcal = _esc(google_calendar_url(event, level))
+    ics_rel = f'assets/calendar/events/{event["id"]}.ics'
+    ics_url = f'{CALENDAR_PUBLIC_BASE}/{ics_rel}'
+    return f'''<details class="cal-add">
+  <summary class="btn btn--light">Add to Calendar</summary>
+  <div class="cal-add__menu">
+    <button class="cal-add__close" type="button" aria-label="Close calendar">&times;</button>
+    <a href="{gcal}" target="_blank" rel="noopener">Google Calendar</a>
+    <a href="{_esc(ics_rel)}" download="{_esc(event["id"])}.ics">Apple / download .ics</a>
+    <div class="cal-add__other">
+      <span>Other: copy link</span>
+      <span class="cal-add__hint">Copy this link into your calendar app.</span>
+      <code>{_esc(ics_url)}</code>
+    </div>
+  </div>
+</details>'''
+
+
+def _render_next_event(event, levels):
+    level = levels[event["encouragement"]]
+    return f'''<article class="next-up__event" {_event_attrs(event)}>
+      <p class="event-when"><time datetime="{_esc(event["start"])}">{_esc(_format_event_when(event))}</time></p>
+      <p class="next-up__title"><strong>{_esc(event["title"])}</strong></p>
+      <p class="event-kind">{_esc(event["kind"])}</p>
+      <p class="event-where">{_esc(event["where"])}</p>
+      <p class="event-description">{_esc(event["description"])}</p>
+      <p class="event-level">{_event_level_html(level)}</p>{_event_wear_html(event)}{_event_details_html(event)}
+      <div class="next-up__actions">{render_cal_add(event, level)}</div>
+    </article>'''
+
+
+def _render_compact_event(event, levels):
+    level = levels[event["encouragement"]]
+    wear = (f'\n      <p class="next-up__wear">{_esc(WEAR_GREEN_REMINDER)}</p>'
+            if event["wear_green"] else "")
+    return f'''<div class="next-up__event" {_event_attrs(event)}>
+      <p class="next-up__line"><time datetime="{_esc(event["start"])}">{_esc(_format_event_when(event))}</time></p>
+      <h4 class="next-up__name">{_esc(event["title"])}</h4>
+      <p class="next-up__meta">{_esc(event["where"])}. <span class="event-level__label">{_esc(level["label"])}</span></p>{wear}
+      <p class="next-up__links"><a href="calendar.html">Full calendar</a> <a href="act-now.html">Act now</a></p>
+    </div>'''
+
+
+def _render_calendar_event(event, levels):
+    level = levels[event["encouragement"]]
+    return f'''<li class="calendar-event" {_event_attrs(event)}>
+      <p class="event-when"><time datetime="{_esc(event["start"])}">{_esc(_format_event_when(event))}</time></p>
+      <h3 class="calendar-event__title">{_esc(event["title"])}</h3>
+      <p class="event-kind">{_esc(event["kind"])}</p>
+      <p class="event-where">{_esc(event["where"])}</p>
+      <p class="event-description">{_esc(event["description"])}</p>
+      <p class="event-level">{_event_level_html(level)}</p>{_event_wear_html(event)}{_event_details_html(event)}
+      <div class="event-actions">{render_cal_add(event, level)}</div>
+    </li>'''
+
+
+def _empty_state(hidden, with_compact_links=False):
+    flag = " hidden" if hidden else ""
+    links = ('\n      <p class="next-up__links"><a href="calendar.html">'
+             'Full calendar</a> <a href="act-now.html">Act now</a></p>'
+             if with_compact_links else "")
+    return (f'<div class="next-up__empty" data-events-empty{flag}>'
+            f'<p>{_esc(EMPTY_EVENTS_SENTENCE)}</p>{links}</div>')
+
+
+def render_event_widget(kind, events, levels):
+    if kind == "next":
+        body = []
+        if events:
+            for index, event in enumerate(events):
+                hidden = " hidden" if index else ""
+                article = _render_next_event(event, levels)
+                body.append(article.replace(
+                    'class="next-up__event"',
+                    f'class="next-up__event"{hidden}', 1))
+            body.append(_empty_state(True))
+        else:
+            body.append(_empty_state(False))
+        return ('<div class="next-up" data-events-widget="next">\n'
+                '      <p class="next-up__label">Next up</p>\n      '
+                + "\n      ".join(body) +
+                '\n      <p class="next-up__more"><a href="calendar.html">'
+                'See the full calendar</a></p>\n    </div>')
+    if kind == "compact":
+        body = []
+        if events:
+            for index, event in enumerate(events):
+                hidden = " hidden" if index else ""
+                card = _render_compact_event(event, levels)
+                body.append(card.replace(
+                    'class="next-up__event"',
+                    f'class="next-up__event"{hidden}', 1))
+            body.append(_empty_state(True, with_compact_links=True))
+        else:
+            body.append(_empty_state(False, with_compact_links=True))
+        return ('<div class="next-up next-up--compact" data-events-widget="compact">\n'
+                '      <p class="next-up__label">Next up</p>\n      '
+                + "\n      ".join(body) + '\n    </div>')
+    if kind == "calendar":
+        subscribe = ('<p class="calendar-subscribe"><a href="assets/calendar/'
+                     'psp-events.ics">Download all upcoming events (.ics)</a></p>'
+                     if events else "")
+        if events:
+            listing = "\n".join(_render_calendar_event(event, levels)
+                                for event in events)
+            items = f'<ol class="calendar-list__items" data-events-list>\n{listing}\n</ol>'
+        else:
+            items = '<ol class="calendar-list__items" data-events-list></ol>'
+        return ('<div class="calendar-list" data-events-widget="calendar">\n'
+                '    <h2>Upcoming events</h2>\n'
+                f'    {subscribe}\n    {items}\n    '
+                + _empty_state(bool(events)) +
+                '\n  </div>')
+    raise ValueError(f"unknown event widget kind {kind!r}")
+
+
+EVENTS_SCRIPT = """(function () {
+  var now = new Date();
+  var items = document.querySelectorAll('[data-event]');
+  for (var i = 0; i < items.length; i++) {
+    var end = items[i].getAttribute('data-event-end');
+    if (end && new Date(end) < now) items[i].hidden = true;
+  }
+  var widgets = document.querySelectorAll('[data-events-widget]');
+  for (var w = 0; w < widgets.length; w++) {
+    var widget = widgets[w];
+    var kind = widget.getAttribute('data-events-widget');
+    var widgetItems = widget.querySelectorAll('[data-event]');
+    if (kind === 'next' || kind === 'compact') {
+      var shown = null;
+      for (var j = 0; j < widgetItems.length; j++) {
+        var candidate = widgetItems[j];
+        var candidateEnd = candidate.getAttribute('data-event-end');
+        var expired = candidateEnd && new Date(candidateEnd) < now;
+        if (!shown && !expired) {
+          shown = candidate;
+          candidate.hidden = false;
+        } else {
+          candidate.hidden = true;
+        }
+      }
+      var empty = widget.querySelector('[data-events-empty]');
+      if (empty) empty.hidden = shown !== null;
+    } else if (kind === 'calendar') {
+      var anyAlive = false;
+      for (var k = 0; k < widgetItems.length; k++) {
+        if (!widgetItems[k].hidden) anyAlive = true;
+      }
+      var calEmpty = widget.querySelector('[data-events-empty]');
+      if (calEmpty) calEmpty.hidden = anyAlive;
+    }
+  }
+  var pops = document.querySelectorAll('.cal-add');
+  if (!pops.length) return;
+  document.addEventListener('click', function (event) {
+    for (var p = 0; p < pops.length; p++) {
+      if (pops[p].open && !pops[p].contains(event.target)) pops[p].open = false;
+    }
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    for (var p = 0; p < pops.length; p++) {
+      if (pops[p].open) {
+        pops[p].open = false;
+        var summary = pops[p].querySelector('summary');
+        if (summary) summary.focus();
+      }
+    }
+  });
+  for (var q = 0; q < pops.length; q++) {
+    (function (pop) {
+      pop.addEventListener('toggle', function () {
+        if (!pop.open) return;
+        for (var r = 0; r < pops.length; r++) {
+          if (pops[r] !== pop) pops[r].open = false;
+        }
+      });
+      var closeButton = pop.querySelector('.cal-add__close');
+      if (closeButton) closeButton.addEventListener('click', function () {
+        pop.open = false;
+        var summary = pop.querySelector('summary');
+        if (summary) summary.focus();
+      });
+    })(pops[q]);
+  }
+})();"""
+
+
+def apply_event_widgets(body, events, levels):
+    matches = list(EVENT_WIDGET_RE.finditer(body))
+    if not matches:
+        return body
+    out, last = [], 0
+    for match in matches:
+        out.append(body[last:match.start()])
+        out.append(render_event_widget(match.group("kind"), events, levels))
+        last = match.end()
+    out.append(body[last:])
+    return "".join(out) + "\n<script>\n" + EVENTS_SCRIPT + "\n</script>"
+
+
 SHELL = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -537,6 +1081,8 @@ def build(out_dir: str, today=None) -> list:
     if today is None:
         today = datetime.date.today()
     alert = render_alert(active_banner(BANNERS, today))
+    event_levels, all_events = load_events()
+    upcoming = upcoming_events(all_events, today)
     os.makedirs(out_dir, exist_ok=True)
     written = []
     for name in sorted(os.listdir(PAGES)):
@@ -559,6 +1105,10 @@ def build(out_dir: str, today=None) -> list:
             # build the traceback also has to say which page hit it, so the
             # name leads the message, the way the meta-line refusal above does.
             raise ValueError(f"{name}: {exc}") from exc
+        try:
+            body = apply_event_widgets(body, upcoming, event_levels)
+        except ValueError as exc:
+            raise ValueError(f"{name}: {exc}") from exc
         nav = NAV_BODY
         if f'<a href="{name}">' in nav:
             nav = nav.replace(f'<a href="{name}">', f'<a href="{name}" aria-current="page">', 1)
@@ -576,6 +1126,7 @@ def build(out_dir: str, today=None) -> list:
         written.append(old)
     shutil.copy(os.path.join(SITE, "styles.css"), os.path.join(out_dir, "styles.css"))
     shutil.copytree(os.path.join(SITE, "assets"), os.path.join(out_dir, "assets"), dirs_exist_ok=True)
+    write_event_assets(out_dir, upcoming, event_levels)
     copied_map = psp_public.refresh_map_dir(out_dir)
     if copied_map:
         print("map:", ", ".join(copied_map))

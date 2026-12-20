@@ -262,6 +262,8 @@ def test_expected_pages_built(docs):
         # 2026-12-08 operator ruling (lane thr_tf8zuywpur): the three persona
         # landing pages join the sanctioned set
         "for-residents.html", "for-officials.html", "press.html",
+        # 2026-12-19 operator directive: the event calendar page joins the set
+        "calendar.html",
     ):
         assert expected in names, expected
     assert "styles.css" in os.listdir(docs)
@@ -2474,7 +2476,9 @@ def test_act_now_current_ask_and_relocation(docs):
     assert "350 words" not in act
     assert "300 words" not in act
     assert "Monday at noon" not in act
-    assert "deadline" not in act.lower()
+    letters_block = act[act.index("<h2>Writing a letter to the editor</h2>"
+                                  ):act.index("<h2>More ways to help</h2>")]
+    assert "deadline" not in letters_block.lower()
     assert "04104-5009" not in act
     # the addition to row 113 that survives: the letters block links the
     # campaign's own how-to-write-a-letter guidance, which lives on the
@@ -2507,7 +2511,7 @@ def test_act_now_workshop_is_past_tense(docs):
     assert act.count("The council is weighing what to require at the tank farms") == 0
     assert "Dec. 1: the council weighs what to require" not in act
     assert "WORKSHOP DETAILS" not in act
-    assert "No next tank farms workshop has been announced" in act
+    assert 'Upcoming meetings and deadlines are on the <a href="calendar.html">event calendar</a>.' in act
     assert "Make plans to come to the City Council workshop" not in act
     assert "Attend the City Council workshop" not in act
     # 2026-12-05 review: the past event's venue and time leave act-now. The
@@ -4204,22 +4208,24 @@ def test_act_now_ask_columns_gain_a_wider_gutter():
 
 
 def test_act_now_wear_green_ask_splits_before_the_meeting_sentence(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
+    """Retargeted 2026-12-19 for the event calendar lane.
 
-    The Dec. 1 meeting is the record now, so the featured block no longer
-    carries a meeting sentence to split. The shape the filer's finding
-    established stays: each ask step's instruction is its own lede paragraph,
-    and the show-up step carries the no-workshop-announced line alone, with no
-    date or venue to break awkwardly at 412px.
+    The show-up step keeps its own lede paragraph and now carries the Next up
+    widget built from site/data/events.json. The docs fixture is built before
+    the seeded events, so the first upcoming event is the next one; the
+    no-workshop-announced sentence stays inside the widget for builds with no
+    upcoming event and is not the shipped state when an event exists.
     """
     act = read(docs, "act-now.html")
     region = act[act.index('<div class="ask-steps">'):act.index('<div class="prose">')]
     assert region.count('<p class="lede">') == 3, (
         f"the ask steps carry {region.count('<p class=\"lede\">')} lede "
         "paragraphs; one per step")
-    pair = ('<p class="lede"><strong>Come to City Council meetings.</strong> No next tank farms workshop has been announced. When one is set, we will post the date here. Wear green when you come.</p>')
-    assert pair in act, (
-        "the show-up step must stand alone with no date or venue")
+    pair = '<p class="lede"><strong>Come to City Council meetings.</strong></p>'
+    assert pair in act, "the show-up step keeps its own heading paragraph"
+    assert '<div class="next-up" data-events-widget="next">' in act
+    first = act.index('data-event-id="air-quality-legislation-subcommittee-2026-12-22"')
+    assert first != -1 and "Air Quality Legislation Subcommittee" in act[first:first + 3000]
 def _act_now_page_sha256(docs):
     import hashlib
     return hashlib.sha256(open(os.path.join(docs, "act-now.html"),
@@ -4261,18 +4267,22 @@ def test_act_now_ask_paragraphs_pin_no_orphans(docs):
 
 
 def test_act_now_calendar_closes_on_outside_click_and_escape(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
+    """Retargeted 2026-12-19 for the event calendar lane.
 
-    The Add to Calendar UI existed for one dated event, Dec. 1. That event is
-    the record now, so the dropdown and its outside-click/Escape enhancement
-    retired with it. The guard that remains: a dated-event calendar must come
-    back as the native details pattern with that enhancement, never as a
-    third-party widget. Until a new date exists, the page carries none.
+    The Add to Calendar dropdown returns for the verified upcoming events and
+    the inline enhancement is generalized to every .cal-add on a page. The
+    guard stays: native details markup with outside-click, Escape-to-close and
+    the close button, never a third-party calendar widget.
     """
     act = read(docs, "act-now.html")
-    assert "cal-add" not in act
-    assert "calendar.google.com" not in act
-    assert "Add to Calendar" not in act
+    assert '<details class="cal-add">' in act
+    assert "calendar.google.com" in act
+    assert "Add to Calendar" in act
+    assert "querySelectorAll('.cal-add')" in act
+    assert "document.addEventListener('click'" in act
+    assert "event.key !== 'Escape'" in act
+    assert ".cal-add__close" in act
+    assert "var details = document.querySelector('.cal-add')" not in act
     for vendor in ("addtocalendar", "calendly", "eventbrite", "calendarlabs",
                    "addevent.com", "script.addthis"):
         assert vendor not in act.lower(), vendor
@@ -4358,7 +4368,7 @@ def test_dec_1_add_to_calendar_links_shipped_ics(docs):
     act = read(docs, "act-now.html")
     assert "city-council-workshop-2026-12-01.ics" not in landing
     assert "Add to Calendar" not in landing
-    assert "assets/calendar/" not in act
+    assert "city-council-workshop-2026-12-01.ics" not in act
     assert os.path.exists(os.path.join(
         ROOT, "docs", "assets", "calendar",
         "city-council-workshop-2026-12-01.ics")), (
@@ -5360,15 +5370,13 @@ def test_act_now_each_ask_centers_its_own_control(docs):
     assert re.search(r"\.ask-step__action \{[^}]*text-align: center", css, re.S)
     assert not re.search(r"\.ask-actions[\s{,]", css)
 def test_act_now_calendar_dropdown_is_native_details(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
-
-    The native-details calendar dropdown served one dated event and retired
-    with it. The guard stays for any future dated event: the mechanism is the
-    native details element, never a third-party calendar widget.
+    """Retargeted 2026-12-19 for the event calendar lane: the native-details
+    calendar dropdown returns for the verified upcoming events, and the
+    mechanism stays the native details element, never a third-party widget.
     """
     act = read(docs, "act-now.html")
-    assert '<details class="cal-add">' not in act
-    assert "assets/calendar/" not in act
+    assert '<details class="cal-add">' in act
+    assert "assets/calendar/events/" in act
     for vendor in ("addtocalendar", "calendly", "eventbrite", "calendarlabs",
                    "addevent.com", "script.addthis"):
         assert vendor not in act.lower(), vendor
@@ -5400,15 +5408,15 @@ def test_act_now_action_row_keeps_its_gap_when_the_pills_wrap(docs):
             "each action line carries one control; the wrapping pair retired "
             "with the dated event")
 def test_act_now_google_calendar_url_carries_the_right_utc_dates(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
+    """Retargeted 2026-12-19 for the event calendar lane.
 
-    The Google Calendar template URL was built for the Dec. 1 event. It
-    retired with the event; a future dated event must rebuild it from the
-    event's own local time, as row 129 did (Dec. 1, 6:30 p.m. EST =
-    23:30Z-01:30Z).
+    The Google Calendar template URLs are rebuilt from each event's own local
+    Eastern time: Dec. 22, 9 to 11 a.m. EST is 14:00Z-16:00Z, and the old
+    Dec. 1 timestamp stays gone from the page.
     """
     act = read(docs, "act-now.html")
-    assert "calendar.google.com" not in act
+    assert "calendar.google.com/render?action=TEMPLATE" in act
+    assert "20261222T140000Z%2F20261222T160000Z" in act
     assert "20261201T233000Z" not in act
 def _act_now_source():
     return open(os.path.join(ROOT, "site", "pages", "act-now.html"),
@@ -5494,8 +5502,14 @@ def test_act_now_cta_tiles_lead_the_grid(docs):
     # controls, never a card action. 2026-11-28 (operator directive): the
     # meeting column gains the More details button beside the calendar
     # dropdown, so the page carries exactly two: the summary and that button.
-    assert act.count("btn--light") == 1
-    assert '<a class="btn btn--light" href="report-an-odor.html">Report an odor</a>' in act
+    assert act.count('class="btn btn--light" href="report-an-odor.html"') == 1
+    assert act.count('class="btn btn--light"') >= 1
+    light_labels = re.findall(r'class="btn btn--light"/?>([^<]*)', act)
+    light_labels = re.findall(
+        r'<summary class="btn btn--light">([^<]+)</summary>', act)
+    assert light_labels and all(label == "Add to Calendar" for label in light_labels), (
+        "btn--light renders only on the panel controls, never a card action")
+    assert not re.search(r'class="card__more btn btn--light"', act)
     assert '<a class="card__more" href="share-your-story.html">SHARE YOUR STORY →</a>' in body
     assert "WORKSHOP DETAILS" not in body
     # the glow is the only difference, and it is built from palette tokens
@@ -5517,7 +5531,8 @@ def test_the_wear_green_ask_agrees_between_banner_and_act_now(docs):
     assert "We know more than ever about how the tank farms are affecting" in idx
     assert "Wear green" in idx
     assert "Wear green" in act
-    assert "No next tank farms workshop has been announced" in act
+    assert 'href="calendar.html"' in act
+    assert "Come in person" in act
     for page in (idx, act):
         assert "Arrive by 6:15" not in page
         assert "The Council plans its next workshop" not in page
