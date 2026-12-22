@@ -347,6 +347,122 @@ def test_open_letter_pingree_page_and_campaign_link(docs):
     assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
 
 
+def test_open_letter_share_control(docs):
+    """Operator request, 2026-12-22: a "Share the letter" control beside the
+    PDF action. It is a collapsed disclosure reusing the .cal-add grammar:
+    social shares and email work with scripting off, and copy-link tells the
+    truth when the Clipboard API is unavailable. The canonical production URL
+    is shared so the links never carry the gated staging host."""
+    import hashlib
+    import urllib.parse
+
+    page = read(docs, "open-letter-pingree.html")
+    canonical = "https://www.protectsouthportland.org/open-letter-pingree.html"
+    title = "Open letter to Governor-elect Pingree"
+    head = re.search(
+        r'<section class="section page-head letter-head">.*?</section>',
+        page, re.S).group(0)
+    assert '<div class="cta-row">' in head
+    assert '<p class="cta-row">' not in head
+    assert '<details class="share-letter"' in head
+    assert f'data-share-url="{canonical}"' in head
+    assert '<summary class="btn btn--ghost">Share the letter</summary>' in head
+    # one primary red action stays in the page body
+    main = page.split('<main id="content">', 1)[1].split('</main>', 1)[0]
+    assert main.count('class="btn btn--cta"') == 1
+
+    def href_for(label):
+        m = re.search(
+            r'<a href="([^"]*)"[^>]*>' + re.escape(label) + r'</a>', head)
+        assert m, f"missing share link {label}"
+        return html.unescape(m.group(1)), m.group(0)
+
+    x_url, x_tag = href_for("X")
+    assert x_url.startswith("https://x.com/intent/post?")
+    x_q = urllib.parse.parse_qs(urllib.parse.urlsplit(x_url).query)
+    assert x_q == {"text": [title], "url": [canonical]}
+    assert 'target="_blank"' in x_tag and 'rel="noopener"' in x_tag
+
+    fb_url, fb_tag = href_for("Facebook")
+    assert fb_url.startswith("https://www.facebook.com/sharer/sharer.php?")
+    fb_q = urllib.parse.parse_qs(urllib.parse.urlsplit(fb_url).query)
+    assert fb_q == {"u": [canonical]}
+    assert 'target="_blank"' in fb_tag and 'rel="noopener"' in fb_tag
+
+    email_url, _ = href_for("Email")
+    assert email_url.startswith("mailto:?")
+    mail_q = urllib.parse.parse_qs(urllib.parse.urlsplit(email_url).query)
+    assert mail_q == {"subject": [title], "body": [canonical]}
+
+    assert '<button class="share-letter__copy" type="button">Copy link</button>' in head
+    assert ('<button class="share-letter__close" type="button" '
+            'aria-label="Close share menu">&times;</button>') in head
+    assert ('<p class="share-letter__status" role="status" '
+            'aria-live="polite"></p>') in head
+    # honest failure fallback and a noscript link both carry the canonical URL
+    assert "share-letter__url" in head
+    noscript = re.search(r"<noscript>.*?</noscript>", head, re.S)
+    assert noscript, "share menu needs a <noscript> fallback"
+    assert canonical in noscript.group(0)
+    fallback = re.search(
+        r'<p class="share-letter__url"[^>]*hidden[^>]*>.*?</p>', head, re.S)
+    assert fallback, "copy failure needs a hidden URL fallback to reveal"
+    assert canonical in fallback.group(0)
+
+    # build-injected script wiring, no third-party script or deprecated copy
+    share_script = next(
+        (block for block in re.findall(r"<script>(.*?)</script>", page, re.S)
+         if ".share-letter" in block), "")
+    assert share_script, "the share control's script wiring must be built in"
+    assert "navigator.clipboard" in share_script
+    assert "Link copied." in share_script
+    assert "execCommand" not in page
+    for banned in ("analytics", "gtag", "localStorage", "cookie"):
+        assert banned not in share_script, f"share script must not use {banned}"
+    for src in re.findall(r'<script[^>]*src="([^"]+)"', page):
+        assert src == "assets/js/staging-bar.js", src
+
+    # PDF bytes and download link unchanged
+    pdf = "assets/files/open-letter-pingree-2026-12-22.pdf"
+    assert f'href="{pdf}"' in page
+    with open(os.path.join(docs, pdf), "rb") as fh:
+        assert hashlib.sha256(fh.read()).hexdigest() == (
+            "02e805a81314908fa49b4984f3796a3e1cf61c0391a787ca508a34b5e891c1ba")
+    # the campaign page is where the letter is linked; Act now stays clear
+    act = read(docs, "act-now.html")
+    assert 'open-letter-pingree.html' not in act
+    assert 'class="share-letter"' not in act
+    assert "Share the letter" not in act
+
+
+def test_open_letter_back_link_to_campaign(docs):
+    """Operator follow-up, 2026-12-22: "the letter may be a landing page /
+    first intro -- we need a backwalk to the campaign page." A quiet back
+    link sits at the top of the letter header, before the kicker, aligned
+    with the left stack and secondary to the red PDF action. The nav stays
+    unchanged and the campaign-page link stays off Act now."""
+    page = read(docs, "open-letter-pingree.html")
+    head = re.search(
+        r'<section class="section page-head letter-head">.*?</section>',
+        page, re.S).group(0)
+    back = '<p class="letter-back"><a href="tank-farms.html">Back to the tank farms campaign</a></p>'
+    assert back in head, "the letter header needs a quiet back link to the campaign page"
+    assert head.index('class="letter-back"') < head.index('class="kicker"'), (
+        "the back link sits at the top of the letter header, before the kicker")
+    nav = page.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
+    assert "Back to the tank farms campaign" not in nav
+    assert 'href="open-letter-pingree.html"' in read(docs, "tank-farms.html")
+    assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    assert re.search(
+        r"\.letter-back a\s*\{[^}]*min-height:\s*44px", css, re.S), (
+        "the standalone back link needs a 44px target")
+    assert re.search(
+        r"\.letter-back a:focus-visible\s*\{[^}]*outline:\s*3px solid "
+        r"var\(--teal-900\)", css, re.S), (
+        "the back link needs the site's visible focus ring")
+
+
 def test_share_your_story_page(docs):
     """The voice-memo page (PSP Comms Team doc, 2026-11-20): an invitation to
     leave a recording ahead of the Dec. 1 workshop.
@@ -1662,6 +1778,90 @@ def test_map_not_the_lead_on_tank_farms_page(docs):
     # campaign page keeps text-before-map exactly as row 3 rules it.
     idx = read(docs, "index.html")
     assert idx.index("assets/photos/tank-farms-aerial.jpg") < idx.index(EMBED_URL)
+
+
+def test_tank_farms_design_review_opens_with_photo_and_short_status(docs):
+    """Design-director review 2026-12-22: the campaign page opens with the
+    aerial photograph under the headline, then a short Where things stand
+    callout and the red Act now ask. The old six-paragraph cyan wall is gone
+    from the first viewport; its reference brief rules 1, 3 and 4 pin the
+    order masthead, kicker, Bitter headline, photograph with credit, cyan
+    callout, red ask, then the asks list."""
+    page = read(docs, "tank-farms.html")
+    h1 = page.index("<h1>South Portland Tank Farms</h1>")
+    hero = page.index('<figure class="campaign-hero">')
+    status = page.index('<div class="callout campaign-status">')
+    ask = page.index(
+        '<p class="cta-row"><a class="btn btn--cta" href="act-now.html">'
+        "Act now</a>")
+    action = page.index('<div class="action-band campaign-asks">')
+    assert h1 < hero < status < ask < action
+    hero_html = page[hero:status]
+    assert 'src="assets/photos/tank-farms-aerial.jpg"' in hero_html
+    assert ('alt="Aerial view of the oil storage tank farms along South '
+            'Portland\'s waterfront"' in hero_html)
+    assert 'width="1280"' in hero_html and 'height="720"' in hero_html
+    assert 'loading="lazy"' not in hero_html, "the hero is the LCP image"
+    assert ("The tank farms along South Portland&rsquo;s working waterfront. "
+            "Photo: Protect South Portland archives.") in hero_html
+    assert page.count("assets/photos/tank-farms-aerial.jpg") == 1, (
+        "the aerial photo is promoted to the hero, not shown twice")
+    status_html = page[status:ask]
+    assert 'id="where-things-stand"' in status_html
+    assert status_html.count("<p") == 1, "one lead paragraph in the callout"
+    assert "<a " not in status_html, "links belong to the briefing below the ask"
+    assert "On Dec. 1, the City Council directed staff" in status_html
+    assert "Bug Light Park." in status_html
+
+
+def test_tank_farms_briefing_below_ask_keeps_facts_and_links(docs):
+    """The long Where things stand briefing moves below the red ask, keeping
+    every factual claim, link and anchor id. The repeated Dec. 1 status bullet
+    leaves the asks list because the callout lead already carries it."""
+    page = read(docs, "tank-farms.html")
+    ask = page.index('<a class="btn btn--cta" href="act-now.html">Act now</a>')
+    briefing = page.index(
+        '<section class="section section--mist campaign-briefing">')
+    assert ask < briefing
+    next_section = page.index('<section class="section">', briefing)
+    brief_html = page[briefing:next_section]
+    for needle in (
+            "State fence-line monitoring data has now been collected",
+            "The state has now published its analysis of the fence-line data",
+            "https://www.southportland.gov/DocumentCenter/View/4819/",
+            "https://www.southportland.gov/DocumentCenter/View/5116/",
+            "October 29, 2026 City update",
+            "Protect South Portland sent",
+            "an open letter to Governor-elect Hannah Pingree",
+            "No next tank farms workshop has been announced.",
+            "Email the Council",
+            "make the four asks below"):
+        assert needle in brief_html, needle
+    assert 'href="open-letter-pingree.html"' in brief_html
+    for anchor in ("where-things-stand", "if-it-smells",
+                   "health-effects-of-vocs", "how-we-got-here",
+                   "reference-documents"):
+        assert f'id="{anchor}"' in page, anchor
+    action_html = page[page.index('class="action-band campaign-asks"'):briefing]
+    assert "On Dec. 1, the City Council directed staff" not in action_html, (
+        "the status sentence is not repeated in the asks list")
+    assert "Stop the emissions." in action_html
+    assert "Ask the Council for four things:" in action_html
+
+
+def test_tank_farms_design_scope_keeps_measure_and_palette(docs):
+    """The tank-farms review adds only page-scoped layout rules: the hero
+    figure, the compact status callout, the capped prose measure and the
+    action-band measure. No global .prose rule changes, so other pages keep
+    their committed geometry."""
+    css = read(docs, "styles.css")
+    assert ".campaign-hero" in css
+    assert ".campaign-status" in css
+    assert re.search(r"\.tank-prose\s*>\s*p[^{]*\{[^}]*max-width:\s*32rem",
+                     css, re.S), "prose measure is capped to 55-75 characters"
+    assert re.search(r"\.campaign-asks\s+ul\s*\{[^}]*max-width:\s*32rem",
+                     css, re.S), "the asks list shares the prose measure"
+    assert ".tank-prose > p" in css
 
 
 def test_row5_banner_verbatim_on_homepage(docs):

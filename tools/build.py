@@ -516,6 +516,71 @@ def apply_mailto_bodies(body: str) -> str:
     return body
 
 
+SHARE_SCRIPT = """(function () {
+  var box = document.querySelector('.share-letter');
+  if (!box) return;
+  var summary = box.querySelector('summary');
+  var close = box.querySelector('.share-letter__close');
+  var copy = box.querySelector('.share-letter__copy');
+  var status = box.querySelector('.share-letter__status');
+  var fallback = box.querySelector('.share-letter__url');
+  var url = box.getAttribute('data-share-url') || '';
+  if (!summary || !copy || !status || !fallback || !url) return;
+  var shareLinks = box.querySelectorAll('.share-letter__menu a');
+  function reset() {
+    status.textContent = '';
+    fallback.hidden = true;
+  }
+  function showFallback() {
+    status.textContent = 'Copying is not available in this browser. Copy the link below.';
+    fallback.hidden = false;
+  }
+  function copyLink() {
+    reset();
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      navigator.clipboard.writeText(url).then(function () {
+        status.textContent = 'Link copied.';
+      }, showFallback);
+    } else {
+      showFallback();
+    }
+  }
+  copy.addEventListener('click', copyLink);
+  if (close) close.addEventListener('click', function () {
+    box.open = false;
+    summary.focus();
+  });
+  for (var i = 0; i < shareLinks.length; i++) {
+    shareLinks[i].addEventListener('click', function () {
+      box.open = false;
+    });
+  }
+  box.addEventListener('toggle', function () {
+    if (box.open) reset();
+  });
+  document.addEventListener('click', function (event) {
+    if (box.open && !box.contains(event.target)) box.open = false;
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !box.open) return;
+    box.open = false;
+    summary.focus();
+  });
+})();"""
+
+
+def apply_share_letter(body: str) -> str:
+    """Inject the share disclosure's script when a page carries one.
+
+    The social, email and noscript paths work without scripting; the script
+    adds copy-link, Escape, click-outside and close-button behavior. Scoped
+    by the .share-letter class so no page name is hard-coded here.
+    """
+    if 'class="share-letter"' not in body:
+        return body
+    return body + "\n<script>\n" + SHARE_SCRIPT + "\n</script>"
+
+
 def build(out_dir: str, today=None) -> list:
     """Assemble every page into out_dir; return the list of pages written.
 
@@ -548,6 +613,7 @@ def build(out_dir: str, today=None) -> list:
             # build the traceback also has to say which page hit it, so the
             # name leads the message, the way the meta-line refusal above does.
             raise ValueError(f"{name}: {exc}") from exc
+        body = apply_share_letter(body)
         nav = NAV_BODY
         if f'<a href="{name}">' in nav:
             nav = nav.replace(f'<a href="{name}">', f'<a href="{name}" aria-current="page">', 1)
