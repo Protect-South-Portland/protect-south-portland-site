@@ -464,6 +464,34 @@ def test_open_letter_share_control(docs):
     assert "Share the letter" not in act
 
 
+def test_open_letter_back_link_to_campaign(docs):
+    """Operator follow-up, 2026-12-22: "the letter may be a landing page /
+    first intro -- we need a backwalk to the campaign page." A quiet back
+    link sits at the top of the letter header, before the kicker, aligned
+    with the left stack and secondary to the red PDF action. The nav stays
+    unchanged and the campaign-page link stays off Act now."""
+    page = read(docs, "open-letter-pingree.html")
+    head = re.search(
+        r'<section class="section page-head letter-head">.*?</section>',
+        page, re.S).group(0)
+    back = '<p class="letter-back"><a href="tank-farms.html">Back to the tank farms campaign</a></p>'
+    assert back in head, "the letter header needs a quiet back link to the campaign page"
+    assert head.index('class="letter-back"') < head.index('class="kicker"'), (
+        "the back link sits at the top of the letter header, before the kicker")
+    nav = page.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
+    assert "Back to the tank farms campaign" not in nav
+    assert 'href="open-letter-pingree.html"' in read(docs, "tank-farms.html")
+    assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    assert re.search(
+        r"\.letter-back a\s*\{[^}]*min-height:\s*44px", css, re.S), (
+        "the standalone back link needs a 44px target")
+    assert re.search(
+        r"\.letter-back a:focus-visible\s*\{[^}]*outline:\s*3px solid "
+        r"var\(--teal-900\)", css, re.S), (
+        "the back link needs the site's visible focus ring")
+
+
 def test_share_your_story_page(docs):
     """The voice-memo page (PSP Comms Team doc, 2026-11-20): an invitation to
     leave a recording ahead of the Dec. 1 workshop.
