@@ -1,0 +1,66 @@
+{
+  "leg": "Operator hotpatch 2026-12-22: open letter to Governor-elect Hannah Pingree on the production and staging sites",
+  "date": "2026-12-22",
+  "branch": "hotpatch/open-letter-pingree-2026-12-22 (prod) and hotpatch/open-letter-pingree-staging-2026-12-22 (staging)",
+  "source_pdf": "Protect-South-Portland-Letter-to-Governor-Elect-Pingree---2026-12-22.pdf",
+  "source_pdf_sha256": "02e805a81314908fa49b4984f3796a3e1cf61c0391a787ca508a34b5e891c1ba",
+  "page": "open-letter-pingree.html",
+  "pdf_asset": "assets/files/open-letter-pingree-2026-12-22.pdf",
+  "evidence_widths": [
+    412,
+    768,
+    1024,
+    1100,
+    1440
+  ],
+  "captures": [
+    {
+      "file": "open-letter-pingree-1024.png",
+      "sha256": "3469d0bdbd1fee178a4e210349fe44f62e961d31ffd043d789e605bde303579c"
+    },
+    {
+      "file": "open-letter-pingree-1100.png",
+      "sha256": "9d1fccf3b6811d5efcf6a7b60891e309a4f1bade82d6ad49a42c802d27a0134b"
+    },
+    {
+      "file": "open-letter-pingree-1440.png",
+      "sha256": "4f634f98b4a563f13b514491ef50b989bcaa41ef577ef52f62f88491ca83fd8a"
+    },
+    {
+      "file": "open-letter-pingree-412.png",
+      "sha256": "9232e00566ba963d1c4edb6e46344a67445482717ad69557ee3eeccdba282955"
+    },
+    {
+      "file": "open-letter-pingree-768.png",
+      "sha256": "3e9edc6ce74a8faab8387298b526ac85e50a59b6c7172ed33de17430da5cef62"
+    },
+    {
+      "file": "tank-farms-campaign-1024.png",
+      "sha256": "391efcfabbfc30ab82731a07cf08d65fb44ca26f8a7890071af2cdff10cfbbf4"
+    },
+    {
+      "file": "tank-farms-campaign-1100.png",
+      "sha256": "215fe8bad4f5a606313be76e8481f60ea3e68554b853bebd313e84e090183b52"
+    },
+    {
+      "file": "tank-farms-campaign-1440.png",
+      "sha256": "c737a775d9d808067e92d33ac35eec34da009b774983c3f58c5630f98385cbff"
+    },
+    {
+      "file": "tank-farms-campaign-412.png",
+      "sha256": "d908bf0291292d793b8f675e0635ed84b062ce9b2ec93510e09fd2aad7d91251"
+    },
+    {
+      "file": "tank-farms-campaign-768.png",
+      "sha256": "f8e5b8f1fc0360ba7852be8bc70ec3eae59231f9ca00c83f2050a0cfce3974a9"
+    }
+  ],
+  "notes": [
+    "open-letter-pingree-<width>.png: full-page captures of the new open letter page at all five standing evidence widths.",
+    "tank-farms-campaign-<width>.png: page-head section of the campaign page (tank-farms.html) at all five widths, showing the new link inside the Where things stand callout.",
+    "Letter body rendered from pdftotext -layout extraction; whitespace-insensitive comparison against the PDF text matches exactly (signer list reads in PDF column order).",
+    "Chrome-only copy audit: 47 words, grade 5.8, 0 violations. Full page copy audit: grade 9.2, 13 violations, all from the quoted letter body; the letter was not altered.",
+    "Full-class release review (cove/text:ultra-heavy): round 1 FAIL on meta title em dash and kicker echo, both applied (title now uses a pipe separator, kicker 'December 2026'); round 2 PASS.",
+    "Staging deterministic baseline guard: open-letter-pingree.html and tank-farms.html pass guard_visual at all five widths; baseline refresh recorded in a separate commit."
+  ]
+}

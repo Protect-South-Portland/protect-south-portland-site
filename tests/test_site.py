@@ -264,6 +264,8 @@ def test_expected_pages_built(docs):
         "for-residents.html", "for-officials.html", "press.html",
         # 2026-12-19 operator directive: the event calendar page joins the set
         "calendar.html",
+        # 2026-12-22 operator hotpatch: open letter to Governor-elect Pingree
+        "open-letter-pingree.html",
     ):
         assert expected in names, expected
     assert "styles.css" in os.listdir(docs)
@@ -331,6 +333,47 @@ def test_get_involved_retires_into_act_now(docs):
     # the campaign page's inbound odor link lands on the live page, not a stub
     assert 'href="report-an-odor.html"' in read(docs, "tank-farms.html")
     assert 'href="get-involved.html#' not in read(docs, "tank-farms.html")
+
+
+def test_open_letter_pingree_page_and_campaign_link(docs):
+    """Operator hotpatch, 2026-12-22: the open letter to Governor-elect
+    Hannah Pingree ships in full on its own page with the signed PDF, linked
+    from the campaign page (tank-farms.html) and not from Act now."""
+    page = read(docs, "open-letter-pingree.html")
+    assert "<h1>Open letter to Governor-elect Pingree</h1>" in page
+    assert "December 22, 2026" in page
+    assert "The Honorable Hannah Pingree" in page
+    assert "Dear Governor-elect Pingree," in page
+    # the publisher's wording, spelling and punctuation stay verbatim
+    for text in (
+        "On behalf of Protect South Portland, an all-volunteer organization",
+        "Piscatacqua River bridge",
+        "South Portland—over 27.4 million barrels",
+        "well-studied carcinogen",
+        "South Portland Terminal—consistently",
+        "Mayor Elyse Tipton",
+        "“Testing in the absence of further action is not acceptable for our community.”",
+        "Direct the DEP to use its existing authority to protect our community.",
+        "Control emissions, don’t simply study them.",
+        "Include community members.",
+        "Respectfully, on behalf of Protect South Portland:",
+        "15 Cottage Road, Suite 2154 South Portland, ME 04116",
+        "protectsouthportland.org",
+    ):
+        assert text in page, text
+    for signer in (
+        "Chelsea Byun", "Melinda Hull", "Pamela Cragin",
+        "Cristos Lianides-Chin", "Willys DeVoll", "Alexander Redfield",
+        "Alexandra Gulachenski", "Eliza Ruel",
+    ):
+        assert signer in page, signer
+    # the downloadable original is in the built tree and linked from the page
+    pdf = "assets/files/open-letter-pingree-2026-12-22.pdf"
+    assert f'href="{pdf}"' in page
+    assert os.path.exists(os.path.join(docs, pdf))
+    # the campaign page carries the link; Act now does not
+    assert 'href="open-letter-pingree.html"' in read(docs, "tank-farms.html")
+    assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
 
 
 def test_share_your_story_page(docs):
