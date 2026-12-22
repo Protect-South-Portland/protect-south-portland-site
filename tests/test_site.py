@@ -376,6 +376,94 @@ def test_open_letter_pingree_page_and_campaign_link(docs):
     assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
 
 
+def test_open_letter_share_control(docs):
+    """Operator request, 2026-12-22: a "Share the letter" control beside the
+    PDF action. It is a collapsed disclosure reusing the .cal-add grammar:
+    social shares and email work with scripting off, and copy-link tells the
+    truth when the Clipboard API is unavailable. The canonical production URL
+    is shared so the links never carry the gated staging host."""
+    import hashlib
+    import urllib.parse
+
+    page = read(docs, "open-letter-pingree.html")
+    canonical = "https://www.protectsouthportland.org/open-letter-pingree.html"
+    title = "Open letter to Governor-elect Pingree"
+    head = re.search(
+        r'<section class="section page-head letter-head">.*?</section>',
+        page, re.S).group(0)
+    assert '<div class="cta-row">' in head
+    assert '<p class="cta-row">' not in head
+    assert '<details class="share-letter"' in head
+    assert f'data-share-url="{canonical}"' in head
+    assert '<summary class="btn btn--ghost">Share the letter</summary>' in head
+    # one primary red action stays in the page body
+    main = page.split('<main id="content">', 1)[1].split('</main>', 1)[0]
+    assert main.count('class="btn btn--cta"') == 1
+
+    def href_for(label):
+        m = re.search(
+            r'<a href="([^"]*)"[^>]*>' + re.escape(label) + r'</a>', head)
+        assert m, f"missing share link {label}"
+        return html.unescape(m.group(1)), m.group(0)
+
+    x_url, x_tag = href_for("X")
+    assert x_url.startswith("https://x.com/intent/post?")
+    x_q = urllib.parse.parse_qs(urllib.parse.urlsplit(x_url).query)
+    assert x_q == {"text": [title], "url": [canonical]}
+    assert 'target="_blank"' in x_tag and 'rel="noopener"' in x_tag
+
+    fb_url, fb_tag = href_for("Facebook")
+    assert fb_url.startswith("https://www.facebook.com/sharer/sharer.php?")
+    fb_q = urllib.parse.parse_qs(urllib.parse.urlsplit(fb_url).query)
+    assert fb_q == {"u": [canonical]}
+    assert 'target="_blank"' in fb_tag and 'rel="noopener"' in fb_tag
+
+    email_url, _ = href_for("Email")
+    assert email_url.startswith("mailto:?")
+    mail_q = urllib.parse.parse_qs(urllib.parse.urlsplit(email_url).query)
+    assert mail_q == {"subject": [title], "body": [canonical]}
+
+    assert '<button class="share-letter__copy" type="button">Copy link</button>' in head
+    assert ('<button class="share-letter__close" type="button" '
+            'aria-label="Close share menu">&times;</button>') in head
+    assert ('<p class="share-letter__status" role="status" '
+            'aria-live="polite"></p>') in head
+    # honest failure fallback and a noscript link both carry the canonical URL
+    assert "share-letter__url" in head
+    noscript = re.search(r"<noscript>.*?</noscript>", head, re.S)
+    assert noscript, "share menu needs a <noscript> fallback"
+    assert canonical in noscript.group(0)
+    fallback = re.search(
+        r'<p class="share-letter__url"[^>]*hidden[^>]*>.*?</p>', head, re.S)
+    assert fallback, "copy failure needs a hidden URL fallback to reveal"
+    assert canonical in fallback.group(0)
+
+    # build-injected script wiring, no third-party script or deprecated copy
+    share_script = next(
+        (block for block in re.findall(r"<script>(.*?)</script>", page, re.S)
+         if ".share-letter" in block), "")
+    assert share_script, "the share control's script wiring must be built in"
+    assert "navigator.clipboard" in share_script
+    assert "Link copied." in share_script
+    assert "execCommand" not in page
+    for banned in ("analytics", "gtag", "localStorage", "cookie"):
+        assert banned not in share_script, f"share script must not use {banned}"
+    for src in re.findall(r'<script[^>]*src="([^"]+)"', page):
+        assert src == "assets/js/staging-bar.js", src
+
+    # PDF bytes and download link unchanged
+    pdf = "assets/files/open-letter-pingree-2026-12-22.pdf"
+    assert f'href="{pdf}"' in page
+    with open(os.path.join(docs, pdf), "rb") as fh:
+        assert hashlib.sha256(fh.read()).hexdigest() == (
+            "02e805a81314908fa49b4984f3796a3e1cf61c0391a787ca508a34b5e891c1ba")
+    # the campaign page is where the letter is linked; Act now stays clear
+    act = read(docs, "act-now.html")
+    assert 'open-letter-pingree.html' not in act
+    assert 'class="share-letter"' not in act
+    assert "Share the letter" not in act
+
+
 def test_share_your_story_page(docs):
     """The voice-memo page (PSP Comms Team doc, 2026-11-20): an invitation to
     leave a recording ahead of the Dec. 1 workshop.

@@ -1,7 +1,7 @@
 {
   "platforms": {
     "darwin-arm64": {
-      "generated_at": "2026-12-22T20:08:29+00:00",
+      "generated_at": "2026-12-22T21:16:49+00:00",
       "pages": {
         "404.html": {
           "1024": {
@@ -9571,6 +9571,16 @@
                   "y": 5568.44
                 }
               ],
+              ".btn--ghost": [
+                {
+                  "bottom": 404.08,
+                  "h": 54.2,
+                  "right": 672.44,
+                  "w": 213.64,
+                  "x": 458.8,
+                  "y": 349.88
+                }
+              ],
               ".footer": [
                 {
                   "bottom": 5873.88,
@@ -9663,7 +9673,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -9686,6 +9696,16 @@
                   "w": 122.34,
                   "x": 805.08,
                   "y": 5571.72
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 407.36,
+                  "h": 54.2,
+                  "right": 710.44,
+                  "w": 213.64,
+                  "x": 496.8,
+                  "y": 353.16
                 }
               ],
               ".footer": [
@@ -9780,7 +9800,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -9803,6 +9823,16 @@
                   "w": 122.34,
                   "x": 975.08,
                   "y": 5639.73
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 475.38,
+                  "h": 54.2,
+                  "right": 880.44,
+                  "w": 213.64,
+                  "x": 666.8,
+                  "y": 421.17
                 }
               ],
               ".footer": [
@@ -9897,7 +9927,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -9914,32 +9944,42 @@
                   "y": 438.69
                 },
                 {
-                  "bottom": 9185.92,
+                  "bottom": 9266.5,
                   "h": 54.2,
                   "right": 142.34,
                   "w": 122.34,
                   "x": 20,
-                  "y": 9131.72
+                  "y": 9212.3
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 573.47,
+                  "h": 54.2,
+                  "right": 233.64,
+                  "w": 213.64,
+                  "x": 20,
+                  "y": 519.27
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 9388.22,
+                  "bottom": 9468.8,
                   "h": 801.19,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 8587.03
+                  "y": 8667.61
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 9193.11,
+                  "bottom": 9273.69,
                   "h": 566.08,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 8627.03
+                  "y": 8707.61
                 }
               ],
               ".masthead": [
@@ -9964,8 +10004,8 @@
               ],
               "main": [
                 {
-                  "bottom": 8587.03,
-                  "h": 8517.34,
+                  "bottom": 8667.61,
+                  "h": 8597.92,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -9974,8 +10014,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 8587.03,
-                  "h": 8517.34,
+                  "bottom": 8667.61,
+                  "h": 8597.92,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -9984,7 +10024,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 9388,
+            "scrollHeight": 9469,
             "type": {
               ".btn--cta": [
                 {
@@ -10014,7 +10054,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -10037,6 +10077,16 @@
                   "w": 122.34,
                   "x": 20,
                   "y": 6167.98
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 399.81,
+                  "h": 54.2,
+                  "right": 560.44,
+                  "w": 213.64,
+                  "x": 346.8,
+                  "y": 345.61
                 }
               ],
               ".footer": [
@@ -10131,7 +10181,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -16680,7 +16730,7 @@
       }
     },
     "linux-x64": {
-      "generated_at": "2026-12-22T20:09:28+00:00",
+      "generated_at": "2026-12-22T21:19:20+00:00",
       "pages": {
         "404.html": {
           "1024": {
@@ -26250,6 +26300,16 @@
                   "y": 5568.44
                 }
               ],
+              ".btn--ghost": [
+                {
+                  "bottom": 404.08,
+                  "h": 54.2,
+                  "right": 672.3,
+                  "w": 213.59,
+                  "x": 458.7,
+                  "y": 349.88
+                }
+              ],
               ".footer": [
                 {
                   "bottom": 5873.88,
@@ -26342,7 +26402,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -26365,6 +26425,16 @@
                   "w": 122.31,
                   "x": 805.08,
                   "y": 5571.72
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 407.36,
+                  "h": 54.2,
+                  "right": 710.3,
+                  "w": 213.59,
+                  "x": 496.7,
+                  "y": 353.16
                 }
               ],
               ".footer": [
@@ -26459,7 +26529,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -26482,6 +26552,16 @@
                   "w": 122.31,
                   "x": 975.08,
                   "y": 5639.73
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 475.38,
+                  "h": 54.2,
+                  "right": 880.3,
+                  "w": 213.59,
+                  "x": 666.7,
+                  "y": 421.17
                 }
               ],
               ".footer": [
@@ -26576,7 +26656,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -26593,32 +26673,42 @@
                   "y": 438.69
                 },
                 {
-                  "bottom": 9185.92,
+                  "bottom": 9266.5,
                   "h": 54.2,
                   "right": 142.31,
                   "w": 122.31,
                   "x": 20,
-                  "y": 9131.72
+                  "y": 9212.3
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 573.47,
+                  "h": 54.2,
+                  "right": 233.59,
+                  "w": 213.59,
+                  "x": 20,
+                  "y": 519.27
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 9388.22,
+                  "bottom": 9468.8,
                   "h": 801.19,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 8587.03
+                  "y": 8667.61
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 9193.11,
+                  "bottom": 9273.69,
                   "h": 566.08,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 8627.03
+                  "y": 8707.61
                 }
               ],
               ".masthead": [
@@ -26643,8 +26733,8 @@
               ],
               "main": [
                 {
-                  "bottom": 8587.03,
-                  "h": 8517.34,
+                  "bottom": 8667.61,
+                  "h": 8597.92,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -26653,8 +26743,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 8587.03,
-                  "h": 8517.34,
+                  "bottom": 8667.61,
+                  "h": 8597.92,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -26663,7 +26753,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 9388,
+            "scrollHeight": 9469,
             "type": {
               ".btn--cta": [
                 {
@@ -26693,7 +26783,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
@@ -26716,6 +26806,16 @@
                   "w": 122.31,
                   "x": 20,
                   "y": 6167.98
+                }
+              ],
+              ".btn--ghost": [
+                {
+                  "bottom": 399.81,
+                  "h": 54.2,
+                  "right": 560.3,
+                  "w": 213.59,
+                  "x": 346.7,
+                  "y": 345.61
                 }
               ],
               ".footer": [
@@ -26810,7 +26910,7 @@
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
                   "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "lineHeight": "30.24px"
                 }
               ]
             }
