@@ -1823,6 +1823,90 @@ def test_map_not_the_lead_on_tank_farms_page(docs):
     assert idx.index("assets/photos/tank-farms-aerial.jpg") < idx.index(EMBED_URL)
 
 
+def test_tank_farms_design_review_opens_with_photo_and_short_status(docs):
+    """Design-director review 2026-12-22: the campaign page opens with the
+    aerial photograph under the headline, then a short Where things stand
+    callout and the red Act now ask. The old six-paragraph cyan wall is gone
+    from the first viewport; its reference brief rules 1, 3 and 4 pin the
+    order masthead, kicker, Bitter headline, photograph with credit, cyan
+    callout, red ask, then the asks list."""
+    page = read(docs, "tank-farms.html")
+    h1 = page.index("<h1>South Portland Tank Farms</h1>")
+    hero = page.index('<figure class="campaign-hero">')
+    status = page.index('<div class="callout campaign-status">')
+    ask = page.index(
+        '<p class="cta-row"><a class="btn btn--cta" href="act-now.html">'
+        "Act now</a>")
+    action = page.index('<div class="action-band campaign-asks">')
+    assert h1 < hero < status < ask < action
+    hero_html = page[hero:status]
+    assert 'src="assets/photos/tank-farms-aerial.jpg"' in hero_html
+    assert ('alt="Aerial view of the oil storage tank farms along South '
+            'Portland\'s waterfront"' in hero_html)
+    assert 'width="1280"' in hero_html and 'height="720"' in hero_html
+    assert 'loading="lazy"' not in hero_html, "the hero is the LCP image"
+    assert ("The tank farms along South Portland&rsquo;s working waterfront. "
+            "Photo: Protect South Portland archives.") in hero_html
+    assert page.count("assets/photos/tank-farms-aerial.jpg") == 1, (
+        "the aerial photo is promoted to the hero, not shown twice")
+    status_html = page[status:ask]
+    assert 'id="where-things-stand"' in status_html
+    assert status_html.count("<p") == 1, "one lead paragraph in the callout"
+    assert "<a " not in status_html, "links belong to the briefing below the ask"
+    assert "On Dec. 1, the City Council directed staff" in status_html
+    assert "Bug Light Park." in status_html
+
+
+def test_tank_farms_briefing_below_ask_keeps_facts_and_links(docs):
+    """The long Where things stand briefing moves below the red ask, keeping
+    every factual claim, link and anchor id. The repeated Dec. 1 status bullet
+    leaves the asks list because the callout lead already carries it."""
+    page = read(docs, "tank-farms.html")
+    ask = page.index('<a class="btn btn--cta" href="act-now.html">Act now</a>')
+    briefing = page.index(
+        '<section class="section section--mist campaign-briefing">')
+    assert ask < briefing
+    next_section = page.index('<section class="section">', briefing)
+    brief_html = page[briefing:next_section]
+    for needle in (
+            "State fence-line monitoring data has now been collected",
+            "The state has now published its analysis of the fence-line data",
+            "https://www.southportland.gov/DocumentCenter/View/4819/",
+            "https://www.southportland.gov/DocumentCenter/View/5116/",
+            "October 29, 2026 City update",
+            "Protect South Portland sent",
+            "an open letter to Governor-elect Hannah Pingree",
+            "No next tank farms workshop has been announced.",
+            "Email the Council",
+            "make the four asks below"):
+        assert needle in brief_html, needle
+    assert 'href="open-letter-pingree.html"' in brief_html
+    for anchor in ("where-things-stand", "if-it-smells",
+                   "health-effects-of-vocs", "how-we-got-here",
+                   "reference-documents", "media-coverage"):
+        assert f'id="{anchor}"' in page, anchor
+    action_html = page[page.index('class="action-band campaign-asks"'):briefing]
+    assert "On Dec. 1, the City Council directed staff" not in action_html, (
+        "the status sentence is not repeated in the asks list")
+    assert "Stop the emissions." in action_html
+    assert "Ask the Council for four things:" in action_html
+
+
+def test_tank_farms_design_scope_keeps_measure_and_palette(docs):
+    """The tank-farms review adds only page-scoped layout rules: the hero
+    figure, the compact status callout, the capped prose measure and the
+    action-band measure. No global .prose rule changes, so other pages keep
+    their committed geometry."""
+    css = read(docs, "styles.css")
+    assert ".campaign-hero" in css
+    assert ".campaign-status" in css
+    assert re.search(r"\.tank-prose\s*>\s*p[^{]*\{[^}]*max-width:\s*32rem",
+                     css, re.S), "prose measure is capped to 55-75 characters"
+    assert re.search(r"\.campaign-asks\s+ul\s*\{[^}]*max-width:\s*32rem",
+                     css, re.S), "the asks list shares the prose measure"
+    assert ".tank-prose > p" in css
+
+
 def test_row5_banner_verbatim_on_homepage(docs):
     idx = read(docs, "index.html")
     assert BANNER_TEXT in idx

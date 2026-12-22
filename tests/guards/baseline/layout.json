@@ -1,7 +1,7 @@
 {
   "platforms": {
     "darwin-arm64": {
-      "generated_at": "2026-12-22T21:16:49+00:00",
+      "generated_at": "2026-12-22T21:31:33+00:00",
       "pages": {
         "404.html": {
           "1024": {
@@ -14314,50 +14314,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1497.97,
+                  "bottom": 1071.8,
                   "h": 54.2,
-                  "right": 451.36,
+                  "right": 153.94,
                   "w": 133.94,
-                  "x": 317.42,
-                  "y": 1443.77
+                  "x": 20,
+                  "y": 1017.59
                 },
                 {
-                  "bottom": 18908.78,
+                  "bottom": 23140.11,
                   "h": 54.2,
                   "right": 872.16,
                   "w": 122.34,
                   "x": 749.81,
-                  "y": 18854.58
+                  "y": 23085.91
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1497.97,
+                  "bottom": 1071.8,
                   "h": 54.2,
-                  "right": 706.58,
+                  "right": 409.16,
                   "w": 243.22,
-                  "x": 463.36,
-                  "y": 1443.77
+                  "x": 165.94,
+                  "y": 1017.59
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19160.02,
+                  "bottom": 23391.34,
                   "h": 458.5,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
-                  "y": 18701.52
+                  "y": 22932.84
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19043.02,
+                  "bottom": 23274.34,
                   "h": 301.5,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
-                  "y": 18741.52
+                  "y": 22972.84
                 }
               ],
               ".masthead": [
@@ -14372,8 +14372,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 204.59,
-                  "h": 49.14,
+                  "bottom": 211.97,
+                  "h": 56.52,
                   "right": 1004,
                   "w": 984,
                   "x": 20,
@@ -14382,8 +14382,8 @@
               ],
               "main": [
                 {
-                  "bottom": 18701.52,
-                  "h": 18631.83,
+                  "bottom": 22932.84,
+                  "h": 22863.16,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
@@ -14392,8 +14392,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 18701.52,
-                  "h": 18631.83,
+                  "bottom": 22932.84,
+                  "h": 22863.16,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
@@ -14402,7 +14402,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19160,
+            "scrollHeight": 23391,
             "type": {
               ".btn--cta": [
                 {
@@ -14419,15 +14419,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "40.96px",
-                  "lineHeight": "49.152px"
+                  "fontSize": "49.152px",
+                  "lineHeight": "56.5248px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -14438,8 +14438,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -14453,50 +14453,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1441.3,
+                  "bottom": 1108.56,
                   "h": 54.2,
-                  "right": 489.36,
+                  "right": 153.94,
                   "w": 133.94,
-                  "x": 355.42,
-                  "y": 1387.09
+                  "x": 20,
+                  "y": 1054.36
                 },
                 {
-                  "bottom": 18972.25,
+                  "bottom": 23672.75,
                   "h": 54.2,
                   "right": 927.42,
                   "w": 122.34,
                   "x": 805.08,
-                  "y": 18918.05
+                  "y": 23618.55
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1441.3,
+                  "bottom": 1108.56,
                   "h": 54.2,
-                  "right": 744.58,
+                  "right": 409.16,
                   "w": 243.22,
-                  "x": 501.36,
-                  "y": 1387.09
+                  "x": 165.94,
+                  "y": 1054.36
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19223.48,
+                  "bottom": 23923.98,
                   "h": 458.5,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
-                  "y": 18764.98
+                  "y": 23465.48
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19106.48,
+                  "bottom": 23806.98,
                   "h": 301.5,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
-                  "y": 18804.98
+                  "y": 23505.48
                 }
               ],
               ".masthead": [
@@ -14511,8 +14511,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 207.3,
-                  "h": 51.84,
+                  "bottom": 216.16,
+                  "h": 60.7,
                   "right": 1080,
                   "w": 1060,
                   "x": 20,
@@ -14521,8 +14521,8 @@
               ],
               "main": [
                 {
-                  "bottom": 18764.98,
-                  "h": 18695.3,
+                  "bottom": 23465.48,
+                  "h": 23395.8,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
@@ -14531,8 +14531,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 18764.98,
-                  "h": 18695.3,
+                  "bottom": 23465.48,
+                  "h": 23395.8,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
@@ -14541,7 +14541,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19223,
+            "scrollHeight": 23924,
             "type": {
               ".btn--cta": [
                 {
@@ -14558,15 +14558,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "43.2px",
-                  "lineHeight": "51.84px"
+                  "fontSize": "52.8px",
+                  "lineHeight": "60.72px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -14577,8 +14577,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -14592,50 +14592,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1442.34,
+                  "bottom": 1111,
                   "h": 54.2,
-                  "right": 659.36,
+                  "right": 323.94,
                   "w": 133.94,
-                  "x": 525.42,
-                  "y": 1388.14
+                  "x": 190,
+                  "y": 1056.8
                 },
                 {
-                  "bottom": 18997.3,
+                  "bottom": 23700.69,
                   "h": 54.2,
                   "right": 1097.42,
                   "w": 122.34,
                   "x": 975.08,
-                  "y": 18943.09
+                  "y": 23646.48
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1442.34,
+                  "bottom": 1111,
                   "h": 54.2,
-                  "right": 914.58,
+                  "right": 579.16,
                   "w": 243.22,
-                  "x": 671.36,
-                  "y": 1388.14
+                  "x": 335.94,
+                  "y": 1056.8
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19248.53,
+                  "bottom": 23951.92,
                   "h": 458.5,
                   "right": 1440,
                   "w": 1440,
                   "x": 0,
-                  "y": 18790.03
+                  "y": 23493.42
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19131.53,
+                  "bottom": 23834.92,
                   "h": 301.5,
                   "right": 1270,
                   "w": 1100,
                   "x": 170,
-                  "y": 18830.03
+                  "y": 23533.42
                 }
               ],
               ".masthead": [
@@ -14650,8 +14650,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 208.34,
-                  "h": 51.84,
+                  "bottom": 218.59,
+                  "h": 62.09,
                   "right": 1250,
                   "w": 1060,
                   "x": 190,
@@ -14660,8 +14660,8 @@
               ],
               "main": [
                 {
-                  "bottom": 18790.03,
-                  "h": 18719.3,
+                  "bottom": 23493.42,
+                  "h": 23422.69,
                   "right": 1440,
                   "w": 1440,
                   "x": 0,
@@ -14670,8 +14670,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 18790.03,
-                  "h": 18719.3,
+                  "bottom": 23493.42,
+                  "h": 23422.69,
                   "right": 1440,
                   "w": 1440,
                   "x": 0,
@@ -14680,7 +14680,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19249,
+            "scrollHeight": 23952,
             "type": {
               ".btn--cta": [
                 {
@@ -14697,15 +14697,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "43.2px",
-                  "lineHeight": "51.84px"
+                  "fontSize": "54px",
+                  "lineHeight": "62.1px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -14716,8 +14716,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -14731,50 +14731,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 2976.92,
+                  "bottom": 1030.44,
                   "h": 54.2,
-                  "right": 272.97,
+                  "right": 153.94,
                   "w": 133.94,
-                  "x": 139.03,
-                  "y": 2922.72
+                  "x": 20,
+                  "y": 976.23
                 },
                 {
-                  "bottom": 25828.17,
+                  "bottom": 25807.36,
                   "h": 54.2,
                   "right": 142.34,
                   "w": 122.34,
                   "x": 20,
-                  "y": 25773.97
+                  "y": 25753.16
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 3050.31,
+                  "bottom": 1111.02,
                   "h": 54.2,
-                  "right": 327.61,
+                  "right": 263.22,
                   "w": 243.22,
-                  "x": 84.39,
-                  "y": 2996.11
+                  "x": 20,
+                  "y": 1056.81
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 26030.47,
+                  "bottom": 26009.66,
                   "h": 801.19,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 25229.28
+                  "y": 25208.47
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 25835.36,
+                  "bottom": 25814.55,
                   "h": 566.08,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 25269.28
+                  "y": 25248.47
                 }
               ],
               ".masthead": [
@@ -14789,8 +14789,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 228.86,
-                  "h": 73.41,
+                  "bottom": 238.23,
+                  "h": 82.78,
                   "right": 392,
                   "w": 372,
                   "x": 20,
@@ -14799,8 +14799,8 @@
               ],
               "main": [
                 {
-                  "bottom": 25229.28,
-                  "h": 25159.59,
+                  "bottom": 25208.47,
+                  "h": 25138.78,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -14809,8 +14809,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 25229.28,
-                  "h": 25159.59,
+                  "bottom": 25208.47,
+                  "h": 25138.78,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -14819,7 +14819,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 26030,
+            "scrollHeight": 26010,
             "type": {
               ".btn--cta": [
                 {
@@ -14836,15 +14836,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "30.6px",
-                  "lineHeight": "36.72px"
+                  "fontSize": "36px",
+                  "lineHeight": "41.4px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -14855,8 +14855,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -14870,50 +14870,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1812.25,
+                  "bottom": 947.95,
                   "h": 54.2,
-                  "right": 323.36,
+                  "right": 153.94,
                   "w": 133.94,
-                  "x": 189.42,
-                  "y": 1758.05
+                  "x": 20,
+                  "y": 893.75
                 },
                 {
-                  "bottom": 19689.36,
+                  "bottom": 21897.8,
                   "h": 54.2,
                   "right": 142.34,
                   "w": 122.34,
                   "x": 20,
-                  "y": 19635.16
+                  "y": 21843.59
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1812.25,
+                  "bottom": 947.95,
                   "h": 54.2,
-                  "right": 578.58,
+                  "right": 409.16,
                   "w": 243.22,
-                  "x": 335.36,
-                  "y": 1758.05
+                  "x": 165.94,
+                  "y": 893.75
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19865.52,
+                  "bottom": 22073.95,
                   "h": 745.36,
                   "right": 768,
                   "w": 768,
                   "x": 0,
-                  "y": 19120.16
+                  "y": 21328.59
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19696.55,
+                  "bottom": 21904.98,
                   "h": 536.39,
                   "right": 768,
                   "w": 768,
                   "x": 0,
-                  "y": 19160.16
+                  "y": 21368.59
                 }
               ],
               ".masthead": [
@@ -14928,8 +14928,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 192.31,
-                  "h": 36.86,
+                  "bottom": 197.83,
+                  "h": 42.38,
                   "right": 748,
                   "w": 728,
                   "x": 20,
@@ -14938,8 +14938,8 @@
               ],
               "main": [
                 {
-                  "bottom": 19120.16,
-                  "h": 19050.47,
+                  "bottom": 21328.59,
+                  "h": 21258.91,
                   "right": 768,
                   "w": 768,
                   "x": 0,
@@ -14948,8 +14948,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 19120.16,
-                  "h": 19050.47,
+                  "bottom": 21328.59,
+                  "h": 21258.91,
                   "right": 768,
                   "w": 768,
                   "x": 0,
@@ -14958,7 +14958,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19866,
+            "scrollHeight": 22074,
             "type": {
               ".btn--cta": [
                 {
@@ -14975,15 +14975,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "30.72px",
-                  "lineHeight": "36.864px"
+                  "fontSize": "36.864px",
+                  "lineHeight": "42.3936px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -14994,8 +14994,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -16730,7 +16730,7 @@
       }
     },
     "linux-x64": {
-      "generated_at": "2026-12-22T21:19:20+00:00",
+      "generated_at": "2026-12-22T21:30:46+00:00",
       "pages": {
         "404.html": {
           "1024": {
@@ -31043,50 +31043,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1497.97,
+                  "bottom": 1071.8,
                   "h": 54.2,
-                  "right": 451.38,
+                  "right": 153.91,
                   "w": 133.91,
-                  "x": 317.47,
-                  "y": 1443.77
+                  "x": 20,
+                  "y": 1017.59
                 },
                 {
-                  "bottom": 18908.78,
+                  "bottom": 23140.11,
                   "h": 54.2,
                   "right": 872.13,
                   "w": 122.31,
                   "x": 749.81,
-                  "y": 18854.58
+                  "y": 23085.91
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1497.97,
+                  "bottom": 1071.8,
                   "h": 54.2,
-                  "right": 706.52,
+                  "right": 409.05,
                   "w": 243.14,
-                  "x": 463.38,
-                  "y": 1443.77
+                  "x": 165.91,
+                  "y": 1017.59
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19160.02,
+                  "bottom": 23391.34,
                   "h": 458.5,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
-                  "y": 18701.52
+                  "y": 22932.84
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19043.02,
+                  "bottom": 23274.34,
                   "h": 301.5,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
-                  "y": 18741.52
+                  "y": 22972.84
                 }
               ],
               ".masthead": [
@@ -31101,8 +31101,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 204.59,
-                  "h": 49.14,
+                  "bottom": 211.97,
+                  "h": 56.52,
                   "right": 1004,
                   "w": 984,
                   "x": 20,
@@ -31111,8 +31111,8 @@
               ],
               "main": [
                 {
-                  "bottom": 18701.52,
-                  "h": 18631.83,
+                  "bottom": 22932.84,
+                  "h": 22863.16,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
@@ -31121,8 +31121,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 18701.52,
-                  "h": 18631.83,
+                  "bottom": 22932.84,
+                  "h": 22863.16,
                   "right": 1024,
                   "w": 1024,
                   "x": 0,
@@ -31131,7 +31131,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19160,
+            "scrollHeight": 23391,
             "type": {
               ".btn--cta": [
                 {
@@ -31148,15 +31148,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "40.96px",
-                  "lineHeight": "49.152px"
+                  "fontSize": "49.152px",
+                  "lineHeight": "56.5248px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -31167,8 +31167,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -31182,50 +31182,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1441.3,
+                  "bottom": 1108.56,
                   "h": 54.2,
-                  "right": 489.38,
+                  "right": 153.91,
                   "w": 133.91,
-                  "x": 355.47,
-                  "y": 1387.09
+                  "x": 20,
+                  "y": 1054.36
                 },
                 {
-                  "bottom": 18972.25,
+                  "bottom": 23672.75,
                   "h": 54.2,
                   "right": 927.39,
                   "w": 122.31,
                   "x": 805.08,
-                  "y": 18918.05
+                  "y": 23618.55
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1441.3,
+                  "bottom": 1108.56,
                   "h": 54.2,
-                  "right": 744.52,
+                  "right": 409.05,
                   "w": 243.14,
-                  "x": 501.38,
-                  "y": 1387.09
+                  "x": 165.91,
+                  "y": 1054.36
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19223.48,
+                  "bottom": 23923.98,
                   "h": 458.5,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
-                  "y": 18764.98
+                  "y": 23465.48
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19106.48,
+                  "bottom": 23806.98,
                   "h": 301.5,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
-                  "y": 18804.98
+                  "y": 23505.48
                 }
               ],
               ".masthead": [
@@ -31240,8 +31240,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 207.3,
-                  "h": 51.84,
+                  "bottom": 216.16,
+                  "h": 60.7,
                   "right": 1080,
                   "w": 1060,
                   "x": 20,
@@ -31250,8 +31250,8 @@
               ],
               "main": [
                 {
-                  "bottom": 18764.98,
-                  "h": 18695.3,
+                  "bottom": 23465.48,
+                  "h": 23395.8,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
@@ -31260,8 +31260,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 18764.98,
-                  "h": 18695.3,
+                  "bottom": 23465.48,
+                  "h": 23395.8,
                   "right": 1100,
                   "w": 1100,
                   "x": 0,
@@ -31270,7 +31270,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19223,
+            "scrollHeight": 23924,
             "type": {
               ".btn--cta": [
                 {
@@ -31287,15 +31287,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "43.2px",
-                  "lineHeight": "51.84px"
+                  "fontSize": "52.8px",
+                  "lineHeight": "60.72px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -31306,8 +31306,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -31321,50 +31321,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1442.34,
+                  "bottom": 1111,
                   "h": 54.2,
-                  "right": 659.38,
+                  "right": 323.91,
                   "w": 133.91,
-                  "x": 525.47,
-                  "y": 1388.14
+                  "x": 190,
+                  "y": 1056.8
                 },
                 {
-                  "bottom": 18997.3,
+                  "bottom": 23700.69,
                   "h": 54.2,
                   "right": 1097.39,
                   "w": 122.31,
                   "x": 975.08,
-                  "y": 18943.09
+                  "y": 23646.48
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1442.34,
+                  "bottom": 1111,
                   "h": 54.2,
-                  "right": 914.52,
+                  "right": 579.05,
                   "w": 243.14,
-                  "x": 671.38,
-                  "y": 1388.14
+                  "x": 335.91,
+                  "y": 1056.8
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19248.53,
+                  "bottom": 23951.92,
                   "h": 458.5,
                   "right": 1440,
                   "w": 1440,
                   "x": 0,
-                  "y": 18790.03
+                  "y": 23493.42
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19131.53,
+                  "bottom": 23834.92,
                   "h": 301.5,
                   "right": 1270,
                   "w": 1100,
                   "x": 170,
-                  "y": 18830.03
+                  "y": 23533.42
                 }
               ],
               ".masthead": [
@@ -31379,8 +31379,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 208.34,
-                  "h": 51.84,
+                  "bottom": 218.59,
+                  "h": 62.09,
                   "right": 1250,
                   "w": 1060,
                   "x": 190,
@@ -31389,8 +31389,8 @@
               ],
               "main": [
                 {
-                  "bottom": 18790.03,
-                  "h": 18719.3,
+                  "bottom": 23493.42,
+                  "h": 23422.69,
                   "right": 1440,
                   "w": 1440,
                   "x": 0,
@@ -31399,8 +31399,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 18790.03,
-                  "h": 18719.3,
+                  "bottom": 23493.42,
+                  "h": 23422.69,
                   "right": 1440,
                   "w": 1440,
                   "x": 0,
@@ -31409,7 +31409,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19249,
+            "scrollHeight": 23952,
             "type": {
               ".btn--cta": [
                 {
@@ -31426,15 +31426,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "43.2px",
-                  "lineHeight": "51.84px"
+                  "fontSize": "54px",
+                  "lineHeight": "62.1px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -31445,8 +31445,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -31460,50 +31460,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 2976.92,
+                  "bottom": 1030.44,
                   "h": 54.2,
-                  "right": 272.95,
+                  "right": 153.91,
                   "w": 133.91,
-                  "x": 139.05,
-                  "y": 2922.72
+                  "x": 20,
+                  "y": 976.23
                 },
                 {
-                  "bottom": 25828.17,
+                  "bottom": 25807.36,
                   "h": 54.2,
                   "right": 142.31,
                   "w": 122.31,
                   "x": 20,
-                  "y": 25773.97
+                  "y": 25753.16
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 3050.31,
+                  "bottom": 1111.02,
                   "h": 54.2,
-                  "right": 327.56,
+                  "right": 263.14,
                   "w": 243.14,
-                  "x": 84.42,
-                  "y": 2996.11
+                  "x": 20,
+                  "y": 1056.81
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 26030.47,
+                  "bottom": 26009.66,
                   "h": 801.19,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 25229.28
+                  "y": 25208.47
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 25835.36,
+                  "bottom": 25814.55,
                   "h": 566.08,
                   "right": 412,
                   "w": 412,
                   "x": 0,
-                  "y": 25269.28
+                  "y": 25248.47
                 }
               ],
               ".masthead": [
@@ -31518,8 +31518,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 228.86,
-                  "h": 73.41,
+                  "bottom": 238.23,
+                  "h": 82.78,
                   "right": 392,
                   "w": 372,
                   "x": 20,
@@ -31528,8 +31528,8 @@
               ],
               "main": [
                 {
-                  "bottom": 25229.28,
-                  "h": 25159.59,
+                  "bottom": 25208.47,
+                  "h": 25138.78,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -31538,8 +31538,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 25229.28,
-                  "h": 25159.59,
+                  "bottom": 25208.47,
+                  "h": 25138.78,
                   "right": 412,
                   "w": 412,
                   "x": 0,
@@ -31548,7 +31548,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 26030,
+            "scrollHeight": 26010,
             "type": {
               ".btn--cta": [
                 {
@@ -31565,15 +31565,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "30.6px",
-                  "lineHeight": "36.72px"
+                  "fontSize": "36px",
+                  "lineHeight": "41.4px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -31584,8 +31584,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
@@ -31599,50 +31599,50 @@
             "boxes": {
               ".btn--cta": [
                 {
-                  "bottom": 1812.25,
+                  "bottom": 947.95,
                   "h": 54.2,
-                  "right": 323.38,
+                  "right": 153.91,
                   "w": 133.91,
-                  "x": 189.47,
-                  "y": 1758.05
+                  "x": 20,
+                  "y": 893.75
                 },
                 {
-                  "bottom": 19689.36,
+                  "bottom": 21897.8,
                   "h": 54.2,
                   "right": 142.31,
                   "w": 122.31,
                   "x": 20,
-                  "y": 19635.16
+                  "y": 21843.59
                 }
               ],
               ".btn--ghost": [
                 {
-                  "bottom": 1812.25,
+                  "bottom": 947.95,
                   "h": 54.2,
-                  "right": 578.52,
+                  "right": 409.05,
                   "w": 243.14,
-                  "x": 335.38,
-                  "y": 1758.05
+                  "x": 165.91,
+                  "y": 893.75
                 }
               ],
               ".footer": [
                 {
-                  "bottom": 19865.52,
+                  "bottom": 22073.95,
                   "h": 745.36,
                   "right": 768,
                   "w": 768,
                   "x": 0,
-                  "y": 19120.16
+                  "y": 21328.59
                 }
               ],
               ".footer__grid": [
                 {
-                  "bottom": 19696.55,
+                  "bottom": 21904.98,
                   "h": 536.39,
                   "right": 768,
                   "w": 768,
                   "x": 0,
-                  "y": 19160.16
+                  "y": 21368.59
                 }
               ],
               ".masthead": [
@@ -31657,8 +31657,8 @@
               ],
               "h1": [
                 {
-                  "bottom": 192.31,
-                  "h": 36.86,
+                  "bottom": 197.83,
+                  "h": 42.38,
                   "right": 748,
                   "w": 728,
                   "x": 20,
@@ -31667,8 +31667,8 @@
               ],
               "main": [
                 {
-                  "bottom": 19120.16,
-                  "h": 19050.47,
+                  "bottom": 21328.59,
+                  "h": 21258.91,
                   "right": 768,
                   "w": 768,
                   "x": 0,
@@ -31677,8 +31677,8 @@
               ],
               "main#content": [
                 {
-                  "bottom": 19120.16,
-                  "h": 19050.47,
+                  "bottom": 21328.59,
+                  "h": 21258.91,
                   "right": 768,
                   "w": 768,
                   "x": 0,
@@ -31687,7 +31687,7 @@
               ]
             },
             "overflow": false,
-            "scrollHeight": 19866,
+            "scrollHeight": 22074,
             "type": {
               ".btn--cta": [
                 {
@@ -31704,15 +31704,15 @@
               "h1": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "30.72px",
-                  "lineHeight": "36.864px"
+                  "fontSize": "36.864px",
+                  "lineHeight": "42.3936px"
                 }
               ],
               "h2": [
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
-                  "fontSize": "18px",
-                  "lineHeight": "22.5px"
+                  "fontSize": "20.7px",
+                  "lineHeight": "25.875px"
                 },
                 {
                   "fontFamily": "Bitter, Georgia, \"Times New Roman\", serif",
@@ -31723,8 +31723,8 @@
               "p": [
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
-                  "fontSize": "18px",
-                  "lineHeight": "29.7px"
+                  "fontSize": "18.9px",
+                  "lineHeight": "29.295px"
                 },
                 {
                   "fontFamily": "Lato, \"Avenir Next\", Avenir, \"Segoe UI\", system-ui, -apple-system, sans-serif",
