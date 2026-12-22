@@ -782,6 +782,99 @@ blockquote {
 
 .action-band .btn { margin-bottom: 0; }
 
+/* ---------- tank-farms campaign page (design review 2026-12-22) -------- */
+
+/* The campaign page opens with one real photograph under the headline, then
+   a compact status callout and the red ask; the long fence-line briefing
+   moves to a mist band below the ask with a readable measure. Every rule is
+   scoped to the campaign page's own classes so no other page's prose or
+   callout geometry moves. No new colour enters the palette: the hero uses
+   the site's --line, --paper and --muted tokens, the callout its existing
+   --cyan-soft fill and --teal-700 heading, and the briefing the --mist field. */
+
+.campaign-head h1 {
+  font-size: clamp(2rem, 4.8vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.campaign-hero { margin: 24px 0 40px; }
+
+/* The photograph is cropped to a wide opening band that keeps the tanks, the
+   ship and the working waterfront in view and drops most of the foreground
+   cemetery; 21:9 at the 1060px column is about 454px, still over a third of
+   a 1200px viewport (brief rule 1). Nearly square corners set the photo apart
+   from the callout's 14px rounding and the pills. */
+
+.campaign-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.campaign-hero figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* The callout shrinks to its text island (about 575px inner measure, 55-75
+   characters in Lato) so the cyan tint no longer stretches across an empty
+   right half; white space beside it frames the block. */
+
+.campaign-status {
+  width: min(100%, 34.5rem);
+  margin: 0;
+  padding: 20px 24px;
+}
+
+.campaign-status h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.45em;
+}
+
+.campaign-status p {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* The ask row shares the callout's left edge instead of centering under it:
+   the page's reading path stays one left-aligned column (brief rule 5). */
+
+.campaign-status + .cta-row { justify-content: flex-start; margin: 28px 0 28px; }
+
+.campaign-asks { margin-top: 0; padding-top: 1.2em; }
+
+.campaign-asks ul { max-width: 32rem; }
+
+.campaign-briefing { padding: 64px 0; }
+
+/* Body copy keeps the full left-aligned column while its measure caps at 32rem
+   (about 70-75 characters in Lato at the 18px root), so paragraphs stop
+   reading as slabs; the map note keeps its own centered width. */
+
+.tank-prose > p,
+.tank-prose > ul,
+.tank-prose > ol {
+  max-width: 32rem;
+}
+
+.tank-prose > p.map-note { max-width: 60rem; }
+
+@media (max-width: 700px) {
+  .campaign-head h1 { font-size: 2rem; }
+  .campaign-hero { margin: 16px 0 28px; }
+  .campaign-hero img { aspect-ratio: 16 / 9; object-position: 50% 35%; }
+  .campaign-status { padding: 18px 18px; }
+  .campaign-briefing { padding: 48px 0; }
+}
+
 /* ---------- tank-farms map section --------------------------------- */
 
 .map-frame {
@@ -1531,4 +1624,201 @@ blockquote {
 
 @media (min-width: 1200px) {
   .hero__inner { padding: 170px 20px 170px; align-items: center; justify-content: center; }
+}
+
+/* ---------- open letter page (2026-12-22 design review) ----------
+
+   The signed open letter to Governor-elect Pingree is a civic document, so
+   the page gives it its own material: one --paper sheet with a 1px --line
+   border, 3px corners and the --shadow token, resting on a --mist field.
+   The sheet is 760px inside an 800px wrap with 20px gutters; 80px of sheet
+   padding leaves a 600px measure at the 18px root (about 68-78 characters).
+   The kicker,
+   Bitter headline, Lato dek and the single red-kite PDF button share the
+   column's left edge. The .cta-row alignment is overridden here on purpose:
+   the button belongs to the header's left spine rather than to a centered
+   button-only row, per the design-director Review brief. Below 700px the
+   sheet padding tightens so the measure stays readable on a phone. */
+
+.letter-page { background: var(--mist); }
+
+.letter-wrap { max-width: 800px; }
+
+.letter-head { padding: 44px 0 30px; }
+
+.letter-head h1 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); text-wrap: balance; }
+
+.letter-head .cta-row { justify-content: flex-start; }
+
+/* Quiet backwalk to the campaign page (operator follow-up, 2026-12-22): the
+   letter can be a reader's first stop, so a secondary link sits at the top
+   of the left stack before the kicker. It uses --muted text (5.29:1 on
+   --mist) with a light underline so the headline enters first, keeps a 44px
+   target and the same 3px --teal-900 focus ring as the rest of the page. No
+   new colour or card. */
+
+.letter-back { margin: 0 0 10px; }
+
+.letter-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.letter-back a:hover { color: var(--teal-900); }
+
+.letter-back a:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
+/* ---------- open letter share disclosure (operator request, 2026-12-22) ----------
+
+   One collapsed secondary control beside the red PDF action, reusing the
+   .cal-add grammar: native details/summary, a white menu card with the 2px
+   --teal-900 border, 14px radius and --shadow. The menu anchors to its own
+   left edge so it cannot overflow the 800px wrap or a 412px viewport. No
+   new colour enters the palette: --teal-900 on --paper is 11.57:1, --muted
+   on --paper is 5.56:1, and hover --teal-100 keeps --teal-900 at 10.00:1.
+   Summary and menu targets are at least 44px tall. */
+
+.share-letter { position: relative; display: inline-block; margin: 0.4rem 0; }
+
+.share-letter summary { list-style: none; margin: 0; }
+
+.share-letter summary::-webkit-details-marker { display: none; }
+
+.share-letter__menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 260px;
+  max-width: calc(100vw - 48px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--teal-900);
+  border-radius: 14px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+}
+
+.share-letter[open] .share-letter__menu { display: block; }
+
+.share-letter__menu a,
+.share-letter__copy {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--teal-900);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-letter__menu a:hover,
+.share-letter__copy:hover { background: var(--teal-100); }
+
+.share-letter__menu a:first-of-type { padding-right: 54px; }
+
+.share-letter__menu a:focus-visible,
+.share-letter__copy:focus-visible,
+.share-letter__close:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
+.share-letter__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--paper);
+  border: 2px solid var(--teal-900);
+  border-radius: 4px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.share-letter__close:hover { background: var(--teal-100); }
+
+.share-letter__status {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.share-letter__status:empty { display: none; }
+
+.share-letter__url {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.share-letter__url code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: var(--mist);
+  border-radius: 8px;
+  color: var(--teal-900);
+  font-size: 0.78rem;
+  word-break: break-all;
+  user-select: all;
+}
+
+.letter-body { padding: 0 0 60px; }
+
+.letter-sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  padding: 80px;
+  line-height: 1.68;
+}
+
+.letter-sheet p { margin: 0 0 22px; }
+
+.letter-sheet p:last-child { margin-bottom: 0; }
+
+.letter-sheet > p:nth-of-type(1),
+.letter-sheet > p:nth-of-type(2),
+.letter-sheet > p:nth-of-type(3) { margin-bottom: 38px; }
+
+.letter-sheet > ol { margin: 0 0 22px; padding-left: 1.4em; }
+
+.letter-sheet > ol li { margin: 0 0 18px; }
+
+.letter-sheet > ol li p { margin: 0 0 18px; }
+
+.letter-sheet > ol li p:last-child { margin-bottom: 0; }
+
+.letter-sheet > ol li:last-child { margin-bottom: 0; }
+
+.letter-sheet .contact-list { columns: 1; margin: 6px 0 26px; }
+
+.letter-sheet .contact-list li { margin-bottom: 6px; }
+
+.letter-sheet .contact-list li:last-child { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .letter-head { padding: 30px 0 24px; }
+  .letter-body { padding-bottom: 40px; }
+  .letter-sheet { padding: 32px 22px; }
 }
