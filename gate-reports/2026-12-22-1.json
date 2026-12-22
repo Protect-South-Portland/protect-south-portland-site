@@ -61,7 +61,7 @@
     "open-letter-pingree.html": {
       "rounds": 2,
       "outcome": "pass",
-      "sha256": "4f5b47b80cc5bf6fee37fed44a11c21792e2e968f9fdc594c36af4c7cea99a39"
+      "sha256": "1f4b27e0b0a6d251d5fceb79e180bbd76a4af511b4bc30fa9dbdf1b0b2c2b76e"
     },
     "our-campaigns.html": {
       "rounds": 3,
@@ -91,7 +91,7 @@
     "tank-farms.html": {
       "rounds": 2,
       "outcome": "pass",
-      "sha256": "e0dbebedc2d64ba9d57a80f433cda17b910acc6296f6fafd03b3622fa8bf00db"
+      "sha256": "2fdca588e5a4d6cd2b4c6885bb0d2b18e23629911035294414f16aab2aa536fa"
     },
     "toolkit.html": {
       "rounds": 2,
@@ -109,5 +109,5 @@
       "sha256": "f5d4652a4a71d688d0324509326adcf7512c28958b99fcaa8c379ad09f37ea7c"
     }
   },
-  "scope_note": "Operator hotpatch 2026-12-22: new page open-letter-pingree.html carrying the publisher's December 22, 2026 open letter to Governor-elect Hannah Pingree verbatim with the signed PDF, plus a one-paragraph link in the Where things stand callout on tank-farms.html (campaign page). Reviewed at change commit 1459e1d on production main 16b2d34. Full-class review by cove/text:ultra-heavy (GLM-5.3): round 1 failed on the meta title em dash and the kicker echo above the h1; both applied (pipe title separator, kicker December 2026) and round 2 passed. The letter body is the publisher's own text and was checked against the PDF text, not rewritten; the chrome-only copy audit is grade 5.8 with zero violations, while the full page audit's 13 violations all come from the quoted letter body. The other 19 built pages are byte-identical to gate report 2026-12-10-1 and keep those verdicts."
+  "scope_note": "Operator hotpatch 2026-12-22: new page open-letter-pingree.html carrying the publisher's December 22, 2026 open letter to Governor-elect Hannah Pingree verbatim with the signed PDF, plus the tank-farms.html campaign page rebuilt from the finished staging design reviews (PRs #20, #21, #22, #23: paper-sheet letter, share disclosure, quiet back link, aerial-photo hero, short status callout, red ask above the asks, mist briefing band with the letter link). Production change commit debbfb3 on production main 16b2d34; the staging work was ported onto production's template and nav with the parked persona and event-calendar lanes excluded. The open-letter and tank-farms verdicts are the full-class pass recorded in 2026-12-22-1 at 1459e1d; the letter wording, PDF bytes (sha256 02e805a81314908fa49b4984f3796a3e1cf61c0391a787ca508a34b5e891c1ba) and all factual campaign copy stayed unchanged through the staging design reviews, and this report re-stamps the built bytes at the final head. The other 19 built pages are byte-identical to gate report 2026-12-22-1 and keep those verdicts."
 }
