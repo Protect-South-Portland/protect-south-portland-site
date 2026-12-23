@@ -48,7 +48,7 @@
     "act-now.html": {
       "rounds": 0,
       "outcome": "pass",
-      "sha256": "53b3426c1eab4c19afb4d42ed0c210264da947f252a45e5d4abdbace549ee6ea",
+      "sha256": "08ddd2db2f905425f26c1eabbaf52e4a0fb24ecc6d07d4f64db703a60a0e1b8b",
       "checks": {
         "content": "pass",
         "layout": "pass",
@@ -69,7 +69,7 @@
     "calendar.html": {
       "rounds": 0,
       "outcome": "pass",
-      "sha256": "7375e7bf253624243ff6923810dd887d639e91f7d216b57d55a72ce1f36172d4",
+      "sha256": "727832f0c76ae8a7ad0c50977d92e85a224992cfa4bb5efe18343768fa4aa473",
       "checks": {
         "content": "pass",
         "layout": "pass",
@@ -258,7 +258,7 @@
     "index.html": {
       "rounds": 0,
       "outcome": "pass",
-      "sha256": "c60f8bcb0a79a1ade7e3763d2d52c837428c2d87aad2f86056ea270a7dbc2153",
+      "sha256": "2a6f07ba0498fce0b97be210b816a649c51080a6ab0b1d45cd11c30daa273924",
       "checks": {
         "content": "pass",
         "layout": "pass",
@@ -571,10 +571,10 @@
       }
     }
   },
-  "scope_note": "Deterministic run against source commit 179b158793e91f8f49f65ed18bd62e8e1850aa62 on darwin-arm64. Linux baseline was recorded separately by workflow 51247372861 on that same source commit. All 27 pages passed content, layout and accessibility at five widths. All six key pages passed their pixel baselines. The Start here control follows the hero action row. The campaign sidebar follows the photograph and evidence and points onward to tank farms.",
+  "scope_note": "Deterministic UTC run on merged source 00ac641367d5722409a1af62c2f55c4f3aa2347c. Content, layout and accessibility passed on all 27 pages at five widths. macOS baselines passed all six key pages. Linux baseline workflow 51248431097 ran on the same source. The report hashes represent the December 23 UTC build, including the expired December 22 calendar event removal.",
   "deterministic": {
-    "run_generated_at": "2026-12-23T04:29:59+00:00",
-    "run_duration_s": 66.5,
+    "run_generated_at": "2026-12-23T04:39:47+00:00",
+    "run_duration_s": 96.45,
     "tools": {
       "content": {
         "ok": true,
@@ -584,12 +584,12 @@
       "visual": {
         "ok": true,
         "returncode": 0,
-        "duration_s": 22.31
+        "duration_s": 20.96
       },
       "baseline": {
         "ok": true,
         "returncode": 0,
-        "duration_s": 44.11
+        "duration_s": 75.4
       }
     },
     "failed_pages": [],
