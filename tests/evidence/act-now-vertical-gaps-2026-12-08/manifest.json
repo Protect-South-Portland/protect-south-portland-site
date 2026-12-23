@@ -1,0 +1,40 @@
+{
+  "leg": "Act-now featured panel vertical gaps: fix plus the sitewide vertical-gap UAT audit (operator directive 2026-12-08)",
+  "directive": "This should never have passed a visual review, there are huge gaps in the vertical tree on the right. Add an automated UAT check for this kind of problem and fix this page specifically.",
+  "operator_context_update": "the operator merged release PR #182 (c3979dd) knowingly shipping this defect ('ship now, then ship again after that fix lands. it's still better than what's up today.', decision dl-20261208T053150-a729); this leg is the follow-up fix",
+  "defect": "act-now.html's .ask-steps grid (1fr 1fr at >=720px) spanned the tall email step over both rows (grid-row: 1 / 3, the 2026-12-05 release-gate placement); row sizing distributed the tall step's height across both rows, stretching them, so the right column showed 'Come to City Council meetings.' at the top, an empty dark span, then 'Report an odor.', with its button pinned to the stretched cell bottom by the row-152 rule",
+  "fix": "the two short asks now stack in one .ask-steps__side wrapper (flex column, 18px gap) at the top of the right column; the grid has a single content-sized row so nothing stretches; buttons stay directly beneath their own ask paragraphs (row 129); the 64px gutter, the mobile stacked shape and the visual-brand tokens are unchanged",
+  "audit": "tests/test_vertical_gap_uat.py: headless-Chromium audit over every built page at 412 and 1440; per multi-column container it groups children into columns, unions content fragments (text-line Range rects plus replaced elements), merges overlaps, and flags empty spans between fragments over 120px; trailing bottom-pinned controls (the cards' card__more, the row-152 shared axis) and meta-refresh redirect stubs are exempted by rule, recorded in the test docstring",
+  "red": {
+    "tree": "c9426dc (unfixed)",
+    "file": "gap-audit-red.json",
+    "findings": "1 flagged: act-now.html@1440 div.ask-steps x=752 gap=240px between content bands [117,141] and [381,405]",
+    "also_measured_pre_refinement": "the report step's button hole measured 196px at 1440 (bands [414,438] to [634,655]) and 415px at 768 before the trailing-control exemption; both are the row-152 bottom-pinned-control signature, exempt by rule; the paragraph hole at 768 was 415px; the first audit run also flagged get-involved.html and press.html, which are meta-refresh stubs of act-now.html (now reported as redirects), and our-campaigns.html at 175px, the cards' intentional bottom-pinned LEARN MORE link (now exempted by rule)",
+    "screenshot": "ask-panel-red-1440.png"
+  },
+  "green": {
+    "file": "gap-audit-green.json",
+    "findings": "0 findings, every built page at 412 and 1440",
+    "screenshot": "ask-panel-green-1440.png"
+  },
+  "threshold_calibration": "120px: healthy rhythm on this site is the 18px stack gap and the 64px gutter; the defect's smallest non-exempt hole was 240px; the largest intentional hole (our-campaigns card, trailing control) is 175px",
+  "orphan_pin_remeasure": "the markup change moved the built act-now.html sha256; tests/evidence/act-now-orphan-words-2026-12-05/orphan-measure.json was re-measured at both widths with identical counts (6/3/6 at 412, 6/4/3 at 1440); only the hash moved",
+  "measured_bytes": {
+    "built docs/act-now.html sha256 (--today 2026-11-30 fixture)": "623a8ab3f5e146d006a8b2b4bc1e1c3a99d55c07bccacbb8f45dc995040b9bed"
+  },
+  "rebase_2026_12_23": {
+    "context": "re-base leg: the fix commit was rebased from c3979dd onto origin/main 16b2d34, whose b8e1541 replaced the example message with the toolkit's seat email inside the affected panel; the orchestrator rides the fix onto the follow-up release",
+    "red_on_new_base": {
+      "tree": "16b2d34 (unfixed, seat-email copy)",
+      "file": "gap-audit-red-2026-12-23.json",
+      "findings": "1 flagged: act-now.html@1440 div.ask-steps x=752 gap=240px between content bands [117,141] and [381,405] - byte-identical geometry to the December red run; the seat-email swap changed the email step's content, not the right column's stretch",
+      "screenshot": "ask-panel-red-2026-12-23-1440.png"
+    },
+    "green_on_new_base": {
+      "file": "gap-audit-green-2026-12-23.json",
+      "findings": "0 findings, every built page at 412 and 1440, on rebased head"
+    },
+    "orphan_pin": "re-measured into tests/evidence/act-now-orphan-words-2026-12-23/orphan-measure.json: counts identical to the 2026-12-10 recording (2/3/6 at 412, 8/4/3 at 1440); only the built act-now.html sha256 moved (8d3c625d... -> f259244f...); the pin test path was updated red-first"
+  },
+  "recorded": "2026-12-08"
+}
