@@ -644,6 +644,30 @@ img { max-width: 100%; height: auto; }
    block belonged to the Act now pair and left with it on 2026-11-24, so this
    row's wrapping owes nothing to a cascade it shares. */
 
+/* Hide nothing: the outward campaign route follows the evidence on phones. */
+.campaign__body { display: block; min-width: 0; }
+.campaign__body > *, .campaign__body .prose { min-width: 0; }
+.campaign__sidebar {
+  align-self: start;
+  background: var(--mist);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  padding: 20px;
+  margin: 24px 0 26px;
+}
+.campaign__sidebar h3 { font-size: 1rem; margin: 0 0 0.6rem; line-height: 1.3; }
+.campaign__sidebar h3 + h3, .campaign__sidebar h3 ~ h3 { margin-top: 1.25rem; }
+.campaign__sidebar p { margin: 0 0 0.75rem; }
+.campaign__sidebar ul { margin: 0 0 1rem 1.1rem; padding: 0; }
+.campaign__sidebar li { margin-bottom: 0.4rem; }
+.campaign__sidebar .btn { text-align: center; font-size: 0.92rem; margin: 0.25rem 0 0.6rem; width: 100%; box-sizing: border-box; }
+.campaign__onward-note { margin-top: 1rem; color: var(--muted); font-size: 0.87rem; }
+.hero__start { margin: 6px 0 0; }
+.hero__start .btn { text-align: center; display: block; width: 100%; box-sizing: border-box; }
+.hero__note { margin: 14px auto 0; max-width: 1100px; width: calc(100% - 40px); }
+
 /* ---------- generic sections ---------- */
 
 .section { padding: 46px 0; }
@@ -782,6 +806,99 @@ blockquote {
 
 .action-band .btn { margin-bottom: 0; }
 
+/* ---------- tank-farms campaign page (design review 2026-12-22) -------- */
+
+/* The campaign page opens with one real photograph under the headline, then
+   a compact status callout and the red ask; the long fence-line briefing
+   moves to a mist band below the ask with a readable measure. Every rule is
+   scoped to the campaign page's own classes so no other page's prose or
+   callout geometry moves. No new colour enters the palette: the hero uses
+   the site's --line, --paper and --muted tokens, the callout its existing
+   --cyan-soft fill and --teal-700 heading, and the briefing the --mist field. */
+
+.campaign-head h1 {
+  font-size: clamp(2rem, 4.8vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.campaign-hero { margin: 24px 0 40px; }
+
+/* The photograph is cropped to a wide opening band that keeps the tanks, the
+   ship and the working waterfront in view and drops most of the foreground
+   cemetery; 21:9 at the 1060px column is about 454px, still over a third of
+   a 1200px viewport (brief rule 1). Nearly square corners set the photo apart
+   from the callout's 14px rounding and the pills. */
+
+.campaign-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+.campaign-hero figcaption {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+/* The callout shrinks to its text island (about 575px inner measure, 55-75
+   characters in Lato) so the cyan tint no longer stretches across an empty
+   right half; white space beside it frames the block. */
+
+.campaign-status {
+  width: min(100%, 34.5rem);
+  margin: 0;
+  padding: 20px 24px;
+}
+
+.campaign-status h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.45em;
+}
+
+.campaign-status p {
+  font-size: 1.05rem;
+  line-height: 1.55;
+  margin-bottom: 0;
+}
+
+/* The ask row shares the callout's left edge instead of centering under it:
+   the page's reading path stays one left-aligned column (brief rule 5). */
+
+.campaign-status + .cta-row { justify-content: flex-start; margin: 28px 0 28px; }
+
+.campaign-asks { margin-top: 0; padding-top: 1.2em; }
+
+.campaign-asks ul { max-width: 32rem; }
+
+.campaign-briefing { padding: 64px 0; }
+
+/* Body copy keeps the full left-aligned column while its measure caps at 32rem
+   (about 70-75 characters in Lato at the 18px root), so paragraphs stop
+   reading as slabs; the map note keeps its own centered width. */
+
+.tank-prose > p,
+.tank-prose > ul,
+.tank-prose > ol {
+  max-width: 32rem;
+}
+
+.tank-prose > p.map-note { max-width: 60rem; }
+
+@media (max-width: 700px) {
+  .campaign-head h1 { font-size: 2rem; }
+  .campaign-hero { margin: 16px 0 28px; }
+  .campaign-hero img { aspect-ratio: 16 / 9; object-position: 50% 35%; }
+  .campaign-status { padding: 18px 18px; }
+  .campaign-briefing { padding: 48px 0; }
+}
+
 /* ---------- tank-farms map section --------------------------------- */
 
 .map-frame {
@@ -836,6 +953,140 @@ blockquote {
 
 .card .card__more { font-weight: 800; text-decoration: none; display: inline-flex;
   align-items: center; min-height: 44px; }
+
+/* ---------- audience invitations (homepage fork, 2026-12-11) ---------- */
+
+/* The homepage fork's three readers. One link per row, one reader per row,
+   and the rows stack at every breakpoint: the section is an editorial list,
+   not a card grid, so each row can speak to one person instead of competing
+   with the other two. The 4px left rule is the component's identity and uses
+   the decorative red-kite step (operator directive 2026-11-25: the bright
+   red is for rules, the dark steps carry text). No shadow, no card fill; a
+   hairline --line divider separates rows. */
+
+.invites {
+  display: flex;
+  flex-direction: column;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.invite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  row-gap: 4px;
+  min-height: 96px;
+  padding: 22px 6px 22px 24px;
+  border-left: 4px solid var(--red-kite);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.invite + .invite { border-top: 1px solid var(--line); }
+
+.invite:last-child { border-bottom: 1px solid var(--line); }
+
+.invite__for {
+  color: var(--teal-700);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.invite__title {
+  margin: 0;
+  color: var(--ink);
+  font-family: "Bitter", Georgia, serif;
+  font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.invite__what {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-width: 52ch;
+}
+
+.invite__go {
+  justify-self: start;
+  margin-top: 8px;
+  color: var(--highlight);
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.invite__arrow {
+  display: inline-block;
+  margin-left: 0.45em;
+  transition: transform 160ms ease;
+}
+
+.invite:hover {
+  background: var(--mist);
+  transform: translateX(2px);
+}
+
+.invite:hover .invite__go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.invite:hover .invite__arrow { transform: translateX(3px); }
+
+/* The ring sits on the row itself: teal-900 measures 11.57:1 on white, so
+   the focus state is visible before the 2px shift or the mist arrival.
+   Focus and hover are separate rules on purpose: the focus census in
+   tests/test_site.py reads every rule that names :focus-visible, and a
+   :hover part in the same selector list gives it a shape it cannot rank. */
+
+.invite:focus-visible {
+  outline: 3px solid var(--teal-900);
+  outline-offset: 2px;
+  background: var(--mist);
+  transform: translateX(2px);
+}
+
+.invite:focus-visible .invite__go {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.invite:focus-visible .invite__arrow { transform: translateX(3px); }
+
+
+/* Desktop: label column, headline and sentence in the middle, action at the
+   right edge, all vertically centered. Below 900px the four parts stack in
+   reading order with the action last. */
+
+@media (min-width: 900px) {
+  .invite {
+    grid-template-columns: 12rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      "who title go"
+      "who what go";
+    align-content: center;
+    column-gap: 28px;
+    min-height: 112px;
+    padding: 28px 10px 28px 28px;
+  }
+
+  .invite__for { grid-area: who; }
+  .invite__title { grid-area: title; }
+  .invite__what { grid-area: what; }
+  .invite__go { grid-area: go; justify-self: end; margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite,
+  .invite__arrow { transition: none; }
+}
 
 /* ---------- odor-report dual channel (report-an-odor) -------------- */
 
@@ -1531,4 +1782,420 @@ blockquote {
 
 @media (min-width: 1200px) {
   .hero__inner { padding: 170px 20px 170px; align-items: center; justify-content: center; }
+}
+
+/* ---------- event calendar (site/data/events.json) ---------- */
+
+.next-up { margin: 14px 0 4px; }
+
+.next-up__label {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-600);
+}
+
+.next-up__event { border-top: 1px solid var(--line); padding-top: 12px; }
+
+.next-up__event[hidden],
+.next-up__empty[hidden],
+.calendar-event[hidden] { display: none; }
+
+.next-up__title { margin: 0 0 4px; font-size: 1.05rem; line-height: 1.3; }
+
+.next-up__event .event-when { margin: 0 0 4px; font-weight: 700; }
+
+.event-kind {
+  margin: 0 0 4px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal-600);
+}
+
+.event-where, .event-description { margin: 0 0 8px; }
+
+.event-level { margin: 10px 0 6px; }
+
+.event-level__label {
+  display: inline-block;
+  background: var(--teal-100);
+  color: var(--teal-900);
+  border: 1px solid var(--teal-700);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.event-action { display: inline; font-weight: 700; }
+
+.event-wear { margin: 0 0 8px; font-weight: 800; }
+
+.event-details { margin: 0 0 10px; font-size: 0.95rem; }
+
+.next-up__actions, .event-actions { margin-top: 10px; }
+
+.next-up__more { margin: 12px 0 0; font-weight: 700; }
+
+.next-up__links { margin: 8px 0 0; font-weight: 700; }
+
+.next-up__empty p { margin: 0; }
+
+/* The Act now panel is a dark teal surface. 2026-12-22 (operator legibility
+   review): the right column read as overload because the Next up widget
+   carried two all-caps kickers, a level pill that repeated the action
+   sentence beneath it, two underlined links at different weights, and two
+   equal white pills above the report-odor ask. The rules below keep the
+   palette and the button family but give the event one calm hierarchy: a
+   sentence-case Next up label, the event title and date as the two bold
+   anchors, quiet meta lines, one plain action sentence (the duplicate level
+   label is dropped in the widget markup when the sentence already says it),
+   a regular-weight wear-green reminder, and one consistent link style.
+   Add to Calendar stays the event's single button in the family's outline
+   treatment on the dark field, so the white Report an odor pill remains the
+   column's one filled control beside the red Email the Council button. */
+.callout--ask .next-up { color: #fff; margin: 14px 0 0; }
+.callout--ask .next-up__event { border-top: 0; padding-top: 0; }
+.callout--ask .next-up__label {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--cyan-soft);
+}
+.callout--ask .next-up__title {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: #fff;
+}
+.callout--ask .next-up__title strong { font-weight: 700; }
+.callout--ask .next-up .event-when {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #fff;
+  text-wrap: pretty;
+}
+.callout--ask .next-up .event-kind {
+  margin: 0 0 2px;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--teal-100);
+}
+.callout--ask .next-up .event-where {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--teal-100);
+}
+.callout--ask .next-up .event-description {
+  margin: 0 0 10px;
+  line-height: 1.55;
+  color: #fff;
+}
+.callout--ask .next-up .event-level { margin: 0 0 4px; }
+.callout--ask .next-up .event-level__label {
+  display: block;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: inherit;
+  color: #fff;
+}
+.callout--ask .next-up .event-action { font-weight: 700; }
+.callout--ask .next-up .event-wear {
+  margin: 0 0 10px;
+  font-weight: 400;
+  color: #fff;
+}
+.callout--ask .next-up .event-details {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.callout--ask .next-up a {
+  color: var(--cyan-soft);
+  font-weight: 400;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.callout--ask .next-up a:hover { color: #fff; }
+.callout--ask .next-up .cal-add__menu a { color: var(--teal-900); }
+.callout--ask .next-up .cal-add__menu a:hover { color: var(--teal-900); }
+.callout--ask .next-up__actions { margin-top: 0; }
+.callout--ask .next-up .cal-add summary.btn--light {
+  background: transparent;
+  color: #fff;
+  border-color: var(--cyan-soft);
+}
+.callout--ask .next-up .cal-add summary.btn--light:hover {
+  background: var(--teal-950);
+  color: #fff;
+}
+.callout--ask .next-up__more { margin: 10px 0 0; font-weight: 400; }
+.callout--ask .next-up p:last-child { display: block; margin-bottom: 0; }
+
+/* The homepage compact line sits inside the light action callout as a white
+   card using the site's border and shadow tokens. */
+.next-up--compact {
+  margin: 14px 0 6px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.next-up--compact .next-up__label { margin-bottom: 4px; }
+.next-up--compact .next-up__event { border-top: 0; padding-top: 0; }
+.next-up--compact .next-up__line { margin: 0 0 2px; font-weight: 700; color: var(--teal-900); }
+.next-up--compact .next-up__name { margin: 0 0 2px; font-size: 1.05rem; color: var(--teal-900); }
+.next-up--compact .next-up__meta { margin: 0; }
+.next-up--compact .next-up__wear { margin: 4px 0 0; font-weight: 800; color: var(--teal-900); }
+.next-up--compact .next-up__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.next-up--compact .next-up__links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Calendar page list: chronological cards, one per event, with the same
+   fields and add-to-calendar control as the Next up widget. */
+.calendar-list { margin: 22px 0 0; }
+.calendar-subscribe { margin: -4px 0 16px; font-weight: 700; }
+.calendar-list__items { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+
+.calendar-event {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px 20px 16px;
+  box-shadow: var(--shadow);
+}
+
+.calendar-event .event-when { margin: 0 0 4px; font-weight: 700; color: var(--teal-900); }
+.calendar-event__title { margin: 0 0 4px; font-size: 1.15rem; color: var(--teal-900); }
+.calendar-event .event-description { color: var(--muted); }
+.calendar-event .cal-add__menu { left: 0; transform: none; }
+
+/* ---------- open letter page (2026-12-22 design review) ----------
+
+   The signed open letter to Governor-elect Pingree is a civic document, so
+   the page gives it its own material: one --paper sheet with a 1px --line
+   border, 3px corners and the --shadow token, resting on a --mist field.
+   The sheet is 760px inside an 800px wrap with 20px gutters; 80px of sheet
+   padding leaves a 600px measure at the 18px root (about 68-78 characters).
+   The kicker,
+   Bitter headline, Lato dek and the single red-kite PDF button share the
+   column's left edge. The .cta-row alignment is overridden here on purpose:
+   the button belongs to the header's left spine rather than to a centered
+   button-only row, per the design-director Review brief. Below 700px the
+   sheet padding tightens so the measure stays readable on a phone. */
+
+.letter-page { background: var(--mist); }
+
+.letter-wrap { max-width: 800px; }
+
+.letter-head { padding: 44px 0 30px; }
+
+.letter-head h1 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); text-wrap: balance; }
+
+.letter-head .cta-row { justify-content: flex-start; }
+
+/* Quiet backwalk to the campaign page (operator follow-up, 2026-12-22): the
+   letter can be a reader's first stop, so a secondary link sits at the top
+   of the left stack before the kicker. It uses --muted text (5.29:1 on
+   --mist) with a light underline so the headline enters first, keeps a 44px
+   target and the same 3px --teal-900 focus ring as the rest of the page. No
+   new colour or card. */
+
+.letter-back { margin: 0 0 10px; }
+
+.letter-back a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.letter-back a:hover { color: var(--teal-900); }
+
+.letter-back a:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
+/* ---------- open letter share disclosure (operator request, 2026-12-22) ----------
+
+   One collapsed secondary control beside the red PDF action, reusing the
+   .cal-add grammar: native details/summary, a white menu card with the 2px
+   --teal-900 border, 14px radius and --shadow. The menu anchors to its own
+   left edge so it cannot overflow the 800px wrap or a 412px viewport. No
+   new colour enters the palette: --teal-900 on --paper is 11.57:1, --muted
+   on --paper is 5.56:1, and hover --teal-100 keeps --teal-900 at 10.00:1.
+   Summary and menu targets are at least 44px tall. */
+
+.share-letter { position: relative; display: inline-block; margin: 0.4rem 0; }
+
+.share-letter summary { list-style: none; margin: 0; }
+
+.share-letter summary::-webkit-details-marker { display: none; }
+
+.share-letter__menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  min-width: 260px;
+  max-width: calc(100vw - 48px);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--teal-900);
+  border-radius: 14px;
+  padding: 8px 10px;
+  box-shadow: var(--shadow);
+}
+
+.share-letter[open] .share-letter__menu { display: block; }
+
+.share-letter__menu a,
+.share-letter__copy {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--teal-900);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.share-letter__menu a:hover,
+.share-letter__copy:hover { background: var(--teal-100); }
+
+.share-letter__menu a:first-of-type { padding-right: 54px; }
+
+.share-letter__menu a:focus-visible,
+.share-letter__copy:focus-visible,
+.share-letter__close:focus-visible { outline: 3px solid var(--teal-900); outline-offset: 2px; }
+
+.share-letter__close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: var(--paper);
+  border: 2px solid var(--teal-900);
+  border-radius: 4px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.share-letter__close:hover { background: var(--teal-100); }
+
+.share-letter__status {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.share-letter__status:empty { display: none; }
+
+.share-letter__url {
+  margin: 6px 10px 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.share-letter__url code {
+  display: block;
+  margin-top: 4px;
+  padding: 6px 8px;
+  background: var(--mist);
+  border-radius: 8px;
+  color: var(--teal-900);
+  font-size: 0.78rem;
+  word-break: break-all;
+  user-select: all;
+}
+
+.letter-body { padding: 0 0 60px; }
+
+.letter-sheet {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  box-shadow: var(--shadow);
+  padding: 80px;
+  line-height: 1.68;
+}
+
+.letter-sheet p { margin: 0 0 22px; }
+
+.letter-sheet p:last-child { margin-bottom: 0; }
+
+.letter-sheet > p:nth-of-type(1),
+.letter-sheet > p:nth-of-type(2),
+.letter-sheet > p:nth-of-type(3) { margin-bottom: 38px; }
+
+.letter-sheet > ol { margin: 0 0 22px; padding-left: 1.4em; }
+
+.letter-sheet > ol li { margin: 0 0 18px; }
+
+.letter-sheet > ol li p { margin: 0 0 18px; }
+
+.letter-sheet > ol li p:last-child { margin-bottom: 0; }
+
+.letter-sheet > ol li:last-child { margin-bottom: 0; }
+
+.letter-sheet .contact-list { columns: 1; margin: 6px 0 26px; }
+
+.letter-sheet .contact-list li { margin-bottom: 6px; }
+
+.letter-sheet .contact-list li:last-child { margin-bottom: 0; }
+
+@media (max-width: 700px) {
+  .letter-head { padding: 30px 0 24px; }
+  .letter-body { padding-bottom: 40px; }
+  .letter-sheet { padding: 32px 22px; }
+}
+
+@media (min-width: 900px) {
+  .campaign__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    column-gap: 40px;
+    row-gap: 0;
+  }
+  .campaign__body > .kicker { grid-column: 1 / -1; grid-row: 1; }
+  .campaign__body > h2 { grid-column: 1 / -1; grid-row: 2; }
+  .campaign__body > .figure { grid-column: 1; grid-row: 3; }
+  .campaign__sidebar { grid-column-start: 2; grid-row-start: 4; }
+  .campaign__body > .prose { grid-column: 1; grid-row: 4; }
+  .campaign__body > .map-frame { grid-column: 1; grid-row: 5; }
+  .campaign__body > .map-note { grid-column: 1; grid-row: 6; }
+  .campaign__body > :last-child { grid-column: 1 / -1; grid-row: 7; }
 }

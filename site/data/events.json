@@ -1,0 +1,66 @@
+{
+  "levels": {
+    "turnout": {
+      "rank": 3,
+      "label": "Come in person",
+      "action": "Come in person and speak up if you feel comfortable."
+    },
+    "action": {
+      "rank": 2,
+      "label": "Write in by the date",
+      "action": "Contact your state legislators and share your idea by the date."
+    },
+    "watch": {
+      "rank": 1,
+      "label": "Watch and follow",
+      "action": "Follow along and share the update."
+    }
+  },
+  "events": [
+    {
+      "id": "air-quality-legislation-subcommittee-2026-12-22",
+      "start": "2026-12-22T09:00:00-05:00",
+      "end": "2026-12-22T11:00:00-05:00",
+      "title": "Air Quality Legislation Subcommittee",
+      "kind": "Council subcommittee meeting",
+      "encouragement": "turnout",
+      "where": "City Hall Council Chambers, 25 Cottage Rd, South Portland (also on Google Meet)",
+      "description": "The subcommittee reviews draft air quality legislation and takes public comment before it goes to the full City Council.",
+      "details": {
+        "label": "Agenda and meeting details",
+        "url": "https://southportland-gov.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=2661"
+      },
+      "wear_green": true
+    },
+    {
+      "id": "city-council-meeting-2027-01-05",
+      "start": "2027-01-05T18:30:00-05:00",
+      "end": "2027-01-05T21:00:00-05:00",
+      "title": "City Council Meeting",
+      "kind": "Council meeting",
+      "encouragement": "turnout",
+      "where": "City Hall Council Chambers, 25 Cottage Rd, South Portland",
+      "description": "The full City Council meets in person at City Hall.",
+      "details": {
+        "label": "City calendar listing",
+        "url": "https://www.southportland.gov/Calendar.aspx?EID=885"
+      },
+      "wear_green": true
+    },
+    {
+      "id": "maine-legislature-bill-request-2027-01-07",
+      "start": "2027-01-07T16:00:00-05:00",
+      "end": "2027-01-07T16:00:00-05:00",
+      "title": "Maine Legislature bill request deadline",
+      "kind": "Legislative deadline",
+      "encouragement": "action",
+      "where": "Maine State Legislature, Augusta",
+      "description": "State legislators must submit bill requests to the Revisor of Statutes by 4 p.m.",
+      "details": {
+        "label": "Joint Rule 202 deadline",
+        "url": "https://legislature.maine.gov/senate/calendar/cal.htm"
+      },
+      "wear_green": false
+    }
+  ]
+}

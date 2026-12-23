@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-19",
+  "captures": [
+    {
+      "page": "index.html",
+      "width": 1440,
+      "file": "index-1440.png",
+      "overflow": false
+    },
+    {
+      "page": "act-now.html",
+      "width": 1440,
+      "file": "act-now-1440.png",
+      "overflow": false
+    },
+    {
+      "page": "calendar.html",
+      "width": 1440,
+      "file": "calendar-1440.png",
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 768,
+      "file": "index-768.png",
+      "overflow": false
+    },
+    {
+      "page": "act-now.html",
+      "width": 768,
+      "file": "act-now-768.png",
+      "overflow": false
+    },
+    {
+      "page": "calendar.html",
+      "width": 768,
+      "file": "calendar-768.png",
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 412,
+      "file": "index-412.png",
+      "overflow": false
+    },
+    {
+      "page": "act-now.html",
+      "width": 412,
+      "file": "act-now-412.png",
+      "overflow": false
+    },
+    {
+      "page": "calendar.html",
+      "width": 412,
+      "file": "calendar-412.png",
+      "overflow": false
+    },
+    {
+      "page": "index.html",
+      "width": 360,
+      "file": "index-360.png",
+      "overflow": false
+    },
+    {
+      "page": "act-now.html",
+      "width": 360,
+      "file": "act-now-360.png",
+      "overflow": true
+    },
+    {
+      "page": "calendar.html",
+      "width": 360,
+      "file": "calendar-360.png",
+      "overflow": false
+    },
+    {
+      "page": "calendar.html",
+      "width": 412,
+      "file": "calendar-popup-412.png",
+      "state": "second popup open"
+    }
+  ]
+}

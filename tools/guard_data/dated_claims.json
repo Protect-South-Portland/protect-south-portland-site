@@ -1,0 +1,16 @@
+[
+  {
+    "id": "dec1-workshop-time",
+    "pattern": "Dec\\. 1(?:, 2026)? at 6:30 p\\.m\\.",
+    "expires_on": "2026-12-02",
+    "allowed_paths": ["dec-1-workshop.html"],
+    "note": "The Dec. 1 workshop was upcoming until it happened. The outcome record may keep the date; every other page must not present it as an event to attend."
+  },
+  {
+    "id": "dec1-as-next-workshop",
+    "pattern": "(?:next|upcoming) (?:tank farms )?workshop[^<]{0,160}Dec\\. 1|Dec\\. 1[^<]{0,80}(?:next|upcoming) (?:tank farms )?workshop",
+    "expires_on": "2026-12-02",
+    "allowed_paths": ["dec-1-workshop.html"],
+    "note": "Dec. 1 as the next or upcoming workshop. After Dec. 1 the site says no next workshop has been announced, so the date cannot stay in a forward-looking sentence."
+  }
+]

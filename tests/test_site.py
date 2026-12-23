@@ -100,9 +100,30 @@ EXTERNAL_ALLOWLIST = (
     "wgme.com",
     "mainepublic.org",
     "justice.gov",
+    # 2026-12-10 (persona rebuild): the residents page links the Northern New
+    # England Poison Center by name, the authority persona 07 names for a
+    # poisoning question or a symptom after an exposure. The number is also
+    # carried as a tel: link.
+    "nnepc.org",
     "cdc.gov",
     "maine.gov",
     "mainelegislature.org",
+    # 2026-12-11 (officials precedents): the chaptered Maine law, the
+    # Secretary of State rule text, Baltimore's council and code records, the
+    # South Coast district rulebook and CARB's AB 617 program page. These are
+    # the primary instruments behind the third officials section.
+    "legistar.com",
+    "codes.baltimorecity.gov",
+    "aqmd.gov",
+    "arb.ca.gov",
+    # 2026-12-11 (second comparator pass): the three state programs' own
+    # records, plus the named mirrors the memo used where state text refused
+    # automated access. The mirrors are identified on the page, not presented
+    # as the official compilation.
+    "mass.gov",
+    "dec.ny.gov",
+    "law.cornell.edu",
+    "dep.nj.gov",
     "legiscan.com",
     "bostonglobe.com",
     "dropbox.com",
@@ -238,6 +259,13 @@ def test_expected_pages_built(docs):
         "404.html", "past-work.html", "tank-farms.html", "share-your-story.html",
         # 2026-11-24 ruling (one reference page, durable chapters only)
         "toolkit.html",
+        # 2026-12-08 operator ruling (lane thr_tf8zuywpur): the three persona
+        # landing pages join the sanctioned set
+        "for-residents.html", "for-officials.html", "press.html",
+        # 2026-12-19 operator directive: the event calendar page joins the set
+        "calendar.html",
+        # 2026-12-22 operator hotpatch: open letter to Governor-elect Pingree
+        "open-letter-pingree.html",
     ):
         assert expected in names, expected
     assert "styles.css" in os.listdir(docs)
@@ -249,10 +277,13 @@ def test_expected_pages_built(docs):
 REDIRECT_PAGES = {
     "oil-tank-emissions.html", "vocs.html",
     # 2026-11-21 strip-back: agent-built pages retired to redirects
-    "tank-farms-history.html", "library.html", "press.html",
+    "tank-farms-history.html", "library.html",
     # 2026-11-24 page-set revision: the doc's action section is Act Now and the
     # odor section is its Report an Odor child, so Get involved leaves the set
     "get-involved.html",
+    # press.html left this set on 2026-12-08 (operator ruling, relayed by lane
+    # thr_tf8zuywpur): the URL is the press persona's real page again, so the
+    # shell-level checks apply to it like any built page.
 }
 
 
@@ -302,6 +333,163 @@ def test_get_involved_retires_into_act_now(docs):
     # the campaign page's inbound odor link lands on the live page, not a stub
     assert 'href="report-an-odor.html"' in read(docs, "tank-farms.html")
     assert 'href="get-involved.html#' not in read(docs, "tank-farms.html")
+
+
+def test_open_letter_pingree_page_and_campaign_link(docs):
+    """Operator hotpatch, 2026-12-22: the open letter to Governor-elect
+    Hannah Pingree ships in full on its own page with the signed PDF, linked
+    from the campaign page (tank-farms.html) and not from Act now."""
+    page = read(docs, "open-letter-pingree.html")
+    assert "<h1>Open letter to Governor-elect Pingree</h1>" in page
+    assert "December 22, 2026" in page
+    assert "The Honorable Hannah Pingree" in page
+    assert "Dear Governor-elect Pingree," in page
+    # the publisher's wording, spelling and punctuation stay verbatim
+    for text in (
+        "On behalf of Protect South Portland, an all-volunteer organization",
+        "Piscatacqua River bridge",
+        "South Portland—over 27.4 million barrels",
+        "well-studied carcinogen",
+        "South Portland Terminal—consistently",
+        "Mayor Elyse Tipton",
+        "“Testing in the absence of further action is not acceptable for our community.”",
+        "Direct the DEP to use its existing authority to protect our community.",
+        "Control emissions, don’t simply study them.",
+        "Include community members.",
+        "Respectfully, on behalf of Protect South Portland:",
+        "15 Cottage Road, Suite 2154 South Portland, ME 04116",
+        "protectsouthportland.org",
+    ):
+        assert text in page, text
+    for signer in (
+        "Chelsea Byun", "Melinda Hull", "Pamela Cragin",
+        "Cristos Lianides-Chin", "Willys DeVoll", "Alexander Redfield",
+        "Alexandra Gulachenski", "Eliza Ruel",
+    ):
+        assert signer in page, signer
+    # the downloadable original is in the built tree and linked from the page
+    pdf = "assets/files/open-letter-pingree-2026-12-22.pdf"
+    assert f'href="{pdf}"' in page
+    assert os.path.exists(os.path.join(docs, pdf))
+    # the campaign page carries the link; Act now does not
+    assert 'href="open-letter-pingree.html"' in read(docs, "tank-farms.html")
+    assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
+
+
+def test_open_letter_share_control(docs):
+    """Operator request, 2026-12-22: a "Share the letter" control beside the
+    PDF action. It is a collapsed disclosure reusing the .cal-add grammar:
+    social shares and email work with scripting off, and copy-link tells the
+    truth when the Clipboard API is unavailable. The canonical production URL
+    is shared so the links never carry the gated staging host."""
+    import hashlib
+    import urllib.parse
+
+    page = read(docs, "open-letter-pingree.html")
+    canonical = "https://www.protectsouthportland.org/open-letter-pingree.html"
+    title = "Open letter to Governor-elect Pingree"
+    head = re.search(
+        r'<section class="section page-head letter-head">.*?</section>',
+        page, re.S).group(0)
+    assert '<div class="cta-row">' in head
+    assert '<p class="cta-row">' not in head
+    assert '<details class="share-letter"' in head
+    assert f'data-share-url="{canonical}"' in head
+    assert '<summary class="btn btn--ghost">Share the letter</summary>' in head
+    # one primary red action stays in the page body
+    main = page.split('<main id="content">', 1)[1].split('</main>', 1)[0]
+    assert main.count('class="btn btn--cta"') == 1
+
+    def href_for(label):
+        m = re.search(
+            r'<a href="([^"]*)"[^>]*>' + re.escape(label) + r'</a>', head)
+        assert m, f"missing share link {label}"
+        return html.unescape(m.group(1)), m.group(0)
+
+    x_url, x_tag = href_for("X")
+    assert x_url.startswith("https://x.com/intent/post?")
+    x_q = urllib.parse.parse_qs(urllib.parse.urlsplit(x_url).query)
+    assert x_q == {"text": [title], "url": [canonical]}
+    assert 'target="_blank"' in x_tag and 'rel="noopener"' in x_tag
+
+    fb_url, fb_tag = href_for("Facebook")
+    assert fb_url.startswith("https://www.facebook.com/sharer/sharer.php?")
+    fb_q = urllib.parse.parse_qs(urllib.parse.urlsplit(fb_url).query)
+    assert fb_q == {"u": [canonical]}
+    assert 'target="_blank"' in fb_tag and 'rel="noopener"' in fb_tag
+
+    email_url, _ = href_for("Email")
+    assert email_url.startswith("mailto:?")
+    mail_q = urllib.parse.parse_qs(urllib.parse.urlsplit(email_url).query)
+    assert mail_q == {"subject": [title], "body": [canonical]}
+
+    assert '<button class="share-letter__copy" type="button">Copy link</button>' in head
+    assert ('<button class="share-letter__close" type="button" '
+            'aria-label="Close share menu">&times;</button>') in head
+    assert ('<p class="share-letter__status" role="status" '
+            'aria-live="polite"></p>') in head
+    # honest failure fallback and a noscript link both carry the canonical URL
+    assert "share-letter__url" in head
+    noscript = re.search(r"<noscript>.*?</noscript>", head, re.S)
+    assert noscript, "share menu needs a <noscript> fallback"
+    assert canonical in noscript.group(0)
+    fallback = re.search(
+        r'<p class="share-letter__url"[^>]*hidden[^>]*>.*?</p>', head, re.S)
+    assert fallback, "copy failure needs a hidden URL fallback to reveal"
+    assert canonical in fallback.group(0)
+
+    # build-injected script wiring, no third-party script or deprecated copy
+    share_script = next(
+        (block for block in re.findall(r"<script>(.*?)</script>", page, re.S)
+         if ".share-letter" in block), "")
+    assert share_script, "the share control's script wiring must be built in"
+    assert "navigator.clipboard" in share_script
+    assert "Link copied." in share_script
+    assert "execCommand" not in page
+    for banned in ("analytics", "gtag", "localStorage", "cookie"):
+        assert banned not in share_script, f"share script must not use {banned}"
+    for src in re.findall(r'<script[^>]*src="([^"]+)"', page):
+        assert src == "assets/js/staging-bar.js", src
+
+    # PDF bytes and download link unchanged
+    pdf = "assets/files/open-letter-pingree-2026-12-22.pdf"
+    assert f'href="{pdf}"' in page
+    with open(os.path.join(docs, pdf), "rb") as fh:
+        assert hashlib.sha256(fh.read()).hexdigest() == (
+            "02e805a81314908fa49b4984f3796a3e1cf61c0391a787ca508a34b5e891c1ba")
+    # the campaign page is where the letter is linked; Act now stays clear
+    act = read(docs, "act-now.html")
+    assert 'open-letter-pingree.html' not in act
+    assert 'class="share-letter"' not in act
+    assert "Share the letter" not in act
+
+
+def test_open_letter_back_link_to_campaign(docs):
+    """Operator follow-up, 2026-12-22: "the letter may be a landing page /
+    first intro -- we need a backwalk to the campaign page." A quiet back
+    link sits at the top of the letter header, before the kicker, aligned
+    with the left stack and secondary to the red PDF action. The nav stays
+    unchanged and the campaign-page link stays off Act now."""
+    page = read(docs, "open-letter-pingree.html")
+    head = re.search(
+        r'<section class="section page-head letter-head">.*?</section>',
+        page, re.S).group(0)
+    back = '<p class="letter-back"><a href="tank-farms.html">Back to the tank farms campaign</a></p>'
+    assert back in head, "the letter header needs a quiet back link to the campaign page"
+    assert head.index('class="letter-back"') < head.index('class="kicker"'), (
+        "the back link sits at the top of the letter header, before the kicker")
+    nav = page.split('<nav class="main-nav"', 1)[1].split("</nav>", 1)[0]
+    assert "Back to the tank farms campaign" not in nav
+    assert 'href="open-letter-pingree.html"' in read(docs, "tank-farms.html")
+    assert 'href="open-letter-pingree.html"' not in read(docs, "act-now.html")
+    css = open(os.path.join(ROOT, "site", "styles.css"), encoding="utf-8").read()
+    assert re.search(
+        r"\.letter-back a\s*\{[^}]*min-height:\s*44px", css, re.S), (
+        "the standalone back link needs a 44px target")
+    assert re.search(
+        r"\.letter-back a:focus-visible\s*\{[^}]*outline:\s*3px solid "
+        r"var\(--teal-900\)", css, re.S), (
+        "the back link needs the site's visible focus ring")
 
 
 def test_share_your_story_page(docs):
@@ -1026,12 +1214,13 @@ class _TopNavLinks(HTMLParser):
             self.depth -= 1
 
 
-def test_header_nav_pins_the_five_items(docs):
-    """The header nav: five items plus the Act now pill, in this order —
+def test_header_nav_pins_the_items(docs):
+    """The header nav: six items plus the Act now pill, in this order —
     Home, Our work, About, Share your story, Contact.
 
-    This pin has been rewritten once and it carries all three rulings, in the
-    order they were made, because the third reverses the first:
+    This pin has been rewritten three times, and it carries all five rulings,
+    in the order they were made, because the third reverses the first, the
+    fourth adds an item, and the fifth removes it again:
 
     1. 2026-11-23 (`9474c5e`): the header was cut to five items because Act
        now, Get involved and Donate all read as the same call to action. That
@@ -1046,9 +1235,23 @@ def test_header_nav_pins_the_five_items(docs):
     3. 2026-11-24, same day: Home returned as the first item, by operator
        instruction. The count held at five, so this was a swap of one item
        for another rather than a sixth entry.
+    4. 2026-12-08 (operator ruling, relayed by lane thr_tf8zuywpur): a
+       persona-named "For..." entry joined the header, USM "Info For..." style,
+       landing on for-residents.html, the campaign's most important reader;
+       the dropdown carried the three confirmed readers. The item was a real
+       sixth entry, not a swap, and the count moved to six.
+    5. 2026-12-10 (operator ruling after the staging review): the "For..."
+       entry came out. The operator's words were "the 'For..' is a lousy nav
+       menu item, and there's no narrative craft on the pages themselves."
+       The label stopped mid-phrase and its three children each repeated the
+       same preposition, so the menu read "For... / For residents / For press
+       / For officials." The audience fork is page content under the homepage
+       hero now, and the three pages stay reachable through it and through
+       their one-line cross-links. The count returns to six items plus the
+       pill, and this pin holds it so the removed item cannot drift back.
 
     The assertion stays exact on purpose: not a count, not a subset, not a
-    membership test. A quiet sixth item, a reordering, or a renamed target
+    membership test. A quiet seventh item, a reordering, or a renamed target
     fails by name.
     """
     nav = re.search(r'<nav class="main-nav".*?</nav>',
@@ -1060,6 +1263,9 @@ def test_header_nav_pins_the_five_items(docs):
         "share-your-story.html", "contact.html", "act-now.html",
     ], collector.hrefs
     assert nav.count('class="nav-cta"') == 1, "one pill, the Act now link"
+    assert "for-residents.html" not in nav, (
+        "the persona fork is homepage content, not a nav item")
+    assert "press.html" not in nav and "for-officials.html" not in nav
     assert "toolkit.html" not in nav, "the toolkit page is not a nav item"
     assert "newsletter.html" not in nav, (
         "Newsletter left the header; the signup lives on its own page")
@@ -1118,6 +1324,26 @@ def test_row40_flyout_structure_on_built_page(docs):
         'href="pesticides.html">Pesticides</a>',
     ):
         assert link in nav, link
+
+
+def test_the_round_review_page_never_enters_the_built_tree(docs):
+    """review.html is a staging surface, never a production page.
+
+    The round review is rendered by tools/staging_serve.py at serve time
+    from staging/review.yaml. It must not exist in site/pages/, in the
+    committed docs/ tree, or in a fresh build, and no built page or sitemap
+    may link it. Production cannot ship what the build never writes.
+    """
+    assert not os.path.exists(os.path.join(ROOT, "site", "pages", "review.html"))
+    assert not os.path.exists(os.path.join(ROOT, "docs", "review.html"))
+    assert not os.path.exists(os.path.join(docs, "review.html"))
+    assert os.path.isfile(os.path.join(ROOT, "staging", "review.yaml")), (
+        "the review source is committed at staging/review.yaml")
+    for name in html_files(docs):
+        assert "review.html" not in read(docs, name), name
+    sitemap = os.path.join(docs, "sitemap.xml")
+    if os.path.exists(sitemap):
+        assert "review.html" not in open(sitemap, encoding="utf-8").read()
 
 
 def test_row40_landing_retitle(docs):
@@ -1368,8 +1594,12 @@ def test_row79_stamp_leaves_the_nav_alone(tmp_path, docs):
     after = open(os.path.join(tree, "index.html"), encoding="utf-8").read()
     assert nav_block(after) == nav_block(before), "the stamp must not touch the nav"
     header = header_block(after)
+    # 2026-12-10: the For... persona menu left the header, so the count is
+    # fourteen: six top-level items (Home, Our work, About, Share your story,
+    # Contact, the Act now pill) plus the eight submenu items under Our work.
     assert header.count("<li") == header_block(before).count("<li") == 14, (
-        "six top-level items (five links + the Act now pill) and eight submenu items")
+        "six top-level items (five links + the Act now pill) and eight submenu "
+        "items")
     inner = header.index('<div class="masthead__inner">')
     stamp = header.index(f'class="{publish.STAMP_MARKER}"')
     assert stamp < inner, "the label sits above the logo/nav row, in the masthead"
@@ -1619,6 +1849,90 @@ def test_map_not_the_lead_on_tank_farms_page(docs):
     # campaign page keeps text-before-map exactly as row 3 rules it.
     idx = read(docs, "index.html")
     assert idx.index("assets/photos/tank-farms-aerial.jpg") < idx.index(EMBED_URL)
+
+
+def test_tank_farms_design_review_opens_with_photo_and_short_status(docs):
+    """Design-director review 2026-12-22: the campaign page opens with the
+    aerial photograph under the headline, then a short Where things stand
+    callout and the red Act now ask. The old six-paragraph cyan wall is gone
+    from the first viewport; its reference brief rules 1, 3 and 4 pin the
+    order masthead, kicker, Bitter headline, photograph with credit, cyan
+    callout, red ask, then the asks list."""
+    page = read(docs, "tank-farms.html")
+    h1 = page.index("<h1>South Portland Tank Farms</h1>")
+    hero = page.index('<figure class="campaign-hero">')
+    status = page.index('<div class="callout campaign-status">')
+    ask = page.index(
+        '<p class="cta-row"><a class="btn btn--cta" href="act-now.html">'
+        "Act now</a>")
+    action = page.index('<div class="action-band campaign-asks">')
+    assert h1 < hero < status < ask < action
+    hero_html = page[hero:status]
+    assert 'src="assets/photos/tank-farms-aerial.jpg"' in hero_html
+    assert ('alt="Aerial view of the oil storage tank farms along South '
+            'Portland\'s waterfront"' in hero_html)
+    assert 'width="1280"' in hero_html and 'height="720"' in hero_html
+    assert 'loading="lazy"' not in hero_html, "the hero is the LCP image"
+    assert ("The tank farms along South Portland&rsquo;s working waterfront. "
+            "Photo: Protect South Portland archives.") in hero_html
+    assert page.count("assets/photos/tank-farms-aerial.jpg") == 1, (
+        "the aerial photo is promoted to the hero, not shown twice")
+    status_html = page[status:ask]
+    assert 'id="where-things-stand"' in status_html
+    assert status_html.count("<p") == 1, "one lead paragraph in the callout"
+    assert "<a " not in status_html, "links belong to the briefing below the ask"
+    assert "On Dec. 1, the City Council directed staff" in status_html
+    assert "Bug Light Park." in status_html
+
+
+def test_tank_farms_briefing_below_ask_keeps_facts_and_links(docs):
+    """The long Where things stand briefing moves below the red ask, keeping
+    every factual claim, link and anchor id. The repeated Dec. 1 status bullet
+    leaves the asks list because the callout lead already carries it."""
+    page = read(docs, "tank-farms.html")
+    ask = page.index('<a class="btn btn--cta" href="act-now.html">Act now</a>')
+    briefing = page.index(
+        '<section class="section section--mist campaign-briefing">')
+    assert ask < briefing
+    next_section = page.index('<section class="section">', briefing)
+    brief_html = page[briefing:next_section]
+    for needle in (
+            "State fence-line monitoring data has now been collected",
+            "The state has now published its analysis of the fence-line data",
+            "https://www.southportland.gov/DocumentCenter/View/4819/",
+            "https://www.southportland.gov/DocumentCenter/View/5116/",
+            "October 29, 2026 City update",
+            "Protect South Portland sent",
+            "an open letter to Governor-elect Hannah Pingree",
+            "No next tank farms workshop has been announced.",
+            "Email the Council",
+            "make the four asks below"):
+        assert needle in brief_html, needle
+    assert 'href="open-letter-pingree.html"' in brief_html
+    for anchor in ("where-things-stand", "if-it-smells",
+                   "health-effects-of-vocs", "how-we-got-here",
+                   "reference-documents", "media-coverage"):
+        assert f'id="{anchor}"' in page, anchor
+    action_html = page[page.index('class="action-band campaign-asks"'):briefing]
+    assert "On Dec. 1, the City Council directed staff" not in action_html, (
+        "the status sentence is not repeated in the asks list")
+    assert "Stop the emissions." in action_html
+    assert "Ask the Council for four things:" in action_html
+
+
+def test_tank_farms_design_scope_keeps_measure_and_palette(docs):
+    """The tank-farms review adds only page-scoped layout rules: the hero
+    figure, the compact status callout, the capped prose measure and the
+    action-band measure. No global .prose rule changes, so other pages keep
+    their committed geometry."""
+    css = read(docs, "styles.css")
+    assert ".campaign-hero" in css
+    assert ".campaign-status" in css
+    assert re.search(r"\.tank-prose\s*>\s*p[^{]*\{[^}]*max-width:\s*32rem",
+                     css, re.S), "prose measure is capped to 55-75 characters"
+    assert re.search(r"\.campaign-asks\s+ul\s*\{[^}]*max-width:\s*32rem",
+                     css, re.S), "the asks list shares the prose measure"
+    assert ".tank-prose > p" in css
 
 
 def test_row5_banner_verbatim_on_homepage(docs):
@@ -2094,7 +2408,10 @@ def test_homepage_who_we_are_block(docs):
     # secondary control takes the family's dark-surface treatment,
     # `.btn--light` (white fill, teal-900 ink, the same pair the ask panel
     # renders), and this pin holds it there.
-    idx_top = idx[idx.index('<section class="hero">'):idx.index('<span class="kicker">Current campaign</span>')]
+    index_hero = idx[idx.index('<section class="hero">'):idx.index('<span class="kicker">Current campaign</span>')]
+    # The inward Start here control is outside this original action row.
+    idx_top = index_hero[index_hero.index('<p class="hero__ask">'):]
+    idx_top = idx_top[:idx_top.index('</p>')]
     assert idx_top.count('class="btn') == 2, "the hero action row carries Act now and Report an odor"
     assert 'class="btn btn--cta" href="act-now.html">Act now</a>' in idx_top
     assert 'class="btn btn--light" href="report-an-odor.html">Report an odor</a>' in idx_top
@@ -2405,7 +2722,9 @@ def test_act_now_current_ask_and_relocation(docs):
     assert "350 words" not in act
     assert "300 words" not in act
     assert "Monday at noon" not in act
-    assert "deadline" not in act.lower()
+    letters_block = act[act.index("<h2>Writing a letter to the editor</h2>"
+                                  ):act.index("<h2>More ways to help</h2>")]
+    assert "deadline" not in letters_block.lower()
     assert "04104-5009" not in act
     # the addition to row 113 that survives: the letters block links the
     # campaign's own how-to-write-a-letter guidance, which lives on the
@@ -2438,7 +2757,7 @@ def test_act_now_workshop_is_past_tense(docs):
     assert act.count("The council is weighing what to require at the tank farms") == 0
     assert "Dec. 1: the council weighs what to require" not in act
     assert "WORKSHOP DETAILS" not in act
-    assert "No next tank farms workshop has been announced" in act
+    assert 'Upcoming meetings and deadlines are on the <a href="calendar.html">event calendar</a>.' in act
     assert "Make plans to come to the City Council workshop" not in act
     assert "Attend the City Council workshop" not in act
     # 2026-12-05 review: the past event's venue and time leave act-now. The
@@ -2735,18 +3054,23 @@ def test_row47_city_council_roster(docs):
 
 def test_strip_back_to_doc_pages(docs):
     """Operator approval, 2026-11-21: the site strips back to the pages the
-    website-copy doc describes. The three agent-built surfaces (Library,
-    Press, How-we-got-here) are retired: library and press never existed in
-    the doc, and the history split was an agent invention the doc writes as
-    one long campaign page. Their URLs redirect so no inbound link breaks.
+    website-copy doc describes. Three agent-built surfaces left that day
+    (Library, Press, How-we-got-here): library never existed in the doc, and
+    the history split was an agent invention the doc writes as one long
+    campaign page.
+
+    press.html rejoined the real page set on 2026-12-08 (operator ruling,
+    relayed by lane thr_tf8zuywpur): the URL is the press persona's landing
+    page again, which also answers ledger #20's press-kit ask, so the stub is
+    gone and the page links from the nav and the media coverage section.
 
     The doc's page set is the sanctioned surface list; nothing new may join
-    it without operator direction that names the page.
+    it without operator direction that names the page. The press page carries
+    that direction; library and the history split do not.
     """
     # the retired URLs are meta-refresh stubs to real destinations
     stubs = {
         "library.html": "tank-farms.html#reference-documents",
-        "press.html": "act-now.html",
         "tank-farms-history.html": "tank-farms.html#how-we-got-here",
         # 2026-11-24 page-set revision: the doc has no Get involved page; the
         # action content is Act Now and the odor section is Report an odor
@@ -2756,14 +3080,17 @@ def test_strip_back_to_doc_pages(docs):
         stub = read(docs, src)
         assert f"url={dest}" in stub, f"{src} must redirect to {dest}"
         assert 'class="masthead"' not in stub and len(stub) < 800, src
-    # the nav offers only the doc's pages: no library, no press
+    # press.html must be a real page again, not a meta-refresh stub: the URL
+    # is the press persona's landing page (revised 2026-12-08, see above)
+    press = read(docs, "press.html")
+    assert "<h1" in press, "press.html must be a built page, not a stub"
+    assert "url=act-now" not in press[:400], "press.html must not stay a stub"
+    # the nav offers the doc's pages: library stays retired
     idx = read(docs, "index.html")
     nav = re.search(r'<nav class="main-nav".*?</nav>', idx, re.S).group(0)
     assert 'href="library.html"' not in nav
-    assert 'href="press.html"' not in nav
     footer = idx[idx.index('class="footer'):]
     assert 'href="library.html"' not in footer
-    assert 'href="press.html"' not in footer
     # no live page links to a retired URL
     for name in html_files(docs):
         if name in REDIRECT_PAGES:
@@ -4127,22 +4454,24 @@ def test_act_now_ask_columns_gain_a_wider_gutter():
 
 
 def test_act_now_wear_green_ask_splits_before_the_meeting_sentence(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
+    """Retargeted 2026-12-19 for the event calendar lane.
 
-    The Dec. 1 meeting is the record now, so the featured block no longer
-    carries a meeting sentence to split. The shape the filer's finding
-    established stays: each ask step's instruction is its own lede paragraph,
-    and the show-up step carries the no-workshop-announced line alone, with no
-    date or venue to break awkwardly at 412px.
+    The show-up step keeps its own lede paragraph and now carries the Next up
+    widget built from site/data/events.json. The docs fixture is built before
+    the seeded events, so the first upcoming event is the next one; the
+    no-workshop-announced sentence stays inside the widget for builds with no
+    upcoming event and is not the shipped state when an event exists.
     """
     act = read(docs, "act-now.html")
     region = act[act.index('<div class="ask-steps">'):act.index('<div class="prose">')]
     assert region.count('<p class="lede">') == 3, (
         f"the ask steps carry {region.count('<p class=\"lede\">')} lede "
         "paragraphs; one per step")
-    pair = ('<p class="lede"><strong>Come to City Council meetings.</strong> No next tank farms workshop has been announced. When one is set, we will post the date here. Wear green when you come.</p>')
-    assert pair in act, (
-        "the show-up step must stand alone with no date or venue")
+    pair = '<p class="lede"><strong>Come to City Council meetings.</strong></p>'
+    assert pair in act, "the show-up step keeps its own heading paragraph"
+    assert '<div class="next-up" data-events-widget="next">' in act
+    first = act.index('data-event-id="air-quality-legislation-subcommittee-2026-12-22"')
+    assert first != -1 and "Air Quality Legislation Subcommittee" in act[first:first + 3000]
 def _act_now_page_sha256(docs):
     import hashlib
     return hashlib.sha256(open(os.path.join(docs, "act-now.html"),
@@ -4184,18 +4513,22 @@ def test_act_now_ask_paragraphs_pin_no_orphans(docs):
 
 
 def test_act_now_calendar_closes_on_outside_click_and_escape(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
+    """Retargeted 2026-12-19 for the event calendar lane.
 
-    The Add to Calendar UI existed for one dated event, Dec. 1. That event is
-    the record now, so the dropdown and its outside-click/Escape enhancement
-    retired with it. The guard that remains: a dated-event calendar must come
-    back as the native details pattern with that enhancement, never as a
-    third-party widget. Until a new date exists, the page carries none.
+    The Add to Calendar dropdown returns for the verified upcoming events and
+    the inline enhancement is generalized to every .cal-add on a page. The
+    guard stays: native details markup with outside-click, Escape-to-close and
+    the close button, never a third-party calendar widget.
     """
     act = read(docs, "act-now.html")
-    assert "cal-add" not in act
-    assert "calendar.google.com" not in act
-    assert "Add to Calendar" not in act
+    assert '<details class="cal-add">' in act
+    assert "calendar.google.com" in act
+    assert "Add to Calendar" in act
+    assert "querySelectorAll('.cal-add')" in act
+    assert "document.addEventListener('click'" in act
+    assert "event.key !== 'Escape'" in act
+    assert ".cal-add__close" in act
+    assert "var details = document.querySelector('.cal-add')" not in act
     for vendor in ("addtocalendar", "calendly", "eventbrite", "calendarlabs",
                    "addevent.com", "script.addthis"):
         assert vendor not in act.lower(), vendor
@@ -4281,7 +4614,7 @@ def test_dec_1_add_to_calendar_links_shipped_ics(docs):
     act = read(docs, "act-now.html")
     assert "city-council-workshop-2026-12-01.ics" not in landing
     assert "Add to Calendar" not in landing
-    assert "assets/calendar/" not in act
+    assert "city-council-workshop-2026-12-01.ics" not in act
     assert os.path.exists(os.path.join(
         ROOT, "docs", "assets", "calendar",
         "city-council-workshop-2026-12-01.ics")), (
@@ -5283,20 +5616,64 @@ def test_act_now_each_ask_centers_its_own_control(docs):
     assert re.search(r"\.ask-step__action \{[^}]*text-align: center", css, re.S)
     assert not re.search(r"\.ask-actions[\s{,]", css)
 def test_act_now_calendar_dropdown_is_native_details(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
-
-    The native-details calendar dropdown served one dated event and retired
-    with it. The guard stays for any future dated event: the mechanism is the
-    native details element, never a third-party calendar widget.
+    """Retargeted 2026-12-19 for the event calendar lane: the native-details
+    calendar dropdown returns for the verified upcoming events, and the
+    mechanism stays the native details element, never a third-party widget.
     """
     act = read(docs, "act-now.html")
-    assert '<details class="cal-add">' not in act
-    assert "assets/calendar/" not in act
+    assert '<details class="cal-add">' in act
+    assert "assets/calendar/events/" in act
     for vendor in ("addtocalendar", "calendly", "eventbrite", "calendarlabs",
                    "addevent.com", "script.addthis"):
         assert vendor not in act.lower(), vendor
     for script in re.findall(r'<script[^>]*src="([^"]+)"', act):
         assert script == "assets/js/staging-bar.js", script
+def test_act_now_next_up_legibility_hierarchy(docs):
+    """2026-12-22 operator legibility review of the Act now ask box.
+
+    The annotated right column carried stacked all-caps kickers, a level pill
+    that repeated the action sentence next to it, two underlined links at
+    different weights, and two equal white pills above the report-odor ask.
+    The panel-scoped rules hold the calmer hierarchy: sentence-case Next up
+    and event kind, no pill chrome on the level label, one consistent link
+    weight, the Add to Calendar trigger as the event's one outline button on
+    the dark field, and the duplicate turnout label omitted from the widget
+    markup while the action sentence keeps both facts.
+    """
+    act = read(docs, "act-now.html")
+    css = read(docs, "styles.css")
+    widget = act[act.index('<div class="next-up" data-events-widget="next">'):
+                 act.index('<div class="prose">')]
+    first = re.search(
+        r'<article class="next-up__event"([^>]*)>(.*?)</article>', widget, re.S)
+    assert first, "act-now.html carries the next-up event article"
+    first_body = first.group(2)
+    assert "event-level__label" not in first_body, (
+        "the turnout next-up event must not repeat its level label beside "
+        "the sentence that already says 'Come in person'")
+    assert ('<span class="event-action">Come in person and speak up if you '
+            "feel comfortable.</span>") in first_body
+    assert re.search(r"\.callout--ask \.next-up__label \{[^}]*"
+                     r"text-transform: none;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up \.event-kind \{[^}]*"
+                     r"text-transform: none;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up \.event-kind \{[^}]*"
+                     r"letter-spacing: normal;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up \.event-level__label \{[^}]*"
+                     r"display: block;[^}]*background: transparent;[^}]*"
+                     r"border: 0;", css, re.S)
+    assert re.search(r"\.callout--ask \.next-up a \{[^}]*"
+                     r"font-weight: 400;[^}]*text-decoration-thickness: 1px;",
+                     css, re.S)
+    assert re.search(
+        r"\.callout--ask \.next-up \.cal-add summary\.btn--light \{[^}]*"
+        r"background: transparent;[^}]*color: #fff;[^}]*"
+        r"border-color: var\(--cyan-soft\);", css, re.S)
+    # scope isolation: the general next-up and calendar event rules still
+    # keep their own styling outside the dark Act now panel
+    assert ".event-level__label {\n  display: inline-block;" in css
+
+
 def test_act_now_action_row_keeps_its_gap_when_the_pills_wrap(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
 
@@ -5323,15 +5700,15 @@ def test_act_now_action_row_keeps_its_gap_when_the_pills_wrap(docs):
             "each action line carries one control; the wrapping pair retired "
             "with the dated event")
 def test_act_now_google_calendar_url_carries_the_right_utc_dates(docs):
-    """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22).
+    """Retargeted 2026-12-19 for the event calendar lane.
 
-    The Google Calendar template URL was built for the Dec. 1 event. It
-    retired with the event; a future dated event must rebuild it from the
-    event's own local time, as row 129 did (Dec. 1, 6:30 p.m. EST =
-    23:30Z-01:30Z).
+    The Google Calendar template URLs are rebuilt from each event's own local
+    Eastern time: Dec. 22, 9 to 11 a.m. EST is 14:00Z-16:00Z, and the old
+    Dec. 1 timestamp stays gone from the page.
     """
     act = read(docs, "act-now.html")
-    assert "calendar.google.com" not in act
+    assert "calendar.google.com/render?action=TEMPLATE" in act
+    assert "20261222T140000Z%2F20261222T160000Z" in act
     assert "20261201T233000Z" not in act
 def _act_now_source():
     return open(os.path.join(ROOT, "site", "pages", "act-now.html"),
@@ -5417,8 +5794,14 @@ def test_act_now_cta_tiles_lead_the_grid(docs):
     # controls, never a card action. 2026-11-28 (operator directive): the
     # meeting column gains the More details button beside the calendar
     # dropdown, so the page carries exactly two: the summary and that button.
-    assert act.count("btn--light") == 1
-    assert '<a class="btn btn--light" href="report-an-odor.html">Report an odor</a>' in act
+    assert act.count('class="btn btn--light" href="report-an-odor.html"') == 1
+    assert act.count('class="btn btn--light"') >= 1
+    light_labels = re.findall(r'class="btn btn--light"/?>([^<]*)', act)
+    light_labels = re.findall(
+        r'<summary class="btn btn--light">([^<]+)</summary>', act)
+    assert light_labels and all(label == "Add to Calendar" for label in light_labels), (
+        "btn--light renders only on the panel controls, never a card action")
+    assert not re.search(r'class="card__more btn btn--light"', act)
     assert '<a class="card__more" href="share-your-story.html">SHARE YOUR STORY →</a>' in body
     assert "WORKSHOP DETAILS" not in body
     # the glow is the only difference, and it is built from palette tokens
@@ -5440,7 +5823,8 @@ def test_the_wear_green_ask_agrees_between_banner_and_act_now(docs):
     assert "We know more than ever about how the tank farms are affecting" in idx
     assert "Wear green" in idx
     assert "Wear green" in act
-    assert "No next tank farms workshop has been announced" in act
+    assert 'href="calendar.html"' in act
+    assert "Come in person" in act
     for page in (idx, act):
         assert "Arrive by 6:15" not in page
         assert "The Council plans its next workshop" not in page
@@ -5459,8 +5843,8 @@ def test_act_now_past_tense_and_one_email_action(docs):
     """Retargeted 2026-12-05 (post-Dec 1 cleanup, fb #22/#25).
 
     The page carries one real email-the-Council action, the current state
-    sentence, and the campaign's four asks. No invitation to the meeting
-    that already happened survives.
+    sentence, and the campaign's four asks. No invitation to the meeting that
+    already happened survives.
     """
     act = read(docs, "act-now.html")
     text = reading_text(act)
@@ -5738,6 +6122,8 @@ def test_four_asks_are_the_campaigns_four_on_every_page(docs):
         positions = [page.find(ask) for ask in asks]
         assert all(pos != -1 for pos in positions), f"{name}: missing one of the four asks"
         assert positions == sorted(positions), f"{name}: the four asks are out of order"
+
+
 def test_punchlist_a5_campaign_card_is_current(docs):
     # Nov. 5 meeting, A5: the tank card described the Oct. 27 workshop in the
     # present tense. The campaign page now points at the standing status.
@@ -5820,9 +6206,10 @@ def test_button_rows_center_in_their_container(docs):
         "the campaign-page line is a centered button-only cta-row")
     bare = re.compile(r'<p(?:\s+(?!class="cta-row")[^>]*)?><a class="btn')
     for name in html_files(docs):
-        # the hero's Act now paragraph rides its own pinned design (row 157)
+        # The two hero action rows have their own pinned designs.
         page = read(docs, name).replace(
-            '<p class="hero__ask"><a class="btn', "")
+            '<p class="hero__ask"><a class="btn', "").replace(
+            '<p class="cta-row hero__start"><a class="btn', "")
         m = bare.search(page)
         assert not m, (
             f"{name}: a button-only paragraph does not wear cta-row: "
@@ -7059,7 +7446,7 @@ def test_tank_farms_media_coverage_carries_issue_9_verbatim(docs):
     fenceline report dated to its own Oct. 8 publication.
     """
     page = read(docs, "tank-farms.html")
-    start = page.index("<h2>Media coverage</h2>")
+    start = page.index('<h2 id="media-coverage">Media coverage</h2>')
     section = page[start:page.index('<p class="callout">The rally video', start)]
     campaign = section[section.index("<h3>Coverage of the campaign</h3>"):
                        section.index("<h3>The record of the issue</h3>")]
@@ -7101,7 +7488,7 @@ def test_tank_farms_media_coverage_issue_9_followup_entries(docs):
     and the issue-#9 URL-resolution pin still guards the ones that remain.
     """
     page = read(docs, "tank-farms.html")
-    start = page.index("<h2>Media coverage</h2>")
+    start = page.index('<h2 id="media-coverage">Media coverage</h2>')
     section = page[start:page.index('<p class="callout">The rally video', start)]
     record = section[section.index("<h3>The record of the issue</h3>"):]
     expected = [
