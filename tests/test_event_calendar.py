@@ -219,6 +219,24 @@ def test_next_widget_on_act_now_shows_next_event_and_all_fields(event_docs):
     assert f'<div class="next-up__empty" data-events-empty hidden><p>{html.escape(EMPTY_SENTENCE)}</p></div>' in region
 
 
+def test_next_widget_level_line_never_repeats_its_label(event_docs):
+    """The turnout level's action sentence already contains its label, so the
+    Next up widget renders the sentence once. Other levels keep both plain
+    sentences so no encouragement meaning is dropped."""
+    levels, events = build.load_events()
+    deadline = [event for event in events
+                if event["id"] == "maine-legislature-bill-request-2027-01-07"][0]
+    widget = build.render_event_widget("next", [deadline], levels)
+    assert '<span class="event-level__label">Write in by the date</span>' in widget
+    assert ('<span class="event-action">Contact your state legislators and '
+            "share your idea by the date.</span>") in widget
+    page = read(event_docs, "act-now.html")
+    start = page.index('data-events-widget="next"')
+    first = page[start:page.index("</article>", start)]
+    assert "event-level__label" not in first
+    assert "Come in person and speak up if you feel comfortable." in first
+
+
 def test_calendar_page_lists_every_upcoming_event_in_order(event_docs):
     page = read(event_docs, "calendar.html")
     main = page.split('<main id="content">', 1)[1].split("</main>", 1)[0]
@@ -250,7 +268,12 @@ def test_calendar_page_lists_every_upcoming_event_in_order(event_docs):
     assert main.count('<details class="cal-add">') == 3
 
 
-def test_homepage_compact_card_links_calendar_and_act_now(event_docs):
+def test_homepage_compact_card_links_full_calendar_without_duplicating_act_now(event_docs):
+    """The compact next-up card keeps the full calendar reachable and leaves
+    the single Act now control to the callout button row below it. Before the
+    2026-12-22 callout cleanup the card also carried an inline Act now link
+    directly above the red Act now button, the same destination twice in one
+    view."""
     page = read(event_docs, "index.html")
     main = page.split('<main id="content">', 1)[1].split("</main>", 1)[0]
     widget_start = main.index('data-events-widget="compact"')
@@ -264,7 +287,9 @@ def test_homepage_compact_card_links_calendar_and_act_now(event_docs):
     assert "Air Quality Legislation Subcommittee" in first
     assert "Come in person" in first
     assert WEAR_GREEN in first
-    assert 'href="calendar.html"' in first and 'href="act-now.html"' in first
+    assert '<a href="calendar.html">Full calendar</a>' in first
+    assert 'href="act-now.html"' not in widget, (
+        "the compact card must not repeat the callout's Act now button")
     for attrs, body in cards[1:]:
         assert " hidden" in attrs
     assert WEAR_GREEN not in cards[2][1]
@@ -390,6 +415,11 @@ def test_no_upcoming_event_renders_honest_empty_state_without_javascript(tmp_pat
         assert ('<div class="next-up__empty" data-events-empty>'
                 f'<p>{html.escape(EMPTY_SENTENCE)}</p>') in page, name
         assert not re.search(r'<div class="next-up__empty" data-events-empty hidden', page), name
+    index = read(out, "index.html")
+    compact = index[index.index('data-events-widget="compact"'):index.index('<p class="cta-row"><a class="btn btn--cta"')]
+    assert '<a href="calendar.html">Full calendar</a>' in compact
+    assert 'href="act-now.html"' not in compact, (
+        "the empty compact card also leaves Act now to the button row")
     calendar = read(out, "calendar.html")
     assert '<ol class="calendar-list__items" data-events-list></ol>' in calendar
     assert "assets/calendar/psp-events.ics" not in calendar
