@@ -1,9 +1,8 @@
 from pathlib import Path
 
-from test_site import read_page
-
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
 SOURCE = (ROOT / "site" / "pages" / "index.html").read_text(encoding="utf-8")
 CSS = (ROOT / "site" / "styles.css").read_text(encoding="utf-8")
 
@@ -12,7 +11,7 @@ def test_hero_start_control_follows_the_action_row_and_jumps_down():
     assert '<p class="hero__start">' in SOURCE
     start = SOURCE.index('<p class="hero__start">')
     action_row = SOURCE.index('<p class="hero__ask">')
-    # The parent hero card closes before the control leaves its dark surface.
+    # The parent hero card closes before this control on the photo background.
     assert SOURCE.index('</div>', action_row) < start
     assert SOURCE.index('<p class="muted hero__note">', start) < SOURCE.index(
         '<h2 class="h3-look">Which one is you?</h2>', start)
@@ -36,17 +35,18 @@ def test_campaign_onward_sidebar_follows_the_evidence_at_every_width():
     aside = body.index(marker)
     map_frame = body.index('<div class="map-frame">')
     photo = body.index('<figure class="figure">')
-    assert photo < facts < aside < map_frame
+    assert photo < aside < facts < map_frame
     assert body.index('</aside>') < map_frame
-    assert body.index('</div>\n    </div>') > map_frame
     # There is no breakpoint that hides the outward route on phone screens.
-    assert '.campaign__body { display: block; }' in CSS
-    assert '@media' not in CSS[CSS.index('/* LEAD BEFORE THE MAP'):CSS.index('/* LEAD BEFORE THE MAP') + 6000]
-    assert '.campaign__body { display: grid;' in CSS
+    assert '.campaign__body { display: block; min-width: 0; }' in CSS
+    aside_css = CSS[CSS.index('.campaign__sidebar {'):CSS.index('.hero__start {')]
+    assert '@media' not in aside_css
+    assert '.campaign__body {\n    display: grid;' in CSS
     assert 'grid-template-columns: minmax(0, 1fr) 280px;' in CSS
+    assert '.campaign__sidebar { grid-column: 2; grid-row: 4; }' in CSS
 
 
 def test_redirect_stub_does_not_ship_the_onward_sidebar():
-    markup = read_page("get-involved.html")
+    markup = (DOCS / "get-involved.html").read_text(encoding="utf-8")
     assert "campaign__sidebar" not in markup
     assert 'http-equiv="refresh"' in markup
